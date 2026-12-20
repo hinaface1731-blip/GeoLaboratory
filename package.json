@@ -11,7 +11,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "lint": "eslint *.ts",
-    "e2e": "node tests/ui.mjs"
+    "e2e": "node tests/studio.mjs && node tests/ui.mjs"
   },
   "keywords": [],
   "author": "",

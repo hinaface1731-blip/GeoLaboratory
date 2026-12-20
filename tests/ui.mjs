@@ -1,3 +1,4 @@
+import { standalone } from "./standalone.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({
@@ -82,7 +83,7 @@ await p.click("#lang");
 await p.click('nav a[href="#lab"]');
 await p.fill("input", "Wenner");
 assert.equal(await p.locator(".row:visible").count(), 1);
-await p.goto("http://127.0.0.1:5190/GeoLab.html#demo5");
+await p.goto(standalone + "#demo5");
 await p.context().setOffline(true);
 await p.waitForSelector("#band", { timeout: 5000 });
 await p.click("#band");

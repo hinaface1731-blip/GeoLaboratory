@@ -1,0 +1,6 @@
+{
+  "format":"geolab-ves/1",
+  "version":"0.3.0",
+  "state":{"array":"W","blind":true,"model":[80,15,200,25,50],"task":2,"noise":3,"seed":42,"lambda":10},
+  "runs":[{"start":[80,50,200,25,50],"lambda":1},{"start":[80,15,200,25,50],"lambda":10}]
+}
