@@ -1,17 +1,17 @@
 {
   "name": "geolab",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "",
   "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "node tests/core.mjs && node tests/ves.mjs && node tests/basin.mjs && node tests/curriculum.mjs && node tests/expeditions.mjs",
+    "test": "node tests/core.mjs && node tests/ves.mjs && node tests/basin.mjs && node tests/curriculum.mjs && node tests/expeditions.mjs && node tests/forward.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "lint": "eslint *.ts",
-    "e2e": "node tests/course.mjs && node tests/missions.mjs && node tests/earth.mjs && node tests/explore.mjs && node tests/studio.mjs && node tests/ui.mjs"
+    "e2e": "node tests/course.mjs && node tests/missions.mjs && node tests/advanced.mjs && node tests/earth.mjs && node tests/explore.mjs && node tests/studio.mjs && node tests/ui.mjs"
   },
   "keywords": [],
   "author": "",

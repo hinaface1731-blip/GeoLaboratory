@@ -1,3 +1,4 @@
+import { advanced, stopForward, surveyLinks } from "./advanced";
 import { missions } from "./missions";
 import { catalogue, resume, study } from "./course";
 import { earth, basinStation } from "./earth";
@@ -239,6 +240,7 @@ function home(next: number) {
 
 function render() {
   stopStudio();
+  stopForward();
   document.documentElement.lang = en ? "en" : "ru";
   const route = location.hash.slice(1),
     match = /^(learn|lab|demo)([0-5])$/.exec(route);
@@ -256,7 +258,7 @@ function render() {
     ? match[1]
     : route.startsWith("mission-") || route.startsWith("study-")
       ? "learn"
-      : ["field", "ves", "ves-basin"].includes(route)
+      : ["field", "ves", "ves-basin", "ert", "tem", "seismic"].includes(route)
         ? "lab"
         : route.startsWith("atlas")
           ? "atlas"
@@ -280,6 +282,11 @@ function render() {
     render();
     $("#lang").focus({ preventScroll: true });
   };
+  if (route === "ert" || route === "tem" || route === "seismic") {
+    advanced(main, route, t);
+    icons();
+    return;
+  }
   if (/^mission-(water|ore|void)$/.test(route)) {
     missions(main, t, route);
     icons();
@@ -339,7 +346,7 @@ function render() {
     return;
   }
   const lab = true;
-  main.innerHTML = `<section class="wrap syllabus"><div class="heading"><h2>${lab ? tabs[2] : t("Программа курса", "Course outline")}</h2>${lab ? `<input type="search" placeholder="${t("Поиск по темам", "Search topics")}">` : `<div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div>`}</div>${lab ? `<a class="row studioLink" href="#ves" data-search="ВЭЗ VES Шлюмберже Schlumberger инверсия inversion 1D"><span class="num">1D</span>${miniature(2)}<div><strong>${t("Многослойное ВЭЗ", "Layered VES")}</strong><div class="muted">${t("Три слоя, две установки и слепая инверсия", "Three layers, two arrays and blind inversion")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>` : ""}${list(lab)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
+  main.innerHTML = `<section class="wrap syllabus"><div class="heading"><h2>${lab ? tabs[2] : t("Программа курса", "Course outline")}</h2>${lab ? `<input type="search" placeholder="${t("Поиск по темам", "Search topics")}">` : `<div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div>`}</div>${lab ? `<a class="row studioLink" href="#ves" data-search="ВЭЗ VES Шлюмберже Schlumberger инверсия inversion 1D"><span class="num">1D</span>${miniature(2)}<div><strong>${t("Многослойное ВЭЗ", "Layered VES")}</strong><div class="muted">${t("Три слоя, две установки и слепая инверсия", "Three layers, two arrays and blind inversion")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>` : ""}${surveyLinks(t)}${list(lab)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
   if (lab)
     $("input").oninput = () => {
       let count = 0;

@@ -1,0 +1,149 @@
+.advanced {
+  padding: 32px 0 70px;
+}
+.advanced h1 {
+  font-size: clamp(34px, 4vw, 56px);
+  overflow-wrap: anywhere;
+}
+.advanced h2 {
+  font-size: clamp(27px, 3vw, 36px);
+}
+.advanced h3 {
+  font-size: 18px;
+  font-weight: 500;
+}
+.advanced p {
+  color: #40584e;
+  max-width: 88ch;
+  margin: 14px 0;
+  line-height: 1.6;
+}
+.advanced a {
+  color: var(--sea);
+}
+.forwardGrid {
+  display: grid;
+  grid-template-columns: 305px minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+.forwardGrid section {
+  padding: 23px;
+  min-width: 0;
+}
+.adjust {
+  background: var(--paper);
+}
+.adjust label {
+  margin: 0 0 12px;
+}
+.adjust output {
+  color: var(--sea);
+}
+.adjust button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+#readings p {
+  font-size: 15px;
+}
+#readings svg,
+#surface svg,
+.fitPlots svg {
+  display: block;
+  width: 100%;
+  font: 17px "IBM Plex Mono";
+  color: var(--ink);
+  margin: 14px 0;
+}
+.fitPlots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.fitPlots > div {
+  min-width: 0;
+}
+.swatches {
+  display: flex;
+  width: 100%;
+  max-width: 470px;
+  gap: 2px;
+  margin: auto;
+}
+.swatches span {
+  flex: 1;
+  text-align: center;
+  font: 14px "IBM Plex Mono";
+}
+.advanced details {
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--paper);
+}
+@media (max-width: 885px) {
+  .forwardGrid,
+  .fitPlots {
+    grid-template-columns: 100%;
+  }
+  .forwardGrid section {
+    padding: 16px;
+  }
+  .adjust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 22px;
+  }
+  .adjust label:last-of-type,
+  .adjust .studyActions,
+  .adjust p {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 540px) {
+  .adjust {
+    display: block;
+  }
+  .forwardGrid section {
+    padding: 12px;
+  }
+  .adjust label {
+    margin-bottom: 6px;
+  }
+  .adjust .studyActions {
+    margin: 8px 0;
+  }
+  .adjust .primary {
+    padding: 10px;
+  }
+  .advanced .cases {
+    font-size: 15px;
+    gap: 0 8px;
+  }
+  .advanced .cases a {
+    padding: 7px 2px;
+  }
+  .advanced details {
+    padding: 10px;
+  }
+  .advanced .cases a[aria-current] {
+    font-weight: 600;
+  }
+  .advanced .fitPlots > div {
+    overflow: auto;
+  }
+  .forwardGrid section + section {
+    overflow: auto;
+  }
+  .advanced #readings svg,
+  .advanced #surface svg,
+  .advanced .fitPlots svg {
+    min-width: 0;
+    font-size: 19px;
+  }
+  .swatches span {
+    font-size: 12px;
+  }
+}
