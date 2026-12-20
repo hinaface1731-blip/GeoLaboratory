@@ -1,3 +1,4 @@
+import { missions } from "./missions";
 import { catalogue, resume, study } from "./course";
 import { earth, basinStation } from "./earth";
 import { atlas, gallery } from "./atlas";
@@ -214,7 +215,7 @@ function home(next: number) {
  <div class="resume"><div><small>${t("Электроразведка", "Electrical methods")} · ${t("Урок", "Lesson")} ${idx + 1}</small><h2>${labels()[idx][0]}</h2><p>${labels()[idx][1]}</p>
  <div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div></div>
  ${terrain()}<a class="primary" href="#learn${idx}">${next < 0 ? t("Повторить курс", "Review course") : done.size ? t("Продолжить", "Continue") : t("Начать курс", "Start course")}${icon("arrow-right")}</a></div>
- <a class="basinLink" href="${path.link}">${icon("book-open")} ${t("Науки о Земле", "Earth sciences")} · ${path.count}/${path.total} · ${path.name} →</a> <a class="basinLink" href="#earth">${icon("layers")} ${t("Открыть полигон «Осадочный бассейн»", "Explore the sedimentary basin")} ${icon("arrow-right")}</a>
+ <a class="basinLink" href="${path.link}">${icon("book-open")} ${t("Науки о Земле", "Earth sciences")} · ${path.count}/${path.total} · ${path.name} →</a> <a class="basinLink" href="#mission-water">${icon("activity")} ${t("Полевые задачи", "Field missions")} →</a> <a class="basinLink" href="#earth">${icon("layers")} ${t("Открыть полигон «Осадочный бассейн»", "Explore the sedimentary basin")} ${icon("arrow-right")}</a>
  <div class="quick"><div><small><i></i>${t("Быстрый опыт · ВЭЗ", "Quick experiment · VES")}</small><h2>${t("Сколько метров до границы?", "How deep is the interface?")}</h2><p>${t("Сдвиньте границу между слоями. Как изменится кажущееся сопротивление, если верхний проводящий слой станет толще?", "Move the interface. How does apparent resistivity change as the conductive top layer thickens?")}</p>
  <label>${t("Толщина слоя", "Thickness")} h <output id="thickness"></output><input type="range" id="depth" min="10" max="180" step="5" value="100"></label>
  <a href="#lab2" id="transfer">${t("Открыть кривую ВЭЗ", "Open VES curve")} ${icon("arrow-right")}</a></div>
@@ -253,7 +254,7 @@ function render() {
   ];
   const active = match
     ? match[1]
-    : route.startsWith("study-")
+    : route.startsWith("mission-") || route.startsWith("study-")
       ? "learn"
       : ["field", "ves", "ves-basin"].includes(route)
         ? "lab"
@@ -279,6 +280,11 @@ function render() {
     render();
     $("#lang").focus({ preventScroll: true });
   };
+  if (/^mission-(water|ore|void)$/.test(route)) {
+    missions(main, t, route);
+    icons();
+    return;
+  }
   if (route.startsWith("study-")) {
     study(main, t, route);
     icons();

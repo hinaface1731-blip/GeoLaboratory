@@ -1,0 +1,165 @@
+.mission {
+  padding: 30px 0 80px;
+}
+.cases,
+.lineTitle,
+.stations {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cases {
+  margin: 24px 0 34px;
+  border-bottom: 1px solid var(--line);
+}
+.cases a {
+  padding: 10px 4px;
+  border-bottom: 3px solid transparent;
+}
+.cases [aria-current],
+.mission a:hover {
+  border-color: var(--sea);
+  color: var(--sea);
+}
+.mission h1 {
+  font-size: clamp(36px, 4vw, 58px);
+}
+.mission p {
+  line-height: 1.6;
+  color: #435b52;
+  margin: 12px 0;
+  max-width: 85ch;
+}
+.mission h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin-top: 32px;
+}
+.expGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(312px, 1fr);
+  margin: 26px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.expGrid section {
+  padding: 24px;
+  min-width: 0;
+}
+.expGrid section + section,
+#report {
+  background: var(--paper);
+}
+.expGrid svg {
+  display: block;
+  width: 100%;
+  fill: var(--ink);
+  font: 18px "IBM Plex Mono";
+}
+.lineTitle {
+  justify-content: space-between;
+  font-size: 15px;
+}
+.lineTitle span + span,
+.lineTitle b {
+  color: var(--rust);
+}
+.expGrid select {
+  width: 100%;
+  display: block;
+  border: 1px solid #96aba4;
+  padding: 10px 4px;
+  background: white;
+  border-radius: 6px;
+  font: 15px "IBM Plex Sans";
+  color: var(--ink);
+  margin-top: 6px;
+}
+.expGrid label {
+  margin: 14px 0;
+}
+.expGrid section + section p {
+  font-size: 15px;
+}
+.expGrid button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.expGrid .primary,
+.expGrid #drill {
+  width: 100%;
+  justify-content: center;
+}
+.stations {
+  gap: 5px;
+}
+.stations button {
+  flex: 1;
+  padding: 8px 4px;
+  justify-content: center;
+}
+.stations [aria-pressed="true"] {
+  background: var(--sea);
+  color: white;
+}
+.logWrap {
+  overflow: auto;
+  margin: 18px 0;
+}
+.logWrap table {
+  white-space: nowrap;
+}
+.logWrap :is(td, th):nth-child(-n + 2) {
+  text-align: left;
+  font-family: "IBM Plex Sans";
+}
+.mission details {
+  padding: 16px 0;
+}
+#report {
+  padding: 24px;
+  border-left: 4px solid var(--sea);
+}
+@media (max-width: 950px) {
+  .expGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .expGrid section,
+  #report {
+    padding: 14px;
+  }
+  .expGrid svg {
+    font-size: 21px;
+  }
+  .cases {
+    gap: 0 10px;
+  }
+  .cases a {
+    font-size: 15px;
+  }
+  .stations button {
+    font-size: 14px;
+    min-width: 43px;
+  }
+  .mission .lineTitle {
+    gap: 4px;
+  }
+}
+@media (max-width: 560px) {
+  .stations {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+  }
+  .stations button {
+    min-width: 0;
+    padding: 9px 0;
+    font-size: 13px;
+  }
+  .expGrid svg {
+    font-size: 19px;
+  }
+}
