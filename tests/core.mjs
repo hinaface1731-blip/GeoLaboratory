@@ -29,3 +29,5 @@ for (const s of [42, 43, 44])
     assert.deepEqual(models, inverse(w, s).models);
     console.log(s, w, models[0].rms, models.filter((m) => m.rms <= 1).length);
   }
+assert.equal(inverse(false,42).models.filter(m=>m.rms<=1).length,52)
+assert.equal(inverse(true,42).models.filter(m=>m.rms<=1).length,2)

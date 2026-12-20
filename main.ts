@@ -366,7 +366,7 @@ function compute(v: number[]) {
   }
   const log = [1, 2, 4, 5].includes(step);
   $("#output").innerHTML =
-    `<h3>${result}</h3>${extra}<div class="muted">${cols[1]} ↑ &nbsp; ${cols[0]} → &nbsp; (${log ? "log–log" : t("линейная", "linear")})</div>${plot(log, [a, c, 100, skin(b, a), d, 1][step])}<details><summary>${t("Таблица значений", "Value table")}</summary><table><thead><tr>${cols.map((s) => "<th>" + s + "</th>").join("")}</tr></thead><tbody>${rows.map((r) => "<tr>" + r.map((x) => "<td>" + fmt(x) + "</td>").join("") + "</tr>").join("")}</tbody></table></details>`;
+    `<h3>${result}</h3>${extra}<div class="muted">${cols[1]} ↑ &nbsp; ${cols[0]} → &nbsp; (${log ? "log–log" : t("линейная", "linear")})</div>${plot(log, [a, c, 100, step === 3 ? skin(b, a) : 1, d, 1][step])}<details><summary>${t("Таблица значений", "Value table")}</summary><table><thead><tr>${cols.map((s) => "<th>" + s + "</th>").join("")}</tr></thead><tbody>${rows.map((r) => "<tr>" + r.map((x) => "<td>" + fmt(x) + "</td>").join("") + "</tr>").join("")}</tbody></table></details>`;
 }
 function lesson(kind: string) {
   const [name, desc, q, formula, explain, key] = labels()[step],

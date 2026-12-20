@@ -31,6 +31,7 @@ for (const width of [1440, 390, 768, 1280, 1920]) {
   ]) {
     await p.goto("http://127.0.0.1:5173/#" + route);
     await p.waitForTimeout(90);
+    if (/[0-5]$/.test(route)) await p.waitForSelector(".graph");
     await p.evaluate(() => document.fonts.ready);
     if (
       await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)
@@ -67,6 +68,11 @@ await p.click("#lang");
 await p.click('nav a[href="#lab"]');
 await p.fill("input", "Wenner");
 assert.equal(await p.locator(".row:visible").count(), 1);
+await p.goto("http://127.0.0.1:5190/GeoLab.html#demo5");
+await p.context().setOffline(true);
+await p.waitForSelector("#band",{timeout:5000});
+await p.click("#band");
+assert.match(await p.innerText("#output h3"),/· 2$/);
 await browser.close();
 assert.deepEqual(errors, []);
 console.log("PASS");
