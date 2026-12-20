@@ -1,3 +1,4 @@
+import { stopTraverse, drawTraverse } from "./profileWidget";
 import {
   base,
   bounds,
@@ -246,7 +247,9 @@ export function earth(root: HTMLElement, t: T) {
  <div class="earthActions"><button id="saveBasin">↓ ${t("Модель JSON", "Model JSON")}</button><button id="loadBasin">↑ ${t("Открыть JSON", "Open JSON")}</button><input type="file" hidden id="basinFile" accept=".json"><button id="surveyCSV">↓ ${t("Профиль CSV", "Profile CSV")}</button><button id="curveCSV">↓ ${t("ВЭЗ и МТ · CSV", "VES & MT · CSV")}</button></div><p id="basinStatus" role="status"></p></section>`;
   const controls = root.querySelectorAll<HTMLInputElement>("[data-param]");
   const buttons = root.querySelectorAll<HTMLButtonElement>("[data-stage]");
+  let linked = false;
   function redraw() {
+    stopTraverse();
     try {
       localStorage.setItem(fileType, JSON.stringify(b));
       localStorage.setItem(fileType + "-reference", JSON.stringify(snapshot));
@@ -461,8 +464,24 @@ export function earth(root: HTMLElement, t: T) {
    spacings.map((p, i) =>
      [p, now.ves[i], frequencies[i], now.mt[i].rho, now.mt[i].phase].map(fmt),
    ),
- )}</details></section>`
+ )}</details></section>
+ <section class="ertLink"><h2>${t("Что меняет разлом?", "What changes at the fault?")}</h2><p>${t("Сопоставьте 2,5D электротомографию с локальными колонками. Окно длиной 120 м следует за скважиной. Для профиля через разлом перенесите скважину на 400 м.", "Compare 2.5D tomography with local columns. A 120 m window follows the borehole. Move to 400 m to straddle the fault.")}</p>
+ <div class="earthActions"><button id="compareDC" aria-pressed="${linked}">${linked ? t("Отключить ЭРТ", "Turn off ERT") : t("Рассчитать ЭРТ", "Compute ERT")}</button><button id="atFault">x = 400 ${m}</button><a href="#ert">${t("Инверсия на примере блока", "Block inversion lab")} →</a></div><div id="compareResult"></div></section>`
         : `<button class="primary" id="present">${t("К современной модели и измерениям", "Present-day model and surveys")} →</button>`;
+    if (stage === 3) {
+      get("#compareDC").onclick = () => {
+        linked = !linked;
+        redraw();
+        get("#compareDC").focus({ preventScroll: true });
+      };
+      get("#atFault").onclick = () => {
+        linked = true;
+        if (b.station === 400) redraw();
+        else update("station", 400);
+        get("#atFault").focus({ preventScroll: true });
+      };
+      if (linked) drawTraverse(get("#compareResult"), b, t);
+    }
     if (expanded && stage === 3)
       (get(".soundings details") as HTMLDetailsElement).open = true;
     if (stage < 3)

@@ -31,6 +31,15 @@ const snap = async (name, widths) => {
   }
 };
 await snap("basin", [1440, 390, 320, 768, 1024, 1280, 1920]);
+await p.click("#atFault");
+await p.waitForSelector("#profileDownload");
+assert.match(await p.innerText("#compareResult"), /1.4745/);
+await p.click("#compareResult summary");
+assert.match(await p.innerText("#compareResult table"), /120.66/);
+await p.click("#compareResult summary");
+await snap("traverse", [1440, 390, 320, 768, 1920]);
+await p.click("#compareDC");
+await p.click("#resetEarth");
 assert.match(await p.innerText("#gravityAt"), /-0.1958/);
 for (const stage of [0, 1, 2, 3]) await p.click('[data-stage="' + stage + '"]');
 const slider = (k) => p.locator('[data-param="' + k + '"]');
@@ -99,6 +108,8 @@ await p.waitForSelector("#basinScene");
 await p.context().setOffline(true);
 await slider("reaction").press("End");
 assert.notEqual(await metric(), start);
+await p.click("#atFault");
+await p.waitForSelector("#profileDownload");
 await browser.close();
 assert.deepEqual(errors, []);
 console.log("Basin passed");

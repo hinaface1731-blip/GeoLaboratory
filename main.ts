@@ -1,3 +1,4 @@
+import { stopTraverse } from "./profileWidget";
 import { assessment, library } from "./assessment";
 import { advanced, stopForward, surveyLinks } from "./advanced";
 import { missions } from "./missions";
@@ -178,6 +179,7 @@ function list(lab = false) {
     .join("");
 }
 function welcome(next: number) {
+  const path = resume(t);
   const items = [
     [
       "book-open",
@@ -207,14 +209,14 @@ function welcome(next: number) {
       ),
     ],
   ];
-  main.innerHTML = `<section class="cover"><div class="wrap"><small><i></i>${t("Интерактивные науки о Земле", "Interactive Earth science")}</small><h1>${t("Что скрыто<br>под землёй?", "What lies<br>underground?")}</h1><p>${t("Изучайте геофизику на опытах. Измеряйте поля, меняйте свойства пород и проверяйте свои гипотезы.", "Explore geophysics through experiments. Measure fields, change rock properties and test your hypotheses.")}</p><div class="startActions"><a class="primary" href="#home">${t("Начать исследование", "Start exploring")}${icon("arrow-right")}</a><a href="#${done.size && next >= 0 ? "learn" + next : "demo0"}">${icon(done.size && next >= 0 ? "book-open" : "play")}${done.size && next >= 0 ? t("Продолжить курс", "Resume course") : t("Смотреть демо", "View demo")}</a></div></div></section><section class="wrap doors">${items.map(([symbol, url, n, p]) => `<a href="#${url}">${icon(symbol)}<div><strong>${n} ${icon("arrow-right")}</strong><span>${p}</span></div></a>`).join("")}</section><div id="fieldPlate"></div>${gallery(t)}`;
+  main.innerHTML = `<section class="cover"><div class="wrap"><small><i></i>${t("Интерактивные науки о Земле", "Interactive Earth science")}</small><h1>${t("Что скрыто<br>под землёй?", "What lies<br>underground?")}</h1><p>${t("Изучайте геофизику на опытах. Измеряйте поля, меняйте свойства пород и проверяйте свои гипотезы.", "Explore geophysics through experiments. Measure fields, change rock properties and test your hypotheses.")}</p><div class="startActions"><a class="primary" href="#home">${t("Начать исследование", "Start exploring")}${icon("arrow-right")}</a><a href="#${path.count ? path.link.slice(1) : done.size && next >= 0 ? "learn" + next : "demo0"}">${icon(path.count || (done.size && next >= 0) ? "book-open" : "play")}${path.count || (done.size && next >= 0) ? t("Продолжить курс", "Resume course") : t("Смотреть демо", "View demo")}</a></div></div></section><section class="wrap doors">${items.map(([symbol, url, n, p]) => `<a href="#${url}">${icon(symbol)}<div><strong>${n} ${icon("arrow-right")}</strong><span>${p}</span></div></a>`).join("")}</section><div id="fieldPlate"></div>${gallery(t)}`;
   fieldPlate($("#fieldPlate"), t);
 }
 function home(next: number) {
   const idx = Math.max(next, 0);
   const path = resume(t);
   main.innerHTML = `<section class="wrap home"><div class="heading"><h1>${t("Моя лаборатория", "My laboratory")}</h1><a href="#learn">${t("Программа курса", "Course outline")} ${icon("arrow-right")}</a></div>
- <div class="resume"><div><small>${t("Науки о Земле", "Earth sciences")} · ${path.count} / ${path.total}</small><h2>${path.name}</h2><p>${t("Расчётное занятие", "Calculation")} · ${t(...(path.next.x.split("|").concat(path.next.x).slice(0, 2) as [string, string]))} → ${t(...(path.next.y.split("|").concat(path.next.y).slice(0, 2) as [string, string]))}</p>
+ <div class="resume"><div><small>${t("Науки о Земле", "Earth sciences")} · ${path.count} / ${path.total}</small><h2>${path.name}</h2><p>${t("Расчётное занятие", "Calculation")} · ${path.input} → ${path.output}</p>
  <div class="progress">${t("Электроразведка", "Electrical methods")} · ${done.size} ${t("из 6", "of 6")} <progress value="${done.size}" max="6"></progress></div></div>
  ${terrain()}<a class="primary" href="${path.link}">${path.count ? t("Продолжить", "Continue") : t("Начать курс", "Start course")}${icon("arrow-right")}</a></div>
  <div class="homeLinks"><a href="#learn${idx}">${icon("book-open")} ${t("Электроразведка", "Electrical methods")}</a><a href="#mission-water">${icon("activity")} ${t("Полевые задачи", "Field missions")}</a><a href="#earth">${icon("layers")} ${t("Полигон", "Basin")}</a><a href="#exam-1">${t("Итоговая работа", "Final assessment")} →</a><a href="#library">${t("Библиотека", "Library")} →</a></div>
@@ -242,6 +244,7 @@ function home(next: number) {
 function render() {
   stopStudio();
   stopForward();
+  stopTraverse();
   document.documentElement.lang = en ? "en" : "ru";
   const route = location.hash.slice(1),
     match = /^(learn|lab|demo)([0-5])$/.exec(route);
@@ -280,6 +283,25 @@ function render() {
   document.title = title + " · GeoLab";
   $("header").innerHTML =
     `<div class="wrap bar"><a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#194d44" d="M1 10L18 2L35 10L18 18ZM1 15L18 23L35 15V20L18 28L1 20Z"/><path fill="#b95735" d="M1 24L18 32L35 24V28L18 36L1 28Z"/></svg>GeoLab</a><nav>${sections.map((v, i) => `<a ${active === v ? 'aria-current="page" class="active"' : ""} href="#${v}">${tabs[i]}</a>`).join("")}</nav><button id="lang" aria-label="${t("Переключить на английский", "Switch to Russian")}">${icon("globe")}${en ? "EN" : "RU"}</button><a class="mode" href="${demo ? "#home" : "#demo0"}">${icon("monitor")}${demo ? t("Выход", "Exit") : t("Демо", "Demo")}</a></div>`;
+  if (demo && document.fullscreenEnabled) {
+    const full = document.createElement("button");
+    full.id = "fullDemo";
+    full.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>';
+    full.title = t("Полноэкранный режим", "Full screen");
+    full.setAttribute("aria-label", full.title);
+    full.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        full.hidden = true;
+      }
+    };
+    $(".mode").before(full);
+  }
+  if (!demo && document.fullscreenElement === document.documentElement)
+    void document.exitFullscreen();
   $("#lang").onclick = () => {
     en = !en;
     localStorage.lang = en ? "en" : "ru";
@@ -359,21 +381,20 @@ function render() {
     icons();
     return;
   }
-  const lab = true;
-  main.innerHTML = `<section class="wrap syllabus"><div class="heading"><h2>${lab ? tabs[2] : t("Программа курса", "Course outline")}</h2>${lab ? `<input type="search" placeholder="${t("Поиск по темам", "Search topics")}">` : `<div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div>`}</div>${lab ? `<a class="row studioLink" href="#ves" data-search="ВЭЗ VES Шлюмберже Schlumberger инверсия inversion 1D"><span class="num">1D</span>${miniature(2)}<div><strong>${t("Многослойное ВЭЗ", "Layered VES")}</strong><div class="muted">${t("Три слоя, две установки и слепая инверсия", "Three layers, two arrays and blind inversion")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>` : ""}${surveyLinks(t)}${list(lab)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
-  if (lab)
-    $("input").oninput = () => {
-      let count = 0;
-      document.querySelectorAll<HTMLElement>(".row").forEach((el) => {
-        el.hidden = !el.dataset
-          .search!.toLowerCase()
-          .includes(
-            ($("input") as HTMLInputElement).value.toLowerCase().trim(),
-          );
-        if (!el.hidden) count++;
-      });
-      $("#empty").hidden = count > 0;
-    };
+  main.innerHTML = `<section class="wrap syllabus"><div class="heading"><h2>${tabs[2]}</h2><input type="search" aria-label="${t("Поиск по темам", "Search topics")}" placeholder="${t("Поиск по темам", "Search topics")}"></div>
+ <a class="row studioLink" href="#ves" data-search="ВЭЗ VES Шлюмберже Schlumberger инверсия inversion 1D"><span class="num">1D</span>${miniature(2)}<div><strong>${t("Многослойное ВЭЗ", "Layered VES")}</strong><div class="muted">${t("Три слоя, две установки и слепая инверсия", "Three layers, two arrays and blind inversion")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
+ ${surveyLinks(t)}${list(true)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
+  $("input").oninput = () => {
+    const value = ($("input") as HTMLInputElement).value.toLowerCase().trim();
+    let count = 0;
+    main.querySelectorAll<HTMLElement>(".row").forEach((el) => {
+      el.hidden = !((el.textContent ?? "") + " " + el.dataset.search)
+        .toLowerCase()
+        .includes(value);
+      if (!el.hidden) count++;
+    });
+    $("#empty").hidden = count > 0;
+  };
   icons();
 }
 let three = false;
@@ -545,7 +566,9 @@ function lesson(kind: string) {
     store = "v1-" + step + (three ? "-3" : "");
   let vals = params.map((p) => p[3]);
   try {
-    const saved = JSON.parse(localStorage[store]);
+    const saved = JSON.parse(
+      demo ? sessionStorage["demo-" + store] : localStorage[store],
+    );
     if (
       vals.every(
         (_, i) =>
@@ -575,12 +598,14 @@ function lesson(kind: string) {
       (input.oninput = () => {
         vals[i] = +input.value;
         input.previousElementSibling!.textContent = input.value;
-        localStorage[store] = JSON.stringify(vals);
+        if (demo) sessionStorage["demo-" + store] = JSON.stringify(vals);
+        else localStorage[store] = JSON.stringify(vals);
         compute(vals);
       }),
   );
   $("#reset").onclick = () => {
-    localStorage.removeItem(store);
+    if (demo) sessionStorage.removeItem("demo-" + store);
+    else localStorage.removeItem(store);
     wide = reveal = false;
     render();
   };
@@ -609,7 +634,7 @@ function lesson(kind: string) {
     (el) =>
       (el.onclick = () => {
         const ok = el.dataset.answer === key;
-        if (ok) {
+        if (ok && !demo) {
           done.add(String(step));
           localStorage.completed = [...done].join("");
         }

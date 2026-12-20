@@ -5,10 +5,14 @@ export const wenner = Array.from({ length: 4 }, (_, i) =>
 const baseline = new Map<number, number[]>();
 // Transverse Fourier transform. Node-centred control volumes. A cell
 // contributes half its conductivity to each parallel face connection.
-function potentials(body: Body, h: number) {
+function potentials(
+  body: Body,
+  h: number,
+  section?: (x: number, z: number, v: number) => [number, number],
+) {
   const side = Array.from({ length: 11 }, (_, i) => h * 1.6 ** (i + 1));
   const dx = [...side.slice().reverse(), ...Array(120 / h).fill(h), ...side];
-  const dz = [...Array(35 / h).fill(h), ...side];
+  const dz = [...Array((section ? 95 : 35) / h).fill(h), ...side];
   const nz = dz.length + 1,
     N = (dx.length + 1) * nz,
     band = nz + 1;
@@ -30,9 +34,12 @@ function potentials(body: Body, h: number) {
         Math.abs(x + u / 2 - body.center) < 15 &&
         z + v / 2 > body.top &&
         z + v / 2 < body.top + 15;
-      const sigma = 1 / (inside ? body.rho : 100);
-      edge(i, i + 1, (sigma * u) / (2 * v));
-      edge(i + nz, i + nz + 1, (sigma * u) / (2 * v));
+      const homogeneous = 1 / (inside ? body.rho : 100);
+      const [sigma, normal] = section
+        ? section(x + u / 2, z, v)
+        : [homogeneous, homogeneous];
+      edge(i, i + 1, (normal * u) / (2 * v));
+      edge(i + nz, i + nz + 1, (normal * u) / (2 * v));
       edge(i, i + nz, (sigma * v) / (2 * u));
       edge(i + 1, i + nz + 1, (sigma * v) / (2 * u));
       for (const p of [i, i + 1, i + nz, i + nz + 1])
@@ -290,4 +297,14 @@ export function experiment(
     fits.sort((a, b) => a.chi - b.chi);
   }
   return { observed, exact, sigma, fits: fits.slice(0, 3) };
+}
+
+let layeredRef: number[] | undefined;
+export function traverse(
+  section: (x: number, z: number, v: number) => [number, number],
+) {
+  const body = { center: 0, top: 0, rho: 100 };
+  layeredRef ??= potentials(body, 2.5, () => [0.01, 0.01]);
+  const values = potentials(body, 2.5, section);
+  return values.map((y, i) => (100 * y) / layeredRef![i]);
 }

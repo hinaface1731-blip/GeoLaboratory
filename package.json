@@ -7,7 +7,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "node tests/core.mjs && node tests/ves.mjs && node tests/basin.mjs && node tests/curriculum.mjs && node tests/expeditions.mjs && node tests/forward.mjs && node tests/observations.mjs",
+    "test": "node tests/core.mjs && node tests/ves.mjs && node tests/basin.mjs && node tests/curriculum.mjs && node tests/expeditions.mjs && node tests/forward.mjs && node tests/observations.mjs && node tests/traverse.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "lint": "eslint *.ts",

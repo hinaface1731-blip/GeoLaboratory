@@ -63,6 +63,8 @@ export function resume(t: T) {
     next,
     link: route(next.id),
     name: tr(next.title),
+    input: tr(next.x),
+    output: tr(next.y),
     count: completed.length,
     total: topics.length,
   };

@@ -857,3 +857,38 @@ aside h3 {
     padding-bottom: 61vw;
   }
 }
+#fullDemo {
+  padding: 11px;
+}
+@media (min-width: 2200px) {
+  body.demo {
+    zoom: 1.35;
+  }
+}
+@media (min-width: 3050px) {
+  body.demo {
+    zoom: 1.7;
+  }
+}
+@media (min-width: 3600px) {
+  body.demo {
+    zoom: 1.95;
+  }
+}
+@media (max-width: 410px) {
+  .demo .bar {
+    gap: 6px;
+  }
+  .demo .bar .logo {
+    font-size: 20px;
+    gap: 4px;
+  }
+  .demo .bar .logo svg {
+    width: 28px;
+  }
+  .demo #fullDemo,
+  .demo #lang,
+  .demo .mode {
+    padding: 7px 5px;
+  }
+}

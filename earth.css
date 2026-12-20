@@ -388,3 +388,32 @@
   color: var(--sea);
   font-weight: 500;
 }
+.ertLink {
+  margin: 36px 0;
+}
+.transectFlex {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  gap: 24px;
+  align-items: center;
+  background: var(--paper);
+  padding: 20px;
+  border-radius: 10px;
+}
+.transectFlex svg {
+  display: block;
+  width: 100%;
+  font: 16px "IBM Plex Mono";
+}
+#compareResult {
+  margin-top: 22px;
+}
+@media (max-width: 855px) {
+  .transectFlex {
+    grid-template-columns: 100%;
+    padding: 12px;
+  }
+  .transectFlex svg {
+    font-size: 17px;
+  }
+}
