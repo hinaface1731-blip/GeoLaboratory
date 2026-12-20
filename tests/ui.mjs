@@ -1,0 +1,72 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch({
+  executablePath: "/usr/bin/chromium",
+  args: ["--no-sandbox"],
+});
+const p = await browser.newPage();
+const errors = [];
+p.on("response", (r) => {
+  if (r.status() >= 400) errors.push(r.url());
+});
+p.on("pageerror", (e) => errors.push(e.message));
+p.on("console", (m) => {
+  if (m.type() === "error") errors.push(m.text());
+});
+await p.goto("http://127.0.0.1:5173/");
+await p.waitForSelector(".intro");
+for (const width of [1440, 390, 768, 1280, 1920]) {
+  await p.setViewportSize({ width, height: width === 390 ? 844 : 1080 });
+  for (const route of [
+    "",
+    "learn",
+    "lab",
+    "about",
+    "learn0",
+    "learn1",
+    "learn2",
+    "learn3",
+    "learn4",
+    "demo5",
+  ]) {
+    await p.goto("http://127.0.0.1:5173/#" + route);
+    await p.waitForTimeout(90);
+    await p.evaluate(() => document.fonts.ready);
+    if (
+      await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)
+    )
+      errors.push([width, route]);
+    await p.screenshot({
+      path: "/tmp/g" + width + route + ".png",
+      fullPage: true,
+    });
+  }
+}
+await p.goto("http://127.0.0.1:5173/#learn0");
+await p.waitForSelector("input");
+await p.locator("input").first().press("ArrowRight");
+await p.reload();
+await p.waitForSelector("output");
+assert.equal(await p.locator("output").first().innerText(), "25");
+await p.click("#reset");
+assert.match(await p.innerText("#output"), /96/);
+for (const k of "110121") {
+  await p.click('[data-answer="' + k + '"]');
+  assert.match(await p.innerText("[role=status]"), /Верно/);
+  if (await p.locator("#band").count()) {
+    await p.click("#band");
+    await p.click("#truth");
+    assert.match(await p.innerText("#output"), /Истина/);
+    await Promise.all([p.waitForEvent("download"), p.click("#csv")]);
+  }
+  await p.click(".primary");
+  await p.waitForTimeout(100);
+}
+assert.match(await p.innerText(".progress"), /6 из 6/);
+await p.click("#lang");
+await p.click('nav a[href="#lab"]');
+await p.fill("input", "Wenner");
+assert.equal(await p.locator(".row:visible").count(), 1);
+await browser.close();
+assert.deepEqual(errors, []);
+console.log("PASS");

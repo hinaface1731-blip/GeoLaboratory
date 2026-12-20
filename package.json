@@ -10,7 +10,8 @@
     "test": "node tests/core.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
-    "lint": "eslint *.ts"
+    "lint": "eslint *.ts",
+    "e2e": "node tests/ui.mjs"
   },
   "keywords": [],
   "author": "",

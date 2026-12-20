@@ -1,0 +1,448 @@
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-serif/500.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "./style.css";
+import {
+  createIcons,
+  ArrowRight,
+  ArrowLeft,
+  ChevronRight,
+  Clock3,
+  BookOpen,
+  RotateCcw,
+  Globe,
+  Monitor,
+  Check,
+  Download,
+  Play,
+  Layers,
+  Search,
+  Activity,
+} from "lucide";
+import { ohm, field, ves, skin, mt, inverse } from "./core";
+const $ = (q: string) => document.querySelector<HTMLElement>(q)!;
+const icon = (s: string) => `<i data-lucide="${s}"></i>`;
+const icons = () =>
+  createIcons({
+    icons: {
+      ArrowRight,
+      ArrowLeft,
+      ChevronRight,
+      Clock3,
+      BookOpen,
+      RotateCcw,
+      Globe,
+      Monitor,
+      Check,
+      Download,
+      Play,
+      Layers,
+      Search,
+      Activity,
+    },
+  });
+const main = $("main");
+let en = localStorage.lang === "en";
+const t = (a: string, b: string) => (en ? b : a);
+let step = 0,
+  demo = false,
+  wide = false,
+  reveal = false;
+const done = new Set(
+  [...(localStorage.completed || "")].filter((x) => /[0-5]/.test(x)),
+);
+const labels = () => [
+  [
+    t("Закон Ома", "Ohm’s law"),
+    t(
+      "Связь напряжения, тока и сопротивления",
+      "Voltage, current and resistance",
+    ),
+    t(
+      "Если удвоить R при том же U, что произойдёт с током?",
+      "Double R at fixed voltage. What happens to current?",
+    ),
+    "I = U / R　 P = UI",
+    t(
+      "Ток обратно пропорционален R. Для однородного цилиндра R = ρL/S, поэтому сопротивление зависит и от формы образца. Контакты идеальны.",
+      "Current varies inversely with R. For a uniform cylinder R = ρL/S, so geometry matters. Contacts are ideal.",
+    ),
+    "1",
+  ],
+  [
+    t("Электрическое поле", "Electric field"),
+    t("Потенциал и установка Веннера", "Potential and the Wenner array"),
+    t(
+      "Как изменится ΔU при удвоении расстояния a?",
+      "Double spacing a. How does ΔU change?",
+    ),
+    "ΔU = ρI / (2πa)",
+    t(
+      "На поверхности однородного полупространства φ = ρI(1/AM − 1/BM)/(2π) в точке M. В линии A–M–N–B все шаги равны a. При расширении установки разность потенциалов падает.",
+      "At M on a uniform half-space φ = ρI(1/AM − 1/BM)/(2π). A–M–N–B are equally spaced. A wider array measures a smaller voltage.",
+    ),
+    "1",
+  ],
+  [
+    t(
+      "Вертикальное электрическое зондирование",
+      "Vertical electrical sounding",
+    ),
+    t("ВЭЗ в двухслойной среде", "Two-layer VES"),
+    t(
+      "При ρ₂ > ρ₁ как изменится ρₐ при переходе от очень малых разносов к очень большим?",
+      "For ρ₂ > ρ₁, how does apparent resistivity change from very short to very long spacings?",
+    ),
+    "ρₐ = 2πa ΔU / I",
+    t(
+      "При малом шаге доминирует верхний слой. При большом ρₐ стремится к ρ₂. Разнос не равен глубине. Модель Веннера, горизонтальная граница, метод изображений.",
+      "Short spacings sample mostly the top layer. At long spacings ρₐ approaches ρ₂. Spacing is not depth. Wenner array, horizontal interface, image series.",
+    ),
+    "0",
+  ],
+  [
+    t("Скин-эффект", "Skin effect"),
+    t("Затухание электромагнитного поля", "Electromagnetic attenuation"),
+    t(
+      "Как изменится δ при росте частоты?",
+      "What happens to δ at higher frequencies?",
+    ),
+    "δ = √(ρ / πμ₀f)",
+    t(
+      "За δ амплитуда падает до 1/e исходной. Это масштаб затухания в однородном проводнике, а не глубина объекта или разрешение.",
+      "Amplitude falls to 1/e over δ. This scale in a uniform conductor does not locate an interface or measure resolution.",
+    ),
+    "1",
+  ],
+  [
+    t("МТЗ и АМТЗ", "MT and AMT"),
+    t("Импеданс, фаза и частота", "Impedance, phase and frequency"),
+    t(
+      "Если ρ₁ = ρ₂, как изменится ρₐ с частотой?",
+      "If both resistivities match, how does ρₐ vary with frequency?",
+    ),
+    "ρₐ = |Eₓ / Hᵧ|² / (2πfμ₀)",
+    t(
+      "Естественное поле приближаем плоской волной. В однородной Земле ρₐ постоянно, фаза 45°. Измените толщину при контрасте слоёв и найдите переход. Время exp(+iωt), z вниз.",
+      "Assume a natural plane wave. Uniform ground gives constant ρₐ and 45° phase. Vary thickness at nonzero contrast and find the transition. Time exp(+iωt), z down.",
+    ),
+    "2",
+  ],
+  [
+    t("Инверсия и эквивалентность", "Inversion and equivalence"),
+    t("Несколько моделей для одних данных", "Multiple models for one dataset"),
+    t(
+      "Как изменится число допустимых моделей для seed 42 после расширения диапазона?",
+      "How does widening the band change the acceptable model count for seed 42?",
+    ),
+    "RMS = √⟨[ln(ρₚ / ρₒ) / 0.05]²⟩",
+    t(
+      "Высокие частоты помогают отделить толщину от сопротивления. Минимум ошибки не доказывает истинность. Перебор 1089 пар без регуляризации, основание известно (300 Ом·м). Синтетика на той же сетке, равномерный шум в ln ρ с σ = 0,05.",
+      "High frequencies help distinguish thickness from resistivity. Best fit does not prove truth. Exhaustive search over 1089 pairs, no penalty, known 300 Ω·m basement. Same-grid synthetic example with uniform log noise, σ = 0.05.",
+    ),
+    "1",
+  ],
+];
+const time = [4, 5, 7, 4, 7, 8];
+const unit = () => t("Ом·м", "Ω·m");
+const paths = [
+  "M10 30H33L38 19L46 41L54 19L62 41L70 19L75 30H100",
+  "M10 12H100M22 6V18M85 6V18M22 14Q53 90 85 14M22 14Q53 60 85 14M22 14Q53 40 85 14",
+  "M8 17H102M8 30H102M8 44H102M22 7V21M44 7V21M66 7V21M88 7V21M12 54L32 44M34 54L54 44M56 54L76 44M78 54L98 44",
+  "M8 30Q18 -18 30 30T50 30T70 30T90 30L102 30",
+  "M9 49H103M10 49V8M16 15C50 15 45 44 96 41M16 29Q56 54 96 22",
+  "M9 48Q34 45 54 15T102 12M9 44Q31 51 54 22T102 16",
+];
+function miniature(i: number) {
+  return `<svg viewBox="0 0 110 60" class="mini m${i}"><path fill="none" stroke="currentColor" stroke-width="1.8" d="${paths[i]}"/></svg>`;
+}
+function terrain() {
+  return `<div class="terrain"><img src="/block.webp" alt="${t("Схема складчатых слоёв с электродами на поверхности", "Schematic folded strata with surface electrodes")}"><svg viewBox="0 0 1000 917"><path d="M126 407L558 594" stroke="#fff" stroke-width="4" stroke-dasharray="10 7"/>${[..."AMNB"].map((c, i) => `<g transform="translate(${126 + 144 * i},${407 + 62 * i})"><path stroke="#243531" stroke-width="5" d="M0 6V-65"/><circle cy="-65" r="12" fill="#c75a30" stroke="white" stroke-width="4"/><text y="-89" text-anchor="middle" font-size="31" font-weight="600" stroke="#f6f5ec" stroke-width="6" paint-order="stroke">${c}</text></g>`).join("")}</svg></div>`;
+}
+function list(lab = false) {
+  return labels()
+    .map(
+      ([name, desc], i) =>
+        `<a class="row" href="#${lab ? "lab" : "learn"}${i}" data-search="${name} ${desc}"><span class="num ${done.has(String(i)) ? "ok" : ""}">${done.has(String(i)) ? icon("check") : "0" + (i + 1)}</span>${miniature(i)}<div><strong>${name}</strong><div class="muted">${desc}</div></div><span class="duration">${icon("clock-3")}${time[i]} ${t("мин", "min")}</span>${icon("chevron-right")}</a>`,
+    )
+    .join("");
+}
+function render() {
+  document.documentElement.lang = en ? "en" : "ru";
+  const route = location.hash.slice(1),
+    match = /^(learn|lab|demo)([0-5])$/.exec(route);
+  demo = match?.[1] === "demo";
+  document.body.classList.toggle("demo", demo);
+  const tabs = [
+    t("Обзор", "Discover"),
+    t("Обучение", "Learn"),
+    t("Лаборатории", "Labs"),
+    t("Методика", "Methods"),
+  ];
+  const active = match ? match[1] : route;
+  $("header").innerHTML =
+    `<div class="wrap bar"><a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#194d44" d="M1 10L18 2L35 10L18 18ZM1 15L18 23L35 15V20L18 28L1 20Z"/><path fill="#b95735" d="M1 24L18 32L35 24V28L18 36L1 28Z"/></svg>GeoLab</a><nav>${["", "learn", "lab", "about"].map((v, i) => `<a class="${active === v ? "active" : ""}" href="#${v}">${tabs[i]}</a>`).join("")}</nav><button id="lang">${icon("globe")}${en ? "EN" : "RU"}</button><a class="mode" href="${demo ? "#" : "#demo0"}">${icon("monitor")}${demo ? t("Выход", "Exit") : t("Демо", "Demo")}</a></div>`;
+  $("#lang").onclick = () => {
+    en = !en;
+    localStorage.lang = en ? "en" : "ru";
+    render();
+  };
+  if (match) {
+    step = +match[2];
+    lesson(match[1]);
+    icons();
+    return;
+  }
+  if (route === "about") {
+    main.innerHTML = `<article><h1>${tabs[3]}</h1><p>${t("Учебные расчёты в СИ. Схема горного массива на обложке иллюстративна. ВЭЗ и МТ рассчитаны для горизонтальных изотропных слоёв без рельефа, μ = μ₀. Пренебрегаем токами смещения.", "Educational SI calculations. The mountain block is illustrative. VES and MT assume horizontal isotropic layers without terrain, μ = μ₀ and negligible displacement current.")}</p>${labels()
+      .map(([n, , , f, e]) => `<h3>${n}</h3><b>${f}</b><p>${e}</p>`)
+      .join(
+        "",
+      )}<a href="https://doi.org/10.1190/1.1437915">Cagniard (1953) ↗</a> · <a href="https://em.geosci.xyz/">EM GeoSci ↗</a> · <a href="https://github.com/hinaface1731-blip/mt_inv">mt_inv ↗</a></article>`;
+    icons();
+    return;
+  }
+  const next = labels().findIndex((_, i) => !done.has(String(i)));
+  const lab = route === "lab";
+  main.innerHTML =
+    (route
+      ? ""
+      : `<section class="hero"><div class="wrap intro"><div class="copy"><small><i></i>${t("Курс по геофизике", "Geophysics course")}</small><h1>${t("Электроразведка", "Electrical methods")}</h1><p>${t("Узнайте, как электрические и магнитные поля помогают исследовать недра Земли. От закона Ома до восстановления модели по измерениям.", "Explore the Earth with electric and magnetic fields. Work from Ohm’s law to recovering a subsurface model from measurements.")}</p><div class="meta">${icon("book-open")} 6 ${t("уроков", "lessons")} <em></em>${icon("clock-3")} 35 ${t("мин", "min")}<em></em>${icon("layers")}${t("Базовый уровень", "Beginner")}</div><a class="primary" href="#learn${Math.max(0, next)}">${done.size === 6 ? t("Повторить курс", "Review course") : done.size ? t("Продолжить", "Continue") : t("Начать обучение", "Start learning")}${icon("arrow-right")}</a></div>${terrain()}</div></section>`) +
+    `<section class="wrap syllabus"><div class="heading"><h2>${lab ? tabs[2] : t("Программа курса", "Course outline")}</h2>${lab ? `<input type="search" placeholder="${t("Поиск по темам", "Search topics")}">` : `<div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div>`}</div>${list(lab)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
+  if (lab)
+    $("input").oninput = () => {
+      let count = 0;
+      document.querySelectorAll<HTMLElement>(".row").forEach((el) => {
+        el.hidden = !el.dataset
+          .search!.toLowerCase()
+          .includes(
+            ($("input") as HTMLInputElement).value.toLowerCase().trim(),
+          );
+        if (!el.hidden) count++;
+      });
+      $("#empty").hidden = count > 0;
+    };
+  icons();
+}
+type Param = [string, number, number, number];
+function fields(): Param[] {
+  const m = t("м", "m"),
+    rho: Param = ["ρ₁ · " + unit(), 5, 500, 20],
+    layers: Param[] = [
+      rho,
+      ["h · " + m, 5, 500, 100],
+      ["ρ₂ · " + unit(), 5, 500, 300],
+    ];
+  return [
+    [
+      ["U · " + t("В", "V"), 1, 48, 24],
+      ["R · " + t("Ом", "Ω"), 1, 30, 6],
+    ],
+    [
+      ["I · " + t("А", "A"), 1, 10, 1],
+      ["ρ · " + unit(), 5, 500, 100],
+      ["a · " + m, 1, 100, 10],
+    ],
+    layers,
+    [
+      ["ρ · " + unit(), 5, 500, 100],
+      ["f · " + t("Гц", "Hz"), 1, 10000, 100],
+    ],
+    [...layers, ["f · " + t("Гц", "Hz"), 1, 10000, 100]],
+    [["Seed", 42, 44, 42]],
+  ][step] as Param[];
+}
+const fmt = (x: number) => Number(x.toPrecision(4)).toString();
+let rows: number[][] = [],
+  cols: string[] = [];
+function plot(log: boolean, marker: number) {
+  const w = Math.max(360, Math.min(680, $("#output").clientWidth - 40)),
+    H = 290;
+  const tr = (v: number) => (log ? Math.log10(v) : v);
+  const xv = rows.map((r) => tr(r[0])),
+    yv = rows.flatMap((r) => r.slice(1, step === 5 ? 4 : 2).map(tr));
+  const lo = Math.min(...xv),
+    hi = Math.max(...xv),
+    bottom = log ? Math.floor(Math.min(...yv) - 0.001) : 0,
+    top = log ? Math.ceil(Math.max(...yv) + 0.001) : Math.max(...yv);
+  const x = (v: number) => 64 + ((tr(v) - lo) / (hi - lo)) * (w - 94),
+    y = (v: number) => 244 - ((tr(v) - bottom) / (top - bottom)) * 210;
+  const ticks = (a: number, b: number) =>
+    Array.from({ length: log ? Math.round(b - a) + 1 : 5 }, (_, i) =>
+      log ? 10 ** (a + i) : a + ((b - a) * i) / 4,
+    );
+  return `<svg class="graph" viewBox="0 0 ${w} ${H}" role="img" aria-label="${cols.join(", ")}">${ticks(
+    bottom,
+    top,
+  )
+    .map(
+      (v) =>
+        `<path d="M64 ${y(v)}H${w - 30}"/><text x="56" y="${y(v) + 4}" text-anchor="end">${Number(v.toPrecision(3))}</text>`,
+    )
+    .join("")}${ticks(lo, hi)
+    .map(
+      (v) =>
+        `<path d="M${x(v)} 34V244"/><text x="${x(v)}" y="268" text-anchor="middle">${Number(v.toPrecision(3))}</text>`,
+    )
+    .join(
+      "",
+    )}${(step === 5 ? [2, 3] : [1]).map((j) => `<polyline fill="none" stroke="${j === 3 ? "#ad4928" : "#24736b"}" stroke-dasharray="${j === 3 ? "6 4" : "none"}" stroke-width="3" points="${rows.map((r) => x(r[0]) + "," + y(r[j])).join(" ")}"/>`).join("")}${(step === 5 ? rows : [rows.reduce((p, r) => (Math.abs(r[0] - marker) < Math.abs(p[0] - marker) ? r : p))]).map((r) => `${step === 5 ? `<path style="stroke:#172c26;stroke-width:2" d="M${x(r[0])} ${y(r[1] * Math.exp(0.05))}V${y(r[1] * Math.exp(-0.05))}"/>` : ""}<circle cx="${x(r[0])}" cy="${y(r[1])}" r="4" fill="#172c26"/>`).join("")}</svg>`;
+}
+function compute(v: number[]) {
+  const [a, b, c, d] = v,
+    volt = t("В", "V"),
+    amp = t("А", "A"),
+    hz = t("Гц", "Hz"),
+    m = t("м", "m"),
+    ap = "ρₐ · " + unit();
+  let result = "",
+    extra = "";
+  const series = (n: number, fn: (x: number) => number[]) =>
+    Array.from({ length: n }, (_, i) => fn(i));
+  if (step === 0) {
+    const { i, p } = ohm(a, b);
+    result = `I = ${fmt(i)} ${amp} · P = ${fmt(p)} ${t("Вт", "W")}`;
+    cols = ["U · " + volt, "I · " + amp];
+    rows = series(5, (i) => [(a * i) / 4, (a * i) / 4 / b]);
+  }
+  if (step === 1) {
+    result = "ΔU = " + fmt(field(c, b, a)) + " " + volt;
+    cols = ["a · " + m, "ΔU · " + volt];
+    rows = series(100, (i) => [i + 1, field(i + 1, b, a)]);
+  }
+  if (step === 2) {
+    cols = ["a · " + m, ap];
+    rows = series(61, (i) => [10 ** (i / 15), ves(10 ** (i / 15), a, b, c)]);
+    result = "ρₐ (100 " + m + ") = " + fmt(rows[30][1]) + " " + unit();
+  }
+  if (step === 3) {
+    cols = ["z · " + m, "|E| / |E₀|"];
+    result = "δ = " + fmt(skin(b, a)) + " " + m;
+    rows = series(51, (i) => [(i * skin(b, a)) / 10, Math.exp(-i / 10)]);
+  }
+  if (step === 4) {
+    const { rho, phase } = mt(d, a, b, c);
+    result = `ρₐ = ${fmt(rho)} ${unit()} · φ = ${fmt(phase)}°`;
+    cols = ["f · " + hz, ap, "φ · °"];
+    rows = series(61, (i) => {
+      const f = 10 ** (i / 10 - 2),
+        z = mt(f, a, b, c);
+      return [f, z.rho, z.phase];
+    });
+    rows.push([d, rho, phase]);
+    rows.sort((x, y) => x[0] - y[0]);
+    rows = rows.filter((r, i) => !i || r[0] !== rows[i - 1][0]);
+  }
+  if (step === 5) {
+    const { models, data, freqs } = inverse(wide, a);
+    const valid = models.filter((m) => m.rms <= 1);
+    const A = models[0],
+      B = valid.reduce(
+        (p, m) => (Math.abs(m.h - A.h) > Math.abs(p.h - A.h) ? m : p),
+        A,
+      );
+    result = t("Моделей", "Models") + " (RMS ≤ 1) · " + valid.length;
+    extra =
+      [A, B]
+        .map(
+          (z, i) =>
+            `<p>${i ? "┄ B" : "━ A"} · ${z.r} ${unit()} · ${z.h} ${m} · RMS ${fmt(z.rms)}</p>`,
+        )
+        .join("") +
+      (reveal
+        ? `<p>${t("Истина", "Truth")} · 20 ${unit()} · 100 ${m}</p>`
+        : "");
+    cols = ["f · " + hz, "● ±σ " + ap, "A", "B", "ε A", "ε B"];
+    rows = freqs.map((f, i) => [
+      f,
+      data[i],
+      A.pred[i],
+      B.pred[i],
+      A.residual[i],
+      B.residual[i],
+    ]);
+  }
+  const log = [1, 2, 4, 5].includes(step);
+  $("#output").innerHTML =
+    `<h3>${result}</h3>${extra}<div class="muted">${cols[1]} ↑ &nbsp; ${cols[0]} → &nbsp; (${log ? "log–log" : t("линейная", "linear")})</div>${plot(log, [a, c, 100, skin(b, a), d, 1][step])}<details><summary>${t("Таблица значений", "Value table")}</summary><table><thead><tr>${cols.map((s) => "<th>" + s + "</th>").join("")}</tr></thead><tbody>${rows.map((r) => "<tr>" + r.map((x) => "<td>" + fmt(x) + "</td>").join("") + "</tr>").join("")}</tbody></table></details>`;
+}
+function lesson(kind: string) {
+  const [name, desc, q, formula, explain, key] = labels()[step],
+    lab = kind === "lab";
+  const params = fields(),
+    store = "v1-" + step;
+  let vals = params.map((p) => p[3]);
+  try {
+    const saved = JSON.parse(localStorage[store]);
+    if (
+      vals.every(
+        (_, i) =>
+          Number.isInteger(saved[i]) &&
+          saved[i] >= params[i][1] &&
+          saved[i] <= params[i][2],
+      )
+    )
+      vals = vals.map((_, i) => saved[i]);
+  } catch {
+    /* defaults */
+  }
+  main.innerHTML = `<section class="wrap work"><a href="#${lab ? "lab" : "learn"}">${icon("arrow-left")} ${lab ? t("Лаборатории", "Labs") : t("Программа курса", "Course outline")}</a><h2>${step + 1} / 6 · ${name}</h2><p>${desc}</p><div class="bench"><aside>${miniature(step)}<h3>${formula}</h3>${params.map(([label, min, max], i) => `<label>${label}<output>${vals[i]}</output><input type="range" min="${min}" max="${max}" value="${vals[i]}"></label>`).join("")}${step === 5 ? `<button id="band">${wide ? t("Убрать", "Remove") : t("Добавить", "Add")} 100–10 000 ${t("Гц", "Hz")}</button><button id="truth">${reveal ? t("Скрыть", "Hide") : t("Показать", "Show")} ${t("модель", "model")}</button>` : ""}<div class="actions"><button id="reset">${icon("rotate-ccw")}${t("Сброс", "Reset")}</button><button id="csv">${icon("download")} CSV</button></div></aside><div id="output"></div></div><div class="quiz"><h3>${q}</h3>${[t("Увеличится", "Increase"), t("Уменьшится", "Decrease"), t("Не изменится", "Stay constant")].map((s, i) => `<button data-answer="${i}">${s}</button>`).join("")}<p role="status"></p><details><summary>${t("Объяснение и ограничения", "Explanation and limits")}</summary><p>${explain}</p><a href="#about">${t("Источники", "References")} ↗</a></details></div><a class="primary" href="#${step === 5 ? "" : kind + (step + 1)}">${step === 5 ? t("К обзору", "Overview") : t("Далее", "Next")}${icon("arrow-right")}</a></section>`;
+  compute(vals);
+  document.querySelectorAll<HTMLInputElement>("aside input").forEach(
+    (input, i) =>
+      (input.oninput = () => {
+        vals[i] = +input.value;
+        input.previousElementSibling!.textContent = input.value;
+        localStorage[store] = JSON.stringify(vals);
+        compute(vals);
+      }),
+  );
+  $("#reset").onclick = () => {
+    localStorage.removeItem(store);
+    wide = reveal = false;
+    render();
+  };
+  if (step === 5) {
+    $("#band").onclick = () => {
+      wide = !wide;
+      render();
+    };
+    $("#truth").onclick = () => {
+      reveal = !reveal;
+      render();
+    };
+  }
+  $("#csv").onclick = () => {
+    const link = document.createElement("a");
+    link.download = "geolab-" + step + ".csv";
+    link.href = URL.createObjectURL(
+      new Blob([[cols, ...rows].map((r) => r.join(",")).join("\n")], {
+        type: "text/csv",
+      }),
+    );
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+  document.querySelectorAll<HTMLElement>("[data-answer]").forEach(
+    (el) =>
+      (el.onclick = () => {
+        const ok = el.dataset.answer === key;
+        if (ok) {
+          done.add(String(step));
+          localStorage.completed = [...done].join("");
+        }
+        $(".quiz p").textContent =
+          (ok
+            ? t("Верно. ", "Correct. ")
+            : t("Проверьте ещё раз. ", "Try again. ")) + explain;
+      }),
+  );
+}
+window.onhashchange = () => {
+  wide = reveal = false;
+  render();
+  window.scrollTo(0, 0);
+};
+render();
