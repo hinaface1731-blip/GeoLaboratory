@@ -1,0 +1,19 @@
+import {ohm,field,ves,skin,mt,inverse} from '../core.ts'
+import assert from 'node:assert/strict'
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+' != '+b)
+assert.deepEqual(ohm(24,6),{i:4,p:96})
+near(2*Math.PI*10*field(10,100,2)/2,100)
+near(ves(100,20,100,300),28.317348154751738)
+for(const a of [.01,1,100,1e6]){
+near(ves(a,42,30,42),42)
+near(mt(a,42,30,42).phase,45)
+near(mt(a,42,30,42).rho,42)}
+near(ves(.001,20,100,300),20)
+near(ves(1e10,20,100,300),300)
+near(skin(1,100),5032.92121045)
+for(const [f,r,p] of [[1,218.66921962,37.30941704],[100,36.24067277,23.20426555],[10000,19.99440081,44.99520252]]){
+near(mt(f,20,100,300).rho,r);near(mt(f,20,100,300).phase,p)}
+for(const x of [NaN,Infinity,0,-1])for(const fn of [ohm,field,skin,mt,ves])assert.throws(()=>fn(x,10,10,10))
+for(const s of [42,43,44])for(const w of [false,true]){
+const {models}=inverse(w,s);assert.deepEqual(models,inverse(w,s).models)
+console.log(s,w,models[0].rms,models.filter(m=>m.rms<=1).length)}

@@ -1,0 +1,31 @@
+function positive(...xs:number[]){if(xs.some(x=>!(x>0&&Number.isFinite(x))))throw RangeError('positive finite input required')}
+export function ohm(u:number,r:number){positive(u,r);return {i:u/r,p:u*u/r}}
+export function field(a:number,r:number,i:number){positive(a,r,i);return r*i/(2*Math.PI*a)}
+export function ves(a:number,r:number,h:number,b:number){
+positive(a,r,h,b)
+const k=(b-r)/(b+r)
+if(Math.abs(k)>.99)throw RangeError('contrast')
+let s=1
+for(let n=1,p=k;Math.abs(p)>1e-14;n++,p*=k){
+const z=2*n*h/a
+s+=4*p*(1/Math.hypot(1,z)-1/Math.hypot(2,z))}
+return r*s}
+export function skin(f:number,r:number){positive(f,r);return Math.sqrt(r/(4e-7*Math.PI**2*f))}
+export function mt(f:number,r:number,h:number,b:number){
+positive(f,r,h,b)
+const d=2*h/skin(f,r),k=(Math.sqrt(b)-Math.sqrt(r))/(Math.sqrt(b)+Math.sqrt(r))*Math.exp(-d)
+const x=k*Math.cos(d),y=-k*Math.sin(d)
+return {rho:r*((1+x)**2+y*y)/((1-x)**2+y*y),phase:45+180/Math.PI*Math.atan2(2*y,1-k*k)}}
+export function inverse(wide:boolean,seed:number){
+const freqs=wide?[.1,1,10,100,1000,10000]:[.1,1,10]
+const data=freqs.map(f=>{
+seed=(1664525*seed+1013904223)>>>0
+return mt(f,20,100,300).rho*Math.exp(.05*Math.sqrt(12)*(seed/2**32-.5))})
+const models=[]
+for(let h=40;h<=200;h+=5)for(let r=8;r<=40;r++){
+const pred=freqs.map(f=>mt(f,r,h,300).rho)
+const residual=pred.map((p,i)=>Math.log(p/data[i])/.05)
+const rms=Math.sqrt(residual.reduce((s,v)=>s+v*v,0)/data.length)
+models.push({r,h,pred,residual,rms})}
+models.sort((a,b)=>a.rms-b.rms)
+return {freqs,data,models}}
