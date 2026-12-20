@@ -1,13 +1,13 @@
 {
   "name": "geolab",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "",
   "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "node tests/core.mjs",
+    "test": "node tests/core.mjs && node tests/ves.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "lint": "eslint *.ts",

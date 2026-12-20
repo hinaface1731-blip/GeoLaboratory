@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict'
+import cases from './ves_reference.json' with {type:'json'}
+import {curve,spacings} from '../sounding.ts'
+import {ves} from '../core.ts'
+const near=(x,y,tol=1e-4)=>assert.ok(Math.abs(x/y-1)<tol,x+' vs '+y)
+let worst=0
+for(const c of cases)curve([...c.rho,...c.h],c.array,c.a).forEach((x,i)=>{
+ worst=Math.max(worst,Math.abs(x/c.expected[i]-1))
+ near(x,c.expected[i])
+})
+console.log('SciPy max relative error',worst)
+for(const a of ['W','S'])curve([100,100,100,25,25],a).forEach(x=>near(x,100,1e-12))
+curve([20,300,300,100,10],'W').forEach((x,i)=>near(x,ves(spacings[i],20,100,300)))
+for(const x of [0,-1,NaN,Infinity,1001])assert.throws(()=>curve([x,20,30,40,50],'S'))
+import {invert,noisy} from '../sounding.ts'
+import {surveys} from '../surveys.ts'
+for(const [i,survey] of surveys.entries())for(const array of ['W','S']){
+ const data=noisy(survey[array],.03,42)
+ const run=[...invert([80,50,200,25,50],array,data,.03,1)]
+ console.log(i,array,run.length,run.at(-1).rms,run.at(-1).model.map(Math.round))
+}
+for(const survey of surveys)for(const a of ['W','S']){
+ for(const seed of [7,42,55]){
+ const data=noisy(survey[a],.03,seed)
+ assert.deepEqual(data,noisy(survey[a],.03,seed))
+ for(const start of [[80,50,200,25,50],[150,100,100,15,20]]){
+ const run=[...invert(start,a,data,.03,1)]
+ assert.ok(run.length<=36)
+ for(let i=1;i<run.length;i++)assert.ok(run[i].objective<run[i-1].objective)
+ assert.ok(run.at(-1).rms<run[0].rms)
+ }}
+ const clean=[...invert([80,50,200,25,50],a,survey[a],.03,0)].at(-1)
+ assert.ok(clean.rms<.001,clean.rms)
+}

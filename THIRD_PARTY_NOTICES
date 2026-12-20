@@ -134,3 +134,7 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+key201.ts — filter data from libdlf 0.3.0, key_201_2012 (base and J0 exported to TypeScript, J1 omitted).
+Copyright 2012 Kerry Key. Licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://doi.org/10.1190/geo2011-0237.1 • https://pypi.org/project/libdlf/0.3.0/
