@@ -29,5 +29,20 @@ for (const s of [42, 43, 44])
     assert.deepEqual(models, inverse(w, s).models);
     console.log(s, w, models[0].rms, models.filter((m) => m.rms <= 1).length);
   }
-assert.equal(inverse(false,42).models.filter(m=>m.rms<=1).length,52)
-assert.equal(inverse(true,42).models.filter(m=>m.rms<=1).length,2)
+assert.equal(inverse(false, 42).models.filter((m) => m.rms <= 1).length, 52);
+assert.equal(inverse(true, 42).models.filter((m) => m.rms <= 1).length, 2);
+import { layeredMT } from "../core.ts";
+for (const [f, r, p] of [
+  [0.01, 145.41968208, 17.66396102],
+  [1, 23.57082238, 61.65513808],
+  [100, 102.66495169, 44.17237379],
+  [10000, 100, 45],
+]) {
+  const z = layeredMT(f, [100, 10, 1000], [1000, 2000]);
+  near(z.rho, r);
+  near(z.phase, p);
+  near(layeredMT(f, [20, 20, 300], [40, 60]).rho, mt(f, 20, 100, 300).rho);
+  near(layeredMT(f, [100], []).phase, 45);
+}
+assert.throws(() => layeredMT(1, [1, 2], []));
+assert.throws(() => layeredMT(1, [1, 2], [-10]));

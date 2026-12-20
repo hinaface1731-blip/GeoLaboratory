@@ -17,13 +17,19 @@ await p.goto("http://127.0.0.1:5173/");
 await p.waitForSelector(".cover");
 await p.click(".cover .primary");
 await p.waitForSelector("#depth");
-assert.match(await p.innerText("#response"),/28.32/);
+assert.match(await p.innerText("#response"), /28.32/);
 await p.locator("#depth").press("ArrowRight");
 await p.click("#transfer");
 await p.waitForSelector("#output");
-assert.equal(await p.locator("aside output").nth(1).innerText(),"105");
+assert.equal(await p.locator("aside output").nth(1).innerText(), "105");
 for (const width of [1440, 390, 768, 1280, 1920]) {
   await p.setViewportSize({ width, height: width === 390 ? 844 : 1080 });
+  await p.goto("http://127.0.0.1:5173/#lab4");
+  await p.waitForSelector("#layers");
+  if ((await p.locator("aside input").count()) === 4) await p.click("#layers");
+  assert.equal(await p.locator(".graph").count(), 2);
+  assert.match(await p.innerText("#output h3"), /23.57/);
+  await p.screenshot({ path: "/tmp/g" + width + "mt.png", fullPage: true });
   for (const route of [
     "",
     "home",
@@ -78,9 +84,9 @@ await p.fill("input", "Wenner");
 assert.equal(await p.locator(".row:visible").count(), 1);
 await p.goto("http://127.0.0.1:5190/GeoLab.html#demo5");
 await p.context().setOffline(true);
-await p.waitForSelector("#band",{timeout:5000});
+await p.waitForSelector("#band", { timeout: 5000 });
 await p.click("#band");
-assert.match(await p.innerText("#output h3"),/· 2$/);
+assert.match(await p.innerText("#output h3"), /· 2$/);
 await browser.close();
 assert.deepEqual(errors, []);
 console.log("PASS");

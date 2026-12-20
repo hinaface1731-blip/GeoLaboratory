@@ -60,3 +60,28 @@ export function inverse(wide: boolean, seed: number) {
   models.sort((a, b) => a.rms - b.rms);
   return { freqs, data, models };
 }
+// Impedance divided by sqrt(i omega mu), starting at the half-space.
+export function layeredMT(f: number, rho: number[], h: number[]) {
+  if (!rho.length || rho.length !== h.length + 1)
+    throw RangeError("layer count");
+  positive(f, ...rho, ...h);
+  let re = Math.sqrt(rho[rho.length - 1]),
+    im = 0;
+  for (let j = h.length - 1; j >= 0; j--) {
+    const z = Math.sqrt(rho[j]),
+      den = (re + z) ** 2 + im ** 2;
+    const u = (re * re + im * im - z * z) / den,
+      v = (2 * z * im) / den;
+    const d = (2 * h[j]) / skin(f, rho[j]),
+      e = Math.exp(-d);
+    const x = e * (u * Math.cos(d) + v * Math.sin(d)),
+      y = e * (v * Math.cos(d) - u * Math.sin(d));
+    const q = z / ((1 - x) ** 2 + y * y);
+    re = q * (1 - x * x - y * y);
+    im = q * 2 * y;
+  }
+  return {
+    rho: re ** 2 + im ** 2,
+    phase: 45 + (Math.atan2(im, re) * 180) / Math.PI,
+  };
+}

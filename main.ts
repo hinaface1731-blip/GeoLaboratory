@@ -21,7 +21,7 @@ import {
   Search,
   Activity,
 } from "lucide";
-import { ohm, field, ves, skin, mt, inverse } from "./core";
+import { ohm, field, ves, skin, mt, inverse, layeredMT } from "./core";
 const $ = (q: string) => document.querySelector<HTMLElement>(q)!;
 const icon = (s: string) => `<i data-lucide="${s}"></i>`;
 const icons = () =>
@@ -120,8 +120,8 @@ const labels = () => [
     t("МТЗ и АМТЗ", "MT and AMT"),
     t("Импеданс, фаза и частота", "Impedance, phase and frequency"),
     t(
-      "Если ρ₁ = ρ₂, как изменится ρₐ с частотой?",
-      "If both resistivities match, how does ρₐ vary with frequency?",
+      "Если все слои имеют одинаковое ρ, как изменится ρₐ с частотой?",
+      "If all resistivities match, how does ρₐ vary with frequency?",
     ),
     "ρₐ = |Eₓ / Hᵧ|² / (2πfμ₀)",
     t(
@@ -169,30 +169,63 @@ function list(lab = false) {
     )
     .join("");
 }
-function welcome(next:number){
- const items=[
- ["book-open","learn",t("Обучение","Learn"),t("Пройдите шесть уроков от закона Ома до инверсии.","Follow six lessons from Ohm’s law to inversion.")],
- ["activity","lab",t("Лаборатории","Labs"),t("Меняйте параметры и сравнивайте графики отклика.","Adjust parameters and compare response curves.")],
- ["layers","demo5",t("Научное демо","Live demo"),t("Найдите разные модели, которые объясняют одни данные.","Find different models that fit the same data.")]]
- main.innerHTML=`<section class="cover"><div class="wrap"><small><i></i>${t("Интерактивные науки о Земле","Interactive Earth science")}</small><h1>${t("Что скрыто<br>под землёй?","What lies<br>underground?")}</h1><p>${t("Изучайте геофизику на опытах. Измеряйте поля, меняйте свойства пород и проверяйте свои гипотезы.","Explore geophysics through experiments. Measure fields, change rock properties and test your hypotheses.")}</p><div class="startActions"><a class="primary" href="#home">${t("Начать исследование","Start exploring")}${icon("arrow-right")}</a><a href="#${done.size&&next>=0?'learn'+next:'demo0'}">${icon(done.size&&next>=0?'book-open':'play')}${done.size&&next>=0?t("Продолжить курс","Resume course"):t("Смотреть демо","View demo")}</a></div></div></section><section class="wrap doors">${items.map(([symbol,url,n,p])=>`<a href="#${url}">${icon(symbol)}<div><strong>${n} ${icon("arrow-right")}</strong><span>${p}</span></div></a>`).join('')}</section>`
+function welcome(next: number) {
+  const items = [
+    [
+      "book-open",
+      "learn",
+      t("Обучение", "Learn"),
+      t(
+        "Пройдите шесть уроков от закона Ома до инверсии.",
+        "Follow six lessons from Ohm’s law to inversion.",
+      ),
+    ],
+    [
+      "activity",
+      "lab",
+      t("Лаборатории", "Labs"),
+      t(
+        "Меняйте параметры и сравнивайте графики отклика.",
+        "Adjust parameters and compare response curves.",
+      ),
+    ],
+    [
+      "layers",
+      "demo5",
+      t("Научное демо", "Live demo"),
+      t(
+        "Найдите разные модели, которые объясняют одни данные.",
+        "Find different models that fit the same data.",
+      ),
+    ],
+  ];
+  main.innerHTML = `<section class="cover"><div class="wrap"><small><i></i>${t("Интерактивные науки о Земле", "Interactive Earth science")}</small><h1>${t("Что скрыто<br>под землёй?", "What lies<br>underground?")}</h1><p>${t("Изучайте геофизику на опытах. Измеряйте поля, меняйте свойства пород и проверяйте свои гипотезы.", "Explore geophysics through experiments. Measure fields, change rock properties and test your hypotheses.")}</p><div class="startActions"><a class="primary" href="#home">${t("Начать исследование", "Start exploring")}${icon("arrow-right")}</a><a href="#${done.size && next >= 0 ? "learn" + next : "demo0"}">${icon(done.size && next >= 0 ? "book-open" : "play")}${done.size && next >= 0 ? t("Продолжить курс", "Resume course") : t("Смотреть демо", "View demo")}</a></div></div></section><section class="wrap doors">${items.map(([symbol, url, n, p]) => `<a href="#${url}">${icon(symbol)}<div><strong>${n} ${icon("arrow-right")}</strong><span>${p}</span></div></a>`).join("")}</section>`;
 }
-function home(next:number){
- const idx=Math.max(next,0)
- main.innerHTML=`<section class="wrap home"><div class="heading"><h1>${t('Моя лаборатория','My laboratory')}</h1><a href="#learn">${t('Программа курса','Course outline')} ${icon('arrow-right')}</a></div>
- <div class="resume"><div><small>${t('Электроразведка','Electrical methods')} · ${t('Урок','Lesson')} ${idx+1}</small><h2>${labels()[idx][0]}</h2><p>${labels()[idx][1]}</p>
- <div class="progress">${done.size} ${t("из 6 пройдено","of 6 completed")} <progress value="${done.size}" max="6"></progress></div></div>
- ${terrain()}<a class="primary" href="#learn${idx}">${next<0?t("Повторить курс","Review course"):done.size?t("Продолжить","Continue"):t("Начать курс","Start course")}${icon('arrow-right')}</a></div>
- <div class="quick"><div><small><i></i>${t('Быстрый опыт · ВЭЗ','Quick experiment · VES')}</small><h2>${t('Сколько метров до границы?','How deep is the interface?')}</h2><p>${t('Сдвиньте границу между слоями. Как изменится кажущееся сопротивление, если верхний проводящий слой станет толще?','Move the interface. How does apparent resistivity change as the conductive top layer thickens?')}</p>
- <label>${t('Толщина слоя','Thickness')} h <output id="thickness"></output><input type="range" id="depth" min="10" max="180" step="5" value="100"></label>
- <a href="#lab2" id="transfer">${t("Открыть кривую ВЭЗ","Open VES curve")} ${icon("arrow-right")}</a></div>
- <div class="sectionPlot"><div class="muted">${t("Веннер · шаг 100 м · схема без масштаба","Wenner · 100 m spacing · schematic")}</div>
- <svg viewBox="0 0 450 214" role="img" aria-label="${t('Разрез двухслойной среды','Two-layer cross-section')}"><defs><pattern id="beds" width="18" height="9" patternUnits="userSpaceOnUse"><path d="M0 8H18" stroke="#fff" opacity=".14"/></pattern></defs><rect y="37" width="450" height="177" fill="#935137"/><rect id="upper" y="37" width="450" fill="#25665c"/><rect y="37" width="450" height="177" fill="url(#beds)"/>${[...'AMNB'].map((n,i)=>`<g transform="translate(${45+120*i} 0)"><text y="19" text-anchor="middle">${n}</text><path stroke="#172f27" stroke-width="3" d="M0 26V53"/><circle cy="33" r="5" fill="#c95129"/></g>`).join('')}<g fill="white"><text x="18" y="64">20 ${unit()}</text><text x="18" y="200">300 ${unit()}</text></g></svg>
- <div class="readout">${t("Кажущееся сопротивление","Apparent resistivity")} <output id="response"></output></div></div></div>
- <div class="heading"><h2>${t("Опыты по темам","Experiments by topic")}</h2><a href="#lab">${t("Все лаборатории","All labs")} ${icon("arrow-right")}</a></div>${list(true)}</section>`
- const depth=$('#depth') as HTMLInputElement
- const update=()=>{const h=+depth.value;$('#thickness').textContent=h+t(' м',' m');$('#upper').setAttribute('height',String(32+h*.57));$('#response').textContent=ves(100,20,h,300).toFixed(2)+' '+unit()}
- depth.oninput=update;update()
- $('#transfer').onclick=()=>{sessionStorage.vesPreview=depth.value}
+function home(next: number) {
+  const idx = Math.max(next, 0);
+  main.innerHTML = `<section class="wrap home"><div class="heading"><h1>${t("Моя лаборатория", "My laboratory")}</h1><a href="#learn">${t("Программа курса", "Course outline")} ${icon("arrow-right")}</a></div>
+ <div class="resume"><div><small>${t("Электроразведка", "Electrical methods")} · ${t("Урок", "Lesson")} ${idx + 1}</small><h2>${labels()[idx][0]}</h2><p>${labels()[idx][1]}</p>
+ <div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div></div>
+ ${terrain()}<a class="primary" href="#learn${idx}">${next < 0 ? t("Повторить курс", "Review course") : done.size ? t("Продолжить", "Continue") : t("Начать курс", "Start course")}${icon("arrow-right")}</a></div>
+ <div class="quick"><div><small><i></i>${t("Быстрый опыт · ВЭЗ", "Quick experiment · VES")}</small><h2>${t("Сколько метров до границы?", "How deep is the interface?")}</h2><p>${t("Сдвиньте границу между слоями. Как изменится кажущееся сопротивление, если верхний проводящий слой станет толще?", "Move the interface. How does apparent resistivity change as the conductive top layer thickens?")}</p>
+ <label>${t("Толщина слоя", "Thickness")} h <output id="thickness"></output><input type="range" id="depth" min="10" max="180" step="5" value="100"></label>
+ <a href="#lab2" id="transfer">${t("Открыть кривую ВЭЗ", "Open VES curve")} ${icon("arrow-right")}</a></div>
+ <div class="sectionPlot"><div class="muted">${t("Веннер · шаг 100 м · схема без масштаба", "Wenner · 100 m spacing · schematic")}</div>
+ <svg viewBox="0 0 450 214" role="img" aria-label="${t("Разрез двухслойной среды", "Two-layer cross-section")}"><defs><pattern id="beds" width="18" height="9" patternUnits="userSpaceOnUse"><path d="M0 8H18" stroke="#fff" opacity=".14"/></pattern></defs><rect y="37" width="450" height="177" fill="#935137"/><rect id="upper" y="37" width="450" fill="#25665c"/><rect y="37" width="450" height="177" fill="url(#beds)"/>${[..."AMNB"].map((n, i) => `<g transform="translate(${45 + 120 * i} 0)"><text y="19" text-anchor="middle">${n}</text><path stroke="#172f27" stroke-width="3" d="M0 26V53"/><circle cy="33" r="5" fill="#c95129"/></g>`).join("")}<g fill="white"><text x="18" y="64">20 ${unit()}</text><text x="18" y="200">300 ${unit()}</text></g></svg>
+ <div class="readout">${t("Кажущееся сопротивление", "Apparent resistivity")} <output id="response"></output></div></div></div>
+ <div class="heading"><h2>${t("Опыты по темам", "Experiments by topic")}</h2><a href="#lab">${t("Все лаборатории", "All labs")} ${icon("arrow-right")}</a></div>${list(true)}</section>`;
+  const depth = $("#depth") as HTMLInputElement;
+  const update = () => {
+    const h = +depth.value;
+    $("#thickness").textContent = h + t(" м", " m");
+    $("#upper").setAttribute("height", String(32 + h * 0.57));
+    $("#response").textContent = ves(100, 20, h, 300).toFixed(2) + " " + unit();
+  };
+  depth.oninput = update;
+  update();
+  $("#transfer").onclick = () => {
+    sessionStorage.vesPreview = depth.value;
+  };
 }
 
 function render() {
@@ -231,9 +264,11 @@ function render() {
     return;
   }
   const next = labels().findIndex((_, i) => !done.has(String(i)));
-  if(route==="home" || !["learn","lab"].includes(route)){
-    if(route==="home")home(next);else welcome(next)
-    icons();return
+  if (route === "home" || !["learn", "lab"].includes(route)) {
+    if (route === "home") home(next);
+    else welcome(next);
+    icons();
+    return;
   }
   const lab = route === "lab";
   main.innerHTML =
@@ -256,6 +291,7 @@ function render() {
     };
   icons();
 }
+let three = false;
 type Param = [string, number, number, number];
 function fields(): Param[] {
   const m = t("м", "m"),
@@ -264,6 +300,15 @@ function fields(): Param[] {
       rho,
       ["h · " + m, 5, 500, 100],
       ["ρ₂ · " + unit(), 5, 500, 300],
+    ];
+  if (step === 4 && three)
+    return [
+      ["ρ₁ · " + unit(), 5, 1000, 100],
+      ["h₁ · " + m, 5, 3000, 1000],
+      ["ρ₂ · " + unit(), 5, 1000, 10],
+      ["f · " + t("Гц", "Hz"), 1, 10000, 1],
+      ["h₂ · " + m, 5, 3000, 2000],
+      ["ρ₃ · " + unit(), 5, 2000, 1000],
     ];
   return [
     [
@@ -287,25 +332,32 @@ function fields(): Param[] {
 const fmt = (x: number) => Number(x.toPrecision(4)).toString();
 let rows: number[][] = [],
   cols: string[] = [];
-function plot(log: boolean, marker: number) {
+function plot(log: boolean, marker: number, phase = false) {
   const w = Math.max(360, Math.min(680, $("#output").clientWidth - 40)),
     H = 290;
   const tr = (v: number) => (log ? Math.log10(v) : v);
+  const seriesRows = phase ? rows.map((r) => [r[0], r[2]]) : rows;
   const xv = rows.map((r) => tr(r[0])),
     yv = rows.flatMap((r) => r.slice(1, step === 5 ? 4 : 2).map(tr));
   const lo = Math.min(...xv),
     hi = Math.max(...xv),
-    bottom = log ? Math.floor(Math.min(...yv) - 0.001) : 0,
-    top = log ? Math.ceil(Math.max(...yv) + 0.001) : Math.max(...yv);
+    bottom = phase ? 0 : log ? Math.floor(Math.min(...yv) - 0.001) : 0,
+    top = phase
+      ? 90
+      : log
+        ? Math.ceil(Math.max(...yv) + 0.001)
+        : Math.max(...yv);
   const x = (v: number) => 64 + ((tr(v) - lo) / (hi - lo)) * (w - 94),
-    y = (v: number) => 244 - ((tr(v) - bottom) / (top - bottom)) * 210;
-  const ticks = (a: number, b: number) =>
-    Array.from({ length: log ? Math.round(b - a) + 1 : 5 }, (_, i) =>
-      log ? 10 ** (a + i) : a + ((b - a) * i) / 4,
+    y = (v: number) =>
+      244 - (((phase ? v : tr(v)) - bottom) / (top - bottom)) * 210;
+  const ticks = (a: number, b: number, logarithmic = log) =>
+    Array.from({ length: logarithmic ? Math.round(b - a) + 1 : 5 }, (_, i) =>
+      logarithmic ? 10 ** (a + i) : a + ((b - a) * i) / 4,
     );
   return `<svg class="graph" viewBox="0 0 ${w} ${H}" role="img" aria-label="${cols.join(", ")}">${ticks(
     bottom,
     top,
+    log && !phase,
   )
     .map(
       (v) =>
@@ -318,7 +370,7 @@ function plot(log: boolean, marker: number) {
     )
     .join(
       "",
-    )}${(step === 5 ? [2, 3] : [1]).map((j) => `<polyline fill="none" stroke="${j === 3 ? "#ad4928" : "#24736b"}" stroke-dasharray="${j === 3 ? "6 4" : "none"}" stroke-width="3" points="${rows.map((r) => x(r[0]) + "," + y(r[j])).join(" ")}"/>`).join("")}${(step === 5 ? rows : [rows.reduce((p, r) => (Math.abs(r[0] - marker) < Math.abs(p[0] - marker) ? r : p))]).map((r) => `${step === 5 ? `<path style="stroke:#172c26;stroke-width:2" d="M${x(r[0])} ${y(r[1] * Math.exp(0.05))}V${y(r[1] * Math.exp(-0.05))}"/>` : ""}<circle cx="${x(r[0])}" cy="${y(r[1])}" r="4" fill="#172c26"/>`).join("")}</svg>`;
+    )}${(step === 5 ? [2, 3] : [1]).map((j) => `<polyline fill="none" stroke="${j === 3 ? "#ad4928" : "#24736b"}" stroke-dasharray="${j === 3 ? "6 4" : "none"}" stroke-width="3" points="${seriesRows.map((r) => x(r[0]) + "," + y(r[j])).join(" ")}"/>`).join("")}${(step === 5 ? rows : [seriesRows.reduce((p, r) => (Math.abs(r[0] - marker) < Math.abs(p[0] - marker) ? r : p))]).map((r) => `${step === 5 ? `<path style="stroke:#172c26;stroke-width:2" d="M${x(r[0])} ${y(r[1] * Math.exp(0.05))}V${y(r[1] * Math.exp(-0.05))}"/>` : ""}<circle cx="${x(r[0])}" cy="${y(r[1])}" r="4" fill="#172c26"/>`).join("")}</svg>`;
 }
 function compute(v: number[]) {
   const [a, b, c, d] = v,
@@ -353,12 +405,14 @@ function compute(v: number[]) {
     rows = series(51, (i) => [(i * skin(b, a)) / 10, Math.exp(-i / 10)]);
   }
   if (step === 4) {
-    const { rho, phase } = mt(d, a, b, c);
+    const response = (f: number) =>
+      three ? layeredMT(f, [a, c, v[5]], [b, v[4]]) : mt(f, a, b, c);
+    const { rho, phase } = response(d);
     result = `ρₐ = ${fmt(rho)} ${unit()} · φ = ${fmt(phase)}°`;
     cols = ["f · " + hz, ap, "φ · °"];
     rows = series(61, (i) => {
       const f = 10 ** (i / 10 - 2),
-        z = mt(f, a, b, c);
+        z = response(f);
       return [f, z.rho, z.phase];
     });
     rows.push([d, rho, phase]);
@@ -396,13 +450,14 @@ function compute(v: number[]) {
   }
   const log = [1, 2, 4, 5].includes(step);
   $("#output").innerHTML =
-    `<h3>${result}</h3>${extra}<div class="muted">${cols[1]} ↑ &nbsp; ${cols[0]} → &nbsp; (${log ? "log–log" : t("линейная", "linear")})</div>${plot(log, [a, c, 100, step === 3 ? skin(b, a) : 1, d, 1][step])}<details><summary>${t("Таблица значений", "Value table")}</summary><table><thead><tr>${cols.map((s) => "<th>" + s + "</th>").join("")}</tr></thead><tbody>${rows.map((r) => "<tr>" + r.map((x) => "<td>" + fmt(x) + "</td>").join("") + "</tr>").join("")}</tbody></table></details>`;
+    `<h3>${result}</h3>${extra}<div class="muted">${cols[1]} ↑ &nbsp; ${cols[0]} → &nbsp; (${log ? "log–log" : t("линейная", "linear")})</div>${plot(log, [a, c, 100, step === 3 ? skin(b, a) : 1, d, 1][step])}${step === 4 ? `<div class="muted">φ · ° ↑ &nbsp; f · ${hz} → (log)</div>${plot(true, d, true)}` : ""}<details><summary>${t("Таблица значений", "Value table")}</summary><table><thead><tr>${cols.map((s) => "<th>" + s + "</th>").join("")}</tr></thead><tbody>${rows.map((r) => "<tr>" + r.map((x) => "<td>" + fmt(x) + "</td>").join("") + "</tr>").join("")}</tbody></table></details>`;
 }
 function lesson(kind: string) {
   const [name, desc, q, formula, explain, key] = labels()[step],
     lab = kind === "lab";
+  three = step === 4 && lab && localStorage.mtLayers === "3";
   const params = fields(),
-    store = "v1-" + step;
+    store = "v1-" + step + (three ? "-3" : "");
   let vals = params.map((p) => p[3]);
   try {
     const saved = JSON.parse(localStorage[store]);
@@ -418,12 +473,17 @@ function lesson(kind: string) {
   } catch {
     /* defaults */
   }
-  if (kind==="lab" && step===2 && sessionStorage.vesPreview) {
-  const h=Number(sessionStorage.vesPreview)
-  if(Number.isInteger(h)&&h>=10&&h<=180)vals=[20,h,300]
-  sessionStorage.removeItem('vesPreview')
+  if (kind === "lab" && step === 2 && sessionStorage.vesPreview) {
+    const h = Number(sessionStorage.vesPreview);
+    if (Number.isInteger(h) && h >= 10 && h <= 180) vals = [20, h, 300];
+    sessionStorage.removeItem("vesPreview");
   }
-  main.innerHTML = `<section class="wrap work"><a href="#${lab ? "lab" : "learn"}">${icon("arrow-left")} ${lab ? t("Лаборатории", "Labs") : t("Программа курса", "Course outline")}</a><h2>${step + 1} / 6 · ${name}</h2><p>${desc}</p><div class="bench"><aside>${miniature(step)}<h3>${formula}</h3>${params.map(([label, min, max], i) => `<label>${label}<output>${vals[i]}</output><input type="range" min="${min}" max="${max}" value="${vals[i]}"></label>`).join("")}${step === 5 ? `<button id="band">${wide ? t("Убрать", "Remove") : t("Добавить", "Add")} 100–10 000 ${t("Гц", "Hz")}</button><button id="truth">${reveal ? t("Скрыть", "Hide") : t("Показать", "Show")} ${t("модель", "model")}</button>` : ""}<div class="actions"><button id="reset">${icon("rotate-ccw")}${t("Сброс", "Reset")}</button><button id="csv">${icon("download")} CSV</button></div></aside><div id="output"></div></div><div class="quiz"><h3>${q}</h3>${[t("Увеличится", "Increase"), t("Уменьшится", "Decrease"), t("Не изменится", "Stay constant")].map((s, i) => `<button data-answer="${i}">${s}</button>`).join("")}<p role="status"></p><details><summary>${t("Объяснение и ограничения", "Explanation and limits")}</summary><p>${explain}</p><a href="#about">${t("Источники", "References")} ↗</a></details></div><a class="primary" href="#${step === 5 ? "home" : kind + (step + 1)}">${step === 5 ? t("На главную", "Home") : t("Далее", "Next")}${icon("arrow-right")}</a></section>`;
+  main.innerHTML = `<section class="wrap work"><a href="#${lab ? "lab" : "learn"}">${icon("arrow-left")} ${lab ? t("Лаборатории", "Labs") : t("Программа курса", "Course outline")}</a><h2>${step + 1} / 6 · ${name}</h2><p>${desc}</p><div class="bench"><aside>${miniature(step)}<h3>${formula}</h3>${step === 4 && lab ? `<button id="layers">${three ? t("Вернуться к двум слоям", "Use two layers") : t("Добавить третий слой", "Try three layers")}</button><p class="muted">${three ? t("Три слоя · нижний бесконечен", "Three layers · infinite basement") : t("Два слоя · нижний бесконечен", "Two layers · infinite basement")}</p>` : ""}${params.map(([label, min, max], i) => `<label>${label}<output>${vals[i]}</output><input type="range" min="${min}" max="${max}" value="${vals[i]}"></label>`).join("")}${step === 5 ? `<button id="band">${wide ? t("Убрать", "Remove") : t("Добавить", "Add")} 100–10 000 ${t("Гц", "Hz")}</button><button id="truth">${reveal ? t("Скрыть", "Hide") : t("Показать", "Show")} ${t("модель", "model")}</button>` : ""}<div class="actions"><button id="reset">${icon("rotate-ccw")}${t("Сброс", "Reset")}</button><button id="csv">${icon("download")} CSV</button></div></aside><div id="output"></div></div><div class="quiz"><h3>${q}</h3>${[t("Увеличится", "Increase"), t("Уменьшится", "Decrease"), t("Не изменится", "Stay constant")].map((s, i) => `<button data-answer="${i}">${s}</button>`).join("")}<p role="status"></p><details><summary>${t("Объяснение и ограничения", "Explanation and limits")}</summary><p>${explain}</p><a href="#about">${t("Источники", "References")} ↗</a></details></div><a class="primary" href="#${step === 5 ? "home" : kind + (step + 1)}">${step === 5 ? t("На главную", "Home") : t("Далее", "Next")}${icon("arrow-right")}</a></section>`;
+  if (step === 4 && lab)
+    $("#layers").onclick = () => {
+      localStorage.mtLayers = three ? "2" : "3";
+      render();
+    };
   compute(vals);
   document.querySelectorAll<HTMLInputElement>("aside input").forEach(
     (input, i) =>
