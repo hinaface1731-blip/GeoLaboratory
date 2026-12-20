@@ -3,6 +3,18 @@
 const geology = "https://opentextbc.ca/physicalgeology2ed/";
 const gpg = "https://gpg.geosci.xyz/content/";
 export const sources = {
+  elastic: [
+    "GeoSci · Elastic properties",
+    gpg + "seismic/elastic_properties.html",
+  ],
+  variogram: [
+    "Deutsch · Experimental variogram",
+    "https://geostatisticslessons.com/lessons/variogramparameters",
+  ],
+  kriging: [
+    "Markvoort & Deutsch · Kriging weights",
+    "https://geostatisticslessons.com/lessons/krigingweights",
+  ],
   geo: ["S. Earle · Physical Geology, 2e", geology],
   time: [
     "Physical Geology · 8.4",
@@ -57,6 +69,8 @@ export const chapters = [
   "Волны и скважины|Waves and boreholes",
   "Поля и разведка|Fields and exploration",
   "От данных к решению|From data to decisions",
+  "Уравнения и дискретизация|Equations and discretization",
+  "Оценивание и разрешение|Estimation and resolution",
 ];
 export type Topic = {
   id: string;
@@ -642,3 +656,171 @@ export function assess(value: string, answer: number) {
       ? "low"
       : "high";
 }
+add(
+  "gradient",
+  "math",
+  "Градиент потенциала|Potential gradient",
+  "Два измерительных электрода разнесены на 4 м вдоль x. Левый показывает 50 мВ, правый U₂. Оцените компоненту поля в середине отрезка.|Two potential electrodes are spaced 4 m along x. The left reads 50 mV, the right U₂. Estimate the field component at their midpoint.",
+  "U₂ · мВ|U₂ · mV",
+  "Eₓ · мВ/м|Eₓ · mV/m",
+  1,
+  45,
+  "Eₓ ≈ −(U₂ − 50)/4",
+  (x) => (50 - x) / 4,
+  "В электростатике E = −grad U. Разложите потенциал в ряд Тейлора в обе стороны от середины. Чётные степени сократятся при вычитании. После деления на расстояние ведущая ошибка пропорциональна квадрату шага для гладкого поля. Знак показывает, куда движется положительный пробный заряд из состояния покоя.|In electrostatics E = −grad U. Expand potential on both sides of the midpoint in Taylor series. Subtraction cancels even powers. After division by separation the leading error scales as step squared for a smooth field. The sign gives the initial motion of a positive test charge.",
+  "Сокращение базы уменьшает ошибку аппроксимации, но усиливает влияние шума напряжения. Измеряется только проекция поля.|Shortening the baseline reduces truncation error but amplifies voltage noise. Only a field projection is measured.",
+);
+add(
+  "flux",
+  "dc",
+  "Ток через грань ячейки|Current through a cell face",
+  "В сетке ЭРТ две соседние ячейки имеют общую грань площадью 4 м². От каждого центра до грани 1 м. Удельные сопротивления 100 и ρ₂ Ом·м, разность потенциалов 1 В. Найдите нормальный ток.|Two ERT cells share a 4 m² face. Both centres lie 1 m from the face. Resistivities are 100 and ρ₂ Ω·m, potential drop is 1 V. Find normal current.",
+  "ρ₂ · Ом·м|ρ₂ · Ω·m",
+  "I · мА|I · mA",
+  10,
+  300,
+  "I = 4000 / (100 + ρ₂)",
+  (x) => 4000 / (100 + x),
+  "Участки соединены последовательно. Их сопротивления ρL/A складываются. Один и тот же ток выходит из первой ячейки и входит во вторую. Так возникает гармоническое среднее проводимостей по нормали. Сумма выходящих токов в ячейке без источника равна нулю, что соответствует div J = 0.|The two segments are in series, so their ρL/A resistances add. Current leaving one cell enters the next. This yields harmonic averaging of normal conductivities. Net outward current in a source-free cell vanishes, corresponding to div J = 0.",
+  "Это одномерная связь через грань. В 2,5D лаборатории дополнительно интегрируются поперечные пространственные частоты.|This is a one-dimensional face connection. The 2.5D lab also integrates transverse spatial frequencies.",
+);
+add(
+  "elastic",
+  "elastic",
+  "Упругость и поперечные волны|Elasticity and shear waves",
+  "В изотропной среде плотностью 2500 кг/м³ меняется модуль сдвига G. Оцените скорость S-волны и укажите, что произойдёт при исчезновении сопротивления сдвигу.|An isotropic medium has density 2500 kg/m³ and variable shear modulus G. Estimate S-wave speed and consider what happens as shear rigidity vanishes.",
+  "G · ГПа|G · GPa",
+  "Vₛ · м/с|Vₛ · m/s",
+  1,
+  60,
+  "Vₛ = √(10⁹ G / 2500)",
+  (x) => Math.sqrt(4e5 * x),
+  "Баланс сил для смещения u даёт ρ ∂²u/∂t² = G ∂²u/∂x². Подстановка плоской волны приводит к ω² = Gk²/ρ. У продольной волны вместо G стоит K + 4G/3, где K характеризует объёмное сжатие. Жидкость при G = 0 сохраняет продольную волну.|Force balance for displacement u gives ρ ∂²u/∂t² = G ∂²u/∂x². A plane wave yields ω² = Gk²/ρ. For compressional waves use K + 4G/3, where K measures bulk stiffness. A fluid with G = 0 still transmits compression.",
+  "Линейная упругость предполагает малые деформации. В трещиноватой среде скорость зависит от направления.|Linear elasticity assumes small strains. Fractured rocks can have direction-dependent velocities.",
+);
+add(
+  "snell",
+  "seis",
+  "Преломление и критический угол|Refraction and critical angle",
+  "Верхняя среда передаёт P-волну со скоростью 1500 м/с. При какой величине угла падения от нормали преломлённый луч идёт вдоль более быстрого нижнего слоя?|Upper-layer P-wave speed is 1500 m/s. At what incidence angle from the normal does the transmitted ray travel along a faster lower layer?",
+  "V₂ · м/с|V₂ · m/s",
+  "i · °",
+  1800,
+  4500,
+  "i = asin(1500 / V₂) × 180 / π",
+  (x) => Math.asin(1500 / x) / rad,
+  "Согласование фаз вдоль границы сохраняет горизонтальную медленность sin i / V₁ = sin r / V₂. При r = 90° получаем критический угол. Для кровли на глубине h минимальный разнос головной волны составляет 2h tan i. Обгон прямой волны наступает дальше.|Phase continuity along the interface conserves horizontal slowness sin i / V₁ = sin r / V₂. Set r = 90° for critical incidence. For interface depth h the head wave first exists at offset 2h tan i. The crossover with the direct arrival occurs farther out.",
+  "Понижение скорости с глубиной исключает такую головную волну. Некоторые слои могут не выйти на первые вступления.|A velocity decrease with depth precludes this head wave. Some layers never contribute first arrivals.",
+);
+add(
+  "fourier",
+  "math",
+  "Дискретизация и спектр|Sampling and spectra",
+  "Сейсмограф отсчитывает сигнал через Δt миллисекунд. Определите частоту Найквиста для равномерной записи.|A seismograph samples every Δt milliseconds. Find the Nyquist frequency for regular sampling.",
+  "Δt · мс|Δt · ms",
+  "fₙ · Гц|fₙ · Hz",
+  1,
+  25,
+  "fₙ = 1000 / (2 Δt)",
+  (x) => 500 / x,
+  "Комплексные гармоники с частотами f и f+kfₛ дают одинаковые отсчёты, поскольку exp(2πikn) = 1. У вещественного сигнала отрицательные частоты зеркальны. Спектр ограничивают ниже fₛ/2 до оцифровки. Шаг частот дискретного преобразования Фурье равен 1/T для окна T.|Complex harmonics at f and f+kfₛ yield identical samples because exp(2πikn) = 1. Negative frequencies mirror positive ones for real signals. Band-limit below fₛ/2 before sampling. The discrete Fourier bin width is 1/T for record duration T.",
+  "После наложения спектров удалить ложную частоту однозначно нельзя. Дополнение нулями сгущает отсчёты спектра без удлинения наблюдения.|Aliasing cannot be uniquely undone after sampling. Zero padding densifies spectral samples without extending observation time.",
+);
+add(
+  "maxwell",
+  "em",
+  "От Максвелла к диффузии|From Maxwell to diffusion",
+  "В среде σ = 0,01 См/м, εᵣ = 10. Вычислите отношение амплитуд тока смещения и тока проводимости при частоте f в мегагерцах. Примите ε₀ = 8,854·10⁻¹² Ф/м.|For σ = 0.01 S/m and εᵣ = 10 calculate the ratio of displacement to conduction current amplitudes at f in MHz. Use ε₀ = 8.854·10⁻¹² F/m.",
+  "f · МГц|f · MHz",
+  "ωε / σ",
+  1,
+  100,
+  "R = 2π f × 10⁶ × 10 × 8.854 × 10⁻¹² / 0.01",
+  (x) => 2 * Math.PI * x * 0.008854,
+  "В соглашении exp(iωt) ротор H равен (σ+iωε)E вдали от источника. При R ≪ 1 вклад смещения мал. В однородной среде, используя rot E = −∂B/∂t и div B = 0, получаем ∂B/∂t = ∇²B/(μσ). Это связывает гармонические и переходные опыты.|With exp(iωt), curl H is (σ+iωε)E away from sources. For R ≪ 1 displacement is small. In a homogeneous medium use curl E = −∂B/∂t and div B = 0 to obtain ∂B/∂t = ∇²B/(μσ). This connects harmonic and transient experiments.",
+  "При R порядка единицы диффузионное приближение ненадёжно. Частотно-зависимая проводимость требует отдельной модели.|At R near unity diffusion is unreliable. Frequency-dependent conductivity needs its own model.",
+);
+add(
+  "variogram",
+  "variogram",
+  "Вариограмма и пространственная связь|Variograms and spatial dependence",
+  "Стационарное поле имеет дисперсию 4 и экспоненциальную ковариацию C(h) = 4 exp(−h/50). Найдите теоретическую полувариограмму для лага h.|A stationary field has variance 4 and exponential covariance C(h) = 4 exp(−h/50). Find the theoretical semivariogram for lag h.",
+  "h · м|h · m",
+  "γ(h)",
+  1,
+  200,
+  "γ(h) = 4 (1 − exp(−h / 50))",
+  (x) => -4 * Math.expm1(-x / 50),
+  "Раскройте половину среднего квадрата разности значений в двух точках. При постоянном среднем и дисперсии получится C(0)−C(h). Для данных усредняют по парам в интервале расстояний и направлений. Около 95 % плато достигается при h ≈ 150 м.|Expand half the mean squared difference between two locations. Constant mean and variance give C(0)−C(h). In data, average pairs within distance and direction bins. About 95% of the sill is reached near h = 150 m.",
+  "Тренд и анизотропия искажают оценку. Проверьте число пар и повторите расчёт по направлениям.|Trend and anisotropy distort estimates. Check pair counts and recompute by direction.",
+);
+add(
+  "kriging",
+  "kriging",
+  "Обыкновенный кригинг|Ordinary kriging",
+  "Скважины на отметках 0 и 100 м дали содержания 2 и 6 г/т. Для неизвестного постоянного среднего и линейной вариограммы γ(h) = a h, a > 0, оцените содержание между ними.|Holes at 0 and 100 m returned 2 and 6 g/t. For an unknown constant mean and linear variogram γ(h) = a h with a > 0 estimate the grade between them.",
+  "x · м|x · m",
+  "Z · г/т|Z · g/t",
+  0,
+  100,
+  "Z = 2 (1 − x/100) + 6 x/100",
+  (x) => 2 + 0.04 * x,
+  "Несмещённость требует w₁+w₂ = 1. Уравнения кригинга дают 100aw₂+ν = ax и 100aw₁+ν = a(100−x), где ν — множитель Лагранжа. Вычитание и условие суммы дают w₂ = x/100. Для этой геометрии получается линейная интерполяция.|Unbiasedness imposes w₁+w₂ = 1. The kriging equations are 100aw₂+ν = ax and 100aw₁+ν = a(100−x), with Lagrange multiplier ν. Subtraction and the sum constraint give w₂ = x/100. For this geometry the estimate is linear interpolation.",
+  "Изменение вариограммы, эффект самородка и соседние пробы меняют веса. Проверяйте прогноз по исключённым скважинам.|A different variogram, nugget or adjacent samples change the weights. Validate by withholding holes.",
+);
+add(
+  "gauss-newton",
+  "inv",
+  "Шаг Гаусса — Ньютона|A Gauss–Newton step",
+  "Восстановите параметр m по нелинейной модели F(m) = m² и наблюдению d = 100. Найдите поправку Δm к положительной стартовой оценке.|Recover m from nonlinear F(m) = m² and datum d = 100. Find the update Δm from a positive initial estimate.",
+  "m",
+  "Δm",
+  1,
+  9,
+  "Δm = (100 − m²) / (2m)",
+  (x) => (100 - x * x) / (2 * x),
+  "Линеаризация F(m+Δm) ≈ F(m)+JΔm с J = 2m сводит шаг к минимуму квадрата линейной невязки. В многомерном случае решают JᵀJΔm = Jᵀ(d−F). При m = 1 полный шаг резко повышает ошибку. Уменьшайте длину шага до снижения функционала.|Linearizing F(m+Δm) ≈ F(m)+JΔm with J = 2m reduces the step to linear least squares. In multiple dimensions solve JᵀJΔm = Jᵀ(d−F). At m = 1 the full step sharply increases error. Shorten the step until the objective falls.",
+  "При m = 0 производная исчезает. Два знака m дают одинаковые данные. Проверяйте ограничения и обусловленность.|At m = 0 the derivative vanishes. Opposite signs of m give identical data. Check constraints and conditioning.",
+);
+add(
+  "svd",
+  "inv",
+  "Сингулярные числа и разрешение|Singular values and resolution",
+  "После нормировки на шум матрица чувствительности имеет сингулярное число s. При квадратичном штрафе 25‖m‖² найдите долю восстановленной амплитуды этой компоненты без шума.|A noise-whitened sensitivity matrix has singular value s. With penalty 25‖m‖² find the recovered fraction of a noise-free component.",
+  "s",
+  "R",
+  1,
+  30,
+  "R = s² / (s² + 25)",
+  (x) => (x * x) / (x * x + 25),
+  "Разложение J = UΣVᵀ переводит задачу в независимые направления. Минимум (sm−d)² + 25m² даёт m̂ = sd/(s²+25). Подставьте d = sm и получите фильтр разрешения. При s = 5 сохраняется половина амплитуды.|The decomposition J = UΣVᵀ separates directions. Minimizing (sm−d)² + 25m² gives m̂ = sd/(s²+25). Substitute d = sm for the resolution filter. At s = 5 half the amplitude survives.",
+  "Слабые направления подавляются. Разрешение параметра в физических координатах зависит также от сингулярных векторов.|Weak directions are suppressed. Physical parameter resolution also depends on singular vectors.",
+);
+add(
+  "joint",
+  "inv",
+  "Совместная оценка глубины|Joint depth estimate",
+  "Два независимых метода измеряют одну глубину. Первый дал 40 ± 5 м, второй 70 ± σ₂ м. Найдите оценку максимального правдоподобия при гауссовых ошибках.|Two independent methods observe one depth. The first gives 40 ± 5 m and the second 70 ± σ₂ m. Find the maximum likelihood estimate for Gaussian errors.",
+  "σ₂ · м|σ₂ · m",
+  "z · м|z · m",
+  1,
+  30,
+  "z = (40 / 25 + 70 / σ₂²) / (1 / 25 + 1 / σ₂²)",
+  (x) => (40 / 25 + 70 / x ** 2) / (1 / 25 + 1 / x ** 2),
+  "Запишите общий функционал (z−40)²/25 + (z−70)²/σ₂². Его производная обнуляется во взвешенном среднем с весами обратных дисперсий. При σ₂ = 5 м минимум χ² равен 18 при одной степени свободы. Даже оптимальный общий ответ плохо согласуется с данными.|Form (z−40)²/25 + (z−70)²/σ₂². Its derivative vanishes at the inverse-variance weighted mean. For σ₂ = 5 m minimum χ² is 18 with one degree of freedom. Even the best shared answer fits poorly.",
+  "Сначала проверьте, что оба метода видят одну границу. Общая систематика требует недиагональной ковариации.|First check both methods see the same interface. Shared systematics require off-diagonal covariance.",
+);
+add(
+  "posterior",
+  "stat",
+  "Апостериорная неопределённость|Posterior uncertainty",
+  "До бурения глубина описывается нормальным распределением со стандартным отклонением 12 м. Независимый несмещённый замер имеет гауссов шум σ. Какова новая стандартная неопределённость?|Before drilling, depth has a normal prior with standard deviation 12 m. An independent unbiased reading has Gaussian noise σ. Find the posterior standard deviation.",
+  "σ · м|σ · m",
+  "σₚ · м|σₚ · m",
+  1,
+  40,
+  "σₚ = 1 / √(1/144 + 1/σ²)",
+  (x) => 1 / Math.sqrt(1 / 144 + 1 / x ** 2),
+  "Умножение нормальной плотности на правдоподобие складывает показатели экспонент. Коэффициент квадратичного члена равен сумме точностей, то есть обратных дисперсий. Обратите сумму и извлеките корень. При очень шумном измерении остаётся исходная неопределённость.|Multiplying normal prior and likelihood adds their exponents. The quadratic coefficient combines precisions, or inverse variances. Invert their sum and take its square root. A very noisy measurement leaves nearly the prior uncertainty.",
+  "Повторное использование одних данных в априорной модели и правдоподобии приведёт к завышенной уверенности. Проверьте происхождение каждого ограничения.|Reusing data in both prior and likelihood leads to overconfidence. Audit the origin of each constraint.",
+);

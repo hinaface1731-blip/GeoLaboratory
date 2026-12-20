@@ -1,3 +1,4 @@
+import { assessment, library } from "./assessment";
 import { advanced, stopForward, surveyLinks } from "./advanced";
 import { missions } from "./missions";
 import { catalogue, resume, study } from "./course";
@@ -213,10 +214,10 @@ function home(next: number) {
   const idx = Math.max(next, 0);
   const path = resume(t);
   main.innerHTML = `<section class="wrap home"><div class="heading"><h1>${t("Моя лаборатория", "My laboratory")}</h1><a href="#learn">${t("Программа курса", "Course outline")} ${icon("arrow-right")}</a></div>
- <div class="resume"><div><small>${t("Электроразведка", "Electrical methods")} · ${t("Урок", "Lesson")} ${idx + 1}</small><h2>${labels()[idx][0]}</h2><p>${labels()[idx][1]}</p>
- <div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div></div>
- ${terrain()}<a class="primary" href="#learn${idx}">${next < 0 ? t("Повторить курс", "Review course") : done.size ? t("Продолжить", "Continue") : t("Начать курс", "Start course")}${icon("arrow-right")}</a></div>
- <a class="basinLink" href="${path.link}">${icon("book-open")} ${t("Науки о Земле", "Earth sciences")} · ${path.count}/${path.total} · ${path.name} →</a> <a class="basinLink" href="#mission-water">${icon("activity")} ${t("Полевые задачи", "Field missions")} →</a> <a class="basinLink" href="#earth">${icon("layers")} ${t("Открыть полигон «Осадочный бассейн»", "Explore the sedimentary basin")} ${icon("arrow-right")}</a>
+ <div class="resume"><div><small>${t("Науки о Земле", "Earth sciences")} · ${path.count} / ${path.total}</small><h2>${path.name}</h2><p>${t("Расчётное занятие", "Calculation")} · ${t(...(path.next.x.split("|").concat(path.next.x).slice(0, 2) as [string, string]))} → ${t(...(path.next.y.split("|").concat(path.next.y).slice(0, 2) as [string, string]))}</p>
+ <div class="progress">${t("Электроразведка", "Electrical methods")} · ${done.size} ${t("из 6", "of 6")} <progress value="${done.size}" max="6"></progress></div></div>
+ ${terrain()}<a class="primary" href="${path.link}">${path.count ? t("Продолжить", "Continue") : t("Начать курс", "Start course")}${icon("arrow-right")}</a></div>
+ <div class="homeLinks"><a href="#learn${idx}">${icon("book-open")} ${t("Электроразведка", "Electrical methods")}</a><a href="#mission-water">${icon("activity")} ${t("Полевые задачи", "Field missions")}</a><a href="#earth">${icon("layers")} ${t("Полигон", "Basin")}</a><a href="#exam-1">${t("Итоговая работа", "Final assessment")} →</a><a href="#library">${t("Библиотека", "Library")} →</a></div>
  <div class="quick"><div><small><i></i>${t("Быстрый опыт · ВЭЗ", "Quick experiment · VES")}</small><h2>${t("Сколько метров до границы?", "How deep is the interface?")}</h2><p>${t("Сдвиньте границу между слоями. Как изменится кажущееся сопротивление, если верхний проводящий слой станет толще?", "Move the interface. How does apparent resistivity change as the conductive top layer thickens?")}</p>
  <label>${t("Толщина слоя", "Thickness")} h <output id="thickness"></output><input type="range" id="depth" min="10" max="180" step="5" value="100"></label>
  <a href="#lab2" id="transfer">${t("Открыть кривую ВЭЗ", "Open VES curve")} ${icon("arrow-right")}</a></div>
@@ -256,7 +257,10 @@ function render() {
   ];
   const active = match
     ? match[1]
-    : route.startsWith("mission-") || route.startsWith("study-")
+    : route === "library" ||
+        route.startsWith("exam-") ||
+        route.startsWith("mission-") ||
+        route.startsWith("study-")
       ? "learn"
       : ["field", "ves", "ves-basin", "ert", "tem", "seismic"].includes(route)
         ? "lab"
@@ -282,6 +286,16 @@ function render() {
     render();
     $("#lang").focus({ preventScroll: true });
   };
+  if (route === "library") {
+    library(main, t);
+    icons();
+    return;
+  }
+  if (/^exam-\d{1,4}$/.test(route)) {
+    assessment(main, t, route);
+    icons();
+    return;
+  }
   if (route === "ert" || route === "tem" || route === "seismic") {
     advanced(main, route, t);
     icons();

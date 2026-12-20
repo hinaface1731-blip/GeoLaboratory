@@ -1,0 +1,132 @@
+.desk {
+  padding: 32px 0 75px;
+}
+.desk h1 {
+  font-size: clamp(34px, 4vw, 54px);
+}
+.desk h2 {
+  font-size: clamp(24px, 2.5vw, 32px);
+}
+.desk p {
+  margin: 12px 0;
+  color: #3e554a;
+  line-height: 1.6;
+  max-width: 84ch;
+  overflow-wrap: anywhere;
+}
+.desk a {
+  color: var(--sea);
+}
+.desk a:hover {
+  text-decoration: underline;
+}
+.desk section {
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+.examPair,
+.readingList section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7%;
+  align-items: start;
+}
+.examPair fieldset {
+  min-width: 0;
+  margin: 18px 0 0;
+  padding: 0;
+  border: none;
+}
+.examPair legend {
+  font-size: 18px;
+  font-weight: 500;
+}
+.examPair label,
+.variant label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.desk input:not([type="radio"]) {
+  border: 1px solid #9eb1a9;
+  border-radius: 6px;
+  padding: 10px;
+  min-width: 0;
+  width: 130px;
+  font: 16px "IBM Plex Mono";
+}
+.examPair input[type="radio"] {
+  accent-color: var(--sea);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+}
+.examPair fieldset label {
+  background: #f6f7f3;
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.examPair fieldset label:has(:checked) {
+  background: #dfefe9;
+}
+.variant,
+.homeLinks {
+  display: flex;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.desk details,
+.reason {
+  padding: 18px;
+  background: var(--paper);
+  margin: 18px 0;
+}
+.readingList {
+  margin-top: 28px;
+}
+.readingList section > a {
+  font: 500 23px "IBM Plex Serif";
+  overflow-wrap: anywhere;
+}
+.readingList div {
+  display: flex;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+}
+.homeLinks {
+  margin: 20px 0;
+  color: var(--sea);
+}
+.resume > div:first-child {
+  max-width: 56%;
+}
+.resume h2 {
+  font-size: clamp(30px, 3vw, 43px);
+}
+.resume .primary {
+  flex: none;
+}
+@media (max-width: 820px) {
+  .examPair,
+  .readingList section {
+    grid-template-columns: 100%;
+    gap: 12px;
+  }
+  .resume > div:first-child {
+    max-width: none;
+  }
+  .variant,
+  .homeLinks {
+    gap: 10px;
+  }
+  .examPair label {
+    flex-wrap: wrap;
+  }
+  .examPair fieldset label {
+    flex-wrap: nowrap;
+  }
+}

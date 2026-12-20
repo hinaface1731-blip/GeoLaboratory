@@ -123,7 +123,7 @@ export function catalogue(
  <div class="studyMeter">${r.count + done} / ${topics.length + 6} ${t("занятий", "lessons")} <progress value="${r.count + done}" max="${topics.length + 6}"></progress></div>
  <a href="${r.link}" class="primary">${pending.length ? t("Повторить", "Review") : r.count ? t("Продолжить", "Continue") : t("Начать", "Start")} · ${r.name} →</a></div>${terrain}</div></section>
  <section class="wrap courseList"><div class="heading"><h2>${t("Карта курса", "Course map")}</h2><input type="search" id="findUnit" aria-label="${t("Поиск занятий", "Search lessons")}" placeholder="${t("Тема или термин", "Topic or term")}"></div>
- <div class="courseTools"><button id="review">${t("К повторению", "Due for review")} · ${pending.length}</button><a href="#learn0">${t("Электроразведка", "Electrical methods")} →</a><a href="#mission-water">${t("Полевые задачи", "Field missions")} →</a><button id="transcript">↓ ${t("Результаты", "Results")} CSV</button></div>
+ <div class="courseTools"><button id="review">${t("К повторению", "Due for review")} · ${pending.length}</button><a href="#learn0">${t("Электроразведка", "Electrical methods")} →</a><a href="#mission-water">${t("Полевые задачи", "Field missions")} →</a><a href="#exam-1">${t("Итоговая работа", "Final assessment")} →</a><a href="#library">${t("Библиотека", "Library")} →</a><button id="transcript">↓ ${t("Результаты", "Results")} CSV</button></div>
  <p class="subtle">${t("Выбирайте любой раздел. Повторение назначается через 1, 3, 7 и затем каждые 14 дней. Прогресс хранится в этом браузере.", "Choose any chapter. Reviews are due after 1, 3, 7 and then every 14 days. Progress stays in this browser.")}</p>
  ${chapters.map((c, i) => `<section class="chapter"><div><small>${num(i + 1)} · ${t("Раздел", "Chapter")}</small><h3>${tr(c)}</h3><span>${block(i).filter((d) => h[d.id]?.passed).length} / 6</span></div><div>${list(i)}</div></section>`).join("")}
  <section id="electrical"><div class="heading"><h2>${t("Электроразведка", "Electrical methods")}</h2><div class="progress">${done} ${t("из 6 пройдено", "of 6 completed")}</div></div>${classic}</section>
@@ -237,13 +237,40 @@ export function study(main: HTMLElement, t: T, slug: string) {
   const [source, url] = sources[d.source];
   const prev = topics[i - 1],
     next = topics[i + 1];
-  const activity = ["earth", "earth", "atlas", "earth", "learn0", "ves"][c];
+  const activities: Record<string, [string, string]> = {
+    gradient: ["field", t("Зонд поля", "Field probe")],
+    flux: ["ert", t("Электротомография", "Resistivity tomography")],
+    tem: ["tem", t("Центр петли", "Central loop")],
+    maxwell: ["tem", t("Переходное поле", "Transient EM")],
+    induction: ["mission-ore", t("Рудная линза", "Ore target")],
+    dipole: ["mission-ore", t("Рудная линза", "Ore target")],
+    sphere: ["mission-void", t("Карстовая полость", "Karst cavity")],
+    bayes: ["mission-water", t("Вода в песчанике", "Aquifer")],
+    archie: ["earth", t("Петрофизика", "Petrophysics")],
+    darcy: ["earth", t("Гидрогеология", "Hydrogeology")],
+    salt: ["earth", t("Смешение растворов", "Fluid mixing")],
+    joint: ["mission-water", t("Гипотезы", "Hypotheses")],
+    posterior: ["mission-void", t("Карстовая полость", "Karst cavity")],
+  };
+  const destination =
+    activities[id] ??
+    [
+      ["earth", t("Профиль полигона", "Basin profile")],
+      ["earth", t("История разреза", "Basin history")],
+      ["atlas", t("Атлас минералов", "Mineral atlas")],
+      ["seismic", t("Сейсморазведка", "Seismic survey")],
+      ["learn0", t("Электроразведка", "Electrical methods")],
+      ["ves", t("Инверсия ВЭЗ", "VES inversion")],
+      ["seismic", t("Сейсморазведка", "Seismic survey")],
+      ["ves", t("Инверсия ВЭЗ", "VES inversion")],
+    ][c];
   const title = tr(d.title);
   document.title = title + " · GeoLab";
   const level = [
     t("Основы", "Foundations"),
     t("Практика", "Applied"),
     t("Углублённый", "Advanced"),
+    t("Исследование", "Research"),
   ][Math.floor(c / 2)];
   const independent = t("Задача", "Exercise");
   main.innerHTML = `<article class="wrap study">
@@ -269,7 +296,7 @@ export function study(main: HTMLElement, t: T, slug: string) {
  <p id="feedback" role="status"></p><button id="hint">${t("Подсказка", "Hint")}</button><p id="clue" hidden></p>
  <div class="studyActions"><a href="${route(id, (seed + 1) % 100000)}">${t("Другой вариант", "New variant")} →</a><a href="${route(id, seed)}" id="assignment">${t("Ссылка на задание", "Assignment link")} →</a></div>
  </div><div><small>04 · ${t("Интерпретация", "Interpretation")}</small><h2>${t("Где границы модели?", "Where does it break down?")}</h2><p>${tr(d.limit)}</p>
- <a href="#${activity}">${[t("Профиль полигона", "Basin profile"), t("История разреза", "Basin history"), t("Атлас минералов", "Mineral atlas"), t("Скважина", "Borehole"), t("Электроразведка", "Electrical methods"), t("Инверсия ВЭЗ", "VES inversion")][c]} →</a>
+ <a href="#${destination[0]}">${destination[1]} →</a>
  <p class="subtle">${t("Для чтения", "Further reading")} · <a href="${url}" target="_blank" rel="noopener noreferrer">${source} →</a></p>
  <p class="subtle">${t("Учебные данные · формулы проверены расчётными тестами", "Synthetic data · numerical checks")} · 2026-12-20</p></div></section>
  <div class="studyTrail"><a href="#learn">← ${t("Карта курса", "Course map")}</a><a class="primary" href="${next ? route(next.id) : "#learn0"}">${next ? tr(next.title) : t("Практикум по электроразведке", "Electrical methods lab")} →</a></div></article>`;

@@ -37,6 +37,18 @@ const cases = [
   [5, 4],
   [1, 60],
   [10, 100 / 3],
+  [10, 10],
+  [100, 20],
+  [10, 2000],
+  [3000, 30],
+  [2, 250],
+  [10, 0.5563132270976805],
+  [50, 2.52848223531],
+  [50, 4],
+  [5, 7.5],
+  [5, 0.5],
+  [5, 55],
+  [12, 8.48528137424],
 ];
 assert.equal(new Set(topics.map((d) => d.id)).size, cases.length);
 topics.forEach((d, i) => {
@@ -61,4 +73,4 @@ topics.forEach((d, i) => {
 });
 for (const val of ["", "NaN", "Infinity", "0x1", "1e999", "1,1.1", "5 m"])
   assert.equal(assess(val, 5), "invalid");
-console.log("36 formula anchors and 3600 tasks passed");
+console.log("48 formula anchors and 4800 tasks passed");

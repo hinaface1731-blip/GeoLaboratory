@@ -50,7 +50,7 @@ await p.fill("#numeric", "500,0");
 await p.click("#grade button");
 assert.match(await p.innerText("#feedback"), /Верно/);
 await open("learn", "#findUnit");
-assert.match(await p.innerText(".studyMeter"), /1 \/ 42/);
+assert.match(await p.innerText(".studyMeter"), /1 \/ 54/);
 await Promise.all([p.waitForEvent("download"), p.click("#transcript")]);
 await p.evaluate(() => {
   const k = "geolab-study/1",
