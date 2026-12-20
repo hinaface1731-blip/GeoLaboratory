@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { standalone } from "./standalone.mjs";
 import assert from "node:assert/strict";
@@ -52,7 +53,32 @@ for (const s of ["ert", "tem", "seismic"]) {
   assert.equal(await p.getAttribute('[data-fit="1"]', "aria-pressed"), "true");
   await p.click('[data-fit="0"]');
   await shot(s, [1440, 390, 320, 768, 1920]);
-  await p.click(".advanced summary");
+  const [report] = await Promise.all([
+    p.waitForEvent("download"),
+    p.click("#saveReport"),
+  ]);
+  assert.equal(
+    JSON.parse(await readFile(await report.path(), "utf8")).fits.length,
+    3,
+  );
+  await p.click("#importer summary");
+  await p.setInputFiles("#csvInput", {
+    name: "bad.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("x,y"),
+  });
+  await p.waitForFunction(() =>
+    document.querySelector("#parseMessage").textContent.includes("Проверьте"),
+  );
+  await p.setInputFiles("#csvInput", "examples/" + s + "-survey.csv");
+  await p.click("#acceptCSV");
+  await p.waitForSelector("#readings svg");
+  assert.ok(await p.isDisabled('[data-var="3"]'));
+  assert.match(await p.innerText("#currentFile"), /survey.csv/);
+  await p.click("#invert");
+  await p.waitForSelector('[data-fit="0"]');
+  await p.click(".advanced details:last-of-type summary");
+  await shot("import" + s, [1440, 390]);
   await Promise.all([p.waitForEvent("download"), p.click("#csvF")]);
   console.log(s, await p.innerText("#forwardState"));
 }

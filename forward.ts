@@ -233,6 +233,7 @@ export function experiment(
     void n;
     void total;
   },
+  data?: { observed: number[]; sigma: number[] },
 ): Result {
   const { method, params, noise, seed } = checkInput(spec);
   const exact = predict(method, params);
@@ -241,19 +242,30 @@ export function experiment(
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
     return (state + 0.5) / 2 ** 32;
   };
-  const sigma = exact.map((v) =>
-    Math.hypot(
-      (v * noise) / 100,
-      method === "seismic" ? 0.2 : method === "tem" ? 0.0001 : 0.05,
-    ),
-  );
-  const observed = exact.map(
-    (v, i) =>
-      v +
-      sigma[i] *
-        Math.sqrt(-2 * Math.log(uniform())) *
-        Math.sin(2 * Math.PI * uniform()),
-  );
+  const sigma =
+    data?.sigma ??
+    exact.map((v) =>
+      Math.hypot(
+        (v * noise) / 100,
+        method === "seismic" ? 0.2 : method === "tem" ? 0.0001 : 0.05,
+      ),
+    );
+  const observed =
+    data?.observed ??
+    exact.map(
+      (v, i) =>
+        v +
+        sigma[i] *
+          Math.sqrt(-2 * Math.log(uniform())) *
+          Math.sin(2 * Math.PI * uniform()),
+    );
+  if (
+    observed.length !== exact.length ||
+    sigma.length !== exact.length ||
+    observed.some((x) => !Number.isFinite(x) || Math.abs(x) > 1e12) ||
+    sigma.some((x) => !Number.isFinite(x) || x < 1e-12 || x > 1e12)
+  )
+    throw RangeError("data");
   const fits: Fit[] = [];
   if (invert) {
     const axes = limitsByMethod[method].map(([a, b, h], i) =>

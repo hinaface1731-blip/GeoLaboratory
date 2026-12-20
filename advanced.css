@@ -147,3 +147,10 @@
     font-size: 12px;
   }
 }
+#currentFile,
+#importer p {
+  overflow-wrap: anywhere;
+}
+#importer {
+  margin-top: 20px;
+}

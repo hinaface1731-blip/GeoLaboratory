@@ -1,3 +1,5 @@
+import { importer } from "./importPanel";
+import type { Measurements } from "./observations";
 import WorkerApp from "./solve.worker?worker&inline";
 import {
   limitsByMethod,
@@ -160,18 +162,21 @@ export function advanced(main: HTMLElement, method: Method, t: T) {
     ),
   ][index];
   document.title = title(method, t) + " · GeoLab";
+  let measurements: Measurements | null = null,
+    source = "";
   let result: Result | undefined,
     selected = 0;
   const columns = [...names, t("Шум", "Noise") + " · %", t("Вариант", "Seed")];
   main.innerHTML = `<article class="wrap advanced"><a href="#lab">← ${t("Лаборатории", "Labs")}</a>
  <div class="cases">${methods.map((s) => `<a href="#${s}" ${s === method ? 'aria-current="page"' : ""}>${title(s, t)}</a>`).join("")}</div>
- <small><i></i>${["2.5D · ERT", "1D · TEM", "2D · P"][index]} · ${t("Синтетические данные", "Synthetic data")}</small>
+ <small id="originLabel"><i></i>${["2.5D · ERT", "1D · TEM", "2D · P"][index]} · ${t("Синтетические данные", "Synthetic data")}</small>
  <h1>${title(method, t)}</h1><p>${goal}</p>
- <div class="forwardGrid"><section class="adjust">${[...limits, [0, 10, 1], [0, 9999, 1]].map(([lo, hi, d], i) => `<label>${columns[i]} <output id="fout${i}"></output><input type="range" data-var="${i}" min="${lo}" max="${hi}" step="${d}"></label>`).join("")}
+ <details id="importer"></details><p id="currentFile"></p><div class="forwardGrid"><section class="adjust">${[...limits, [0, 10, 1], [0, 9999, 1]].map(([lo, hi, d], i) => `<label>${columns[i]} <output id="fout${i}"></output><input type="range" data-var="${i}" min="${lo}" max="${hi}" step="${d}"></label>`).join("")}
  <div class="studyActions"><button class="primary" id="invert">${t("Запустить инверсию", "Run inversion")}</button><button id="cancelFit" hidden>${t("Отмена", "Cancel")}</button><button id="resetF">${t("Сброс", "Reset")}</button><button id="csvF">↓ CSV</button></div>
  <p role="status" id="forwardState"></p></section>
  <section><div id="surface"></div><div id="readings"></div></section></div>
  <section id="solutions"></section>
+ <button id="saveReport" hidden>↓ ${t("Отчёт об инверсии", "Inversion report")} JSON</button>
  <h2>${t("Метод и ограничения", "Method and limitations")}</h2><p>${theory}</p>
  <p>${t("Поиск перебирает сетку допустимых моделей. Минимум χ² = Σ((d−F)/σ)² относится только к этой сетке. Погрешность σ объединяет заданный процент от сигнала и постоянную составляющую в квадратуре. Последняя сохраняется при 0 %.", "The search enumerates a grid of candidate models. Minimum χ² = Σ((d−F)/σ)² applies only to that grid. Standard deviation combines relative noise and a fixed floor in quadrature. The floor remains at 0%.")} ${["0.05 Ω·m", "0.0001 nT/s", "0.2 ms"][index]}.</p>
  <a href="#study-${["misfit", "tem", "moveout"][index]}">${t("Связанное занятие", "Related lesson")} →</a> · <a href="${["https://www.pygimli.org/", "https://geoana.simpeg.xyz/", "https://gpg.geosci.xyz/content/seismic/index.html"][index]}" target="_blank" rel="noopener noreferrer">${["pyGIMLi", "Geoana", "GeoSci"][index]} →</a>
@@ -191,7 +196,9 @@ export function advanced(main: HTMLElement, method: Method, t: T) {
           : index === 1
             ? ["t_s"]
             : ["x_m", "direct_ms", "reflected_ms", "head_ms"]),
-        ...["exact", "observed", "sigma", "fit"].map((k) => k + "_" + unit),
+        ...[measurements ? "trial" : "exact", "observed", "sigma", "fit"].map(
+          (k) => k + "_" + unit,
+        ),
         "residual_sigma",
       ],
       ...r.observed.map((y, i) => {
@@ -222,7 +229,38 @@ export function advanced(main: HTMLElement, method: Method, t: T) {
   }
   function display(r: Result) {
     const best = r.fits[selected];
-    const keyLabel = t("Истинная модель", "True model");
+    get("saveReport").hidden = !best;
+    get("saveReport").onclick = () => {
+      const a = document.createElement("a");
+      a.download = method + "-report.json";
+      a.href = URL.createObjectURL(
+        new Blob(
+          [
+            JSON.stringify(
+              {
+                format: "geolab-inversion/1",
+                source: measurements ? source : "synthetic",
+                spec: v,
+                selected,
+                observations: rows(r),
+                fits: r.fits,
+                method,
+                limits,
+                units: columns,
+              },
+              null,
+              2,
+            ),
+          ],
+          { type: "application/json" },
+        ),
+      );
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    const keyLabel = measurements
+      ? t("Пробная модель", "Trial model")
+      : t("Истинная модель", "True model");
     get("surface").innerHTML =
       index === 0 ? `<h3>${keyLabel} · 1:1</h3>${section(v.params, t)}` : "";
     get("readings").innerHTML =
@@ -234,7 +272,7 @@ export function advanced(main: HTMLElement, method: Method, t: T) {
     get("solutions").innerHTML = best
       ? `<h2>${t("Три наименьшие невязки", "Three lowest misfits")}</h2>
  <div class="studyActions">${r.fits.map((fit, i) => `<button data-fit="${i}" aria-pressed="${i === selected}">${i + 1} · χ² = ${f(fit.chi)}</button>`).join("")}</div>
- <p>${best.params.map((n, i) => names[i] + " = " + n).join(" · ")}</p>
+ <p>${t("Отсчёты с |d−F| > 3σ", "Readings with |d−F| > 3σ")} · ${best.values.filter((a, i) => Math.abs(a - r.observed[i]) > 3 * r.sigma[i]).length} / ${best.values.length}</p><p>${best.params.map((n, i) => names[i] + " = " + n).join(" · ")}</p>
  ${index === 0 ? `<div class="fitPlots"><div><h3>${t("Восстановленный блок", "Recovered block")}</h3>${section(best.params, t)}</div><div><h3>${t("Расчётный псевдоразрез", "Predicted pseudosection")} · Ω·m</h3>${pseudo(best.values, t)}</div></div>` : ""}`
       : "";
     main.querySelectorAll<HTMLButtonElement>("[data-fit]").forEach(
@@ -263,13 +301,29 @@ export function advanced(main: HTMLElement, method: Method, t: T) {
   }
   function run(invert = false) {
     stopForward();
+    get("currentFile").textContent = measurements
+      ? t("Источник", "Source") +
+        " · " +
+        source +
+        " · " +
+        t(
+          "Наблюдения и σ из CSV. Параметры модели меняют только прогноз.",
+          "Observed values and σ from CSV. Model controls change only predictions.",
+        )
+      : "";
+    get("originLabel").textContent =
+      ["2.5D · ERT", "1D · TEM", "2D · P"][index] +
+      " · " +
+      (measurements ? "CSV" : t("Синтетические данные", "Synthetic data"));
     selected = 0;
     if (!invert) {
       result = undefined;
       get("surface").innerHTML = get("readings").innerHTML = "";
     }
+    get("saveReport").hidden = true;
     get("solutions").innerHTML = "";
     controls.forEach((el, i) => {
+      el.disabled = !!measurements && i >= 3;
       el.value = String([...v.params, v.noise, v.seed][i]);
       get("fout" + i).textContent = el.value;
     });
@@ -303,7 +357,7 @@ export function advanced(main: HTMLElement, method: Method, t: T) {
       );
       stopForward();
     };
-    task.postMessage({ spec: v, invert });
+    task.postMessage({ spec: v, invert, measurements });
   }
   controls.forEach(
     (el, i) =>
@@ -314,7 +368,15 @@ export function advanced(main: HTMLElement, method: Method, t: T) {
         run();
       }),
   );
+  const clearImport = importer(main, method, t, (data, name) => {
+    measurements = data;
+    source = name;
+    run();
+  });
   get("resetF").onclick = () => {
+    measurements = null;
+    source = "";
+    clearImport();
     v = reset();
     run();
   };
