@@ -172,3 +172,21 @@ export function* invert(
   }
   return "limit";
 }
+
+// Logarithmic partial derivatives at one survey spacing.
+// At box limits use a one-sided stencil, without changing the user's model.
+export function sensitivities(model: Model, array: ArrayType, spacing: number) {
+  if (!valid(model)) throw RangeError("sensitivity model");
+  const h = 1e-4;
+  return model.map((v, i) => {
+    const left = model.slice(),
+      right = model.slice();
+    left[i] = Math.max(5, v * Math.exp(-h));
+    right[i] = Math.min(limits[i], v * Math.exp(h));
+    return (
+      Math.log(
+        curve(right, array, [spacing])[0] / curve(left, array, [spacing])[0],
+      ) / Math.log(right[i] / left[i])
+    );
+  });
+}

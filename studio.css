@@ -373,3 +373,175 @@
     font-size: 19px;
   }
 }
+.quickJump {
+  display: none;
+}
+.schemeLabel {
+  color: #496057;
+  font-size: 13px;
+  width: 100%;
+}
+.vesGraph {
+  cursor: crosshair;
+  touch-action: pan-y;
+  max-height: 400px;
+}
+.studio #influence {
+  border: 0;
+  max-height: none;
+  padding: 0;
+}
+.probePanel {
+  padding: 14px 18px 4px;
+  background: #f1f5f2;
+  margin-bottom: 12px;
+  border-radius: 7px;
+}
+.probeHead,
+.pointNav,
+.probeReadout,
+.barScale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.probeHead,
+.probeReadout {
+  font-size: 14px;
+  color: #37554d;
+}
+.probeHead span:last-child {
+  margin-left: auto;
+}
+.pointNav {
+  margin: 6px 0 8px;
+}
+.studio .pointNav button {
+  width: 42px;
+  min-width: 42px;
+  font-size: 20px;
+  padding: 0;
+}
+#spacingProbe {
+  margin: 0;
+  min-width: 0;
+  height: 40px;
+  cursor: ew-resize;
+}
+.probeReadout {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.probeReadout div {
+  flex: auto;
+}
+.probeReadout b {
+  display: block;
+  color: var(--ink);
+  font: 16px "IBM Plex Mono";
+}
+#influence summary {
+  padding: 12px 0;
+}
+#influence p {
+  font-size: 14px;
+  margin: 8px 0 14px;
+}
+.influenceRow {
+  display: grid;
+  grid-template-columns: 34px 1fr 74px;
+  align-items: center;
+}
+.influenceRow b,
+.barScale {
+  font: 14px "IBM Plex Mono";
+  text-align: right;
+}
+.barScale {
+  margin: 0 74px 0 34px;
+  justify-content: space-between;
+}
+.influenceRow div {
+  position: relative;
+  height: 27px;
+}
+.influenceRow div:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  border-left: 1px solid #54756b;
+}
+.influenceRow i {
+  position: absolute;
+  top: 6px;
+  height: 15px;
+}
+@media (max-width: 1000px) {
+  .families button span {
+    font-size: 13px;
+  }
+  .studio .families button {
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 760px) {
+  .quickJump {
+    display: flex;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 8px 0;
+    z-index: 3;
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .quickJump button {
+    padding: 4px;
+    font-size: 14px;
+    flex: auto;
+  }
+  .studio [tabindex="-1"] {
+    scroll-margin-top: 66px;
+  }
+  .studio input[type="range"] {
+    height: 36px;
+  }
+  .studio .parameter input[type="number"] {
+    min-height: 39px;
+    font-size: 16px;
+  }
+  .studio .families {
+    order: 3;
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .studio .families button {
+    justify-content: flex-start;
+    padding: 7px 12px;
+  }
+  .studio .families button span {
+    font-size: 14px;
+  }
+  .probePanel {
+    padding: 10px 10px 2px;
+  }
+  .probeReadout {
+    font-size: 13px;
+    gap: 8px 10px;
+  }
+  .probeReadout b {
+    font-size: 14px;
+  }
+  .probeHead {
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  #influence summary {
+    font-size: 14px;
+  }
+  .studio .projectTools button {
+    flex: 1;
+  }
+}

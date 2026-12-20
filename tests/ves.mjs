@@ -64,3 +64,34 @@ for (let n = 0; n < 32; n++)
     );
     assert.ok(curve(corner, array).every((v) => v > 0 && Number.isFinite(v)));
   }
+import { sensitivities, presets } from "../sounding.ts";
+for (const array of ["W", "S"]) {
+  for (const p of [1, 10, 100, 1000]) {
+    const uniform = sensitivities([100, 100, 100, 20, 30], array, p);
+    assert.ok(Math.abs(uniform[3]) + Math.abs(uniform[4]) < 1e-7);
+    for (const model of Object.values(presets)) {
+      const old = model.slice();
+      const s = sensitivities(model, array, p);
+      // Homogeneity in rho gives an exact sum rule.
+      assert.ok(Math.abs(s[0] + s[1] + s[2] - 1) < 1e-6);
+      assert.deepEqual(old, model);
+    }
+  }
+  for (const m of [
+    [5, 1000, 5, 5, 150],
+    [1000, 5, 1000, 150, 5],
+  ])
+    assert.ok(sensitivities(m, array, 100).every(Number.isFinite));
+}
+assert.throws(() => sensitivities(presets.H, "W", 0));
+import references from "./sensitivity.json" with { type: "json" };
+let sensitivityError = 0;
+for (const sample of references) {
+  const computed = sensitivities(sample.model, sample.array, sample.spacing);
+  computed.forEach((v, i) => {
+    const diff = Math.abs(v - sample.expected[i]);
+    assert.ok(diff < 1e-5);
+    sensitivityError = Math.max(sensitivityError, diff);
+  });
+}
+console.log("Max absolute sensitivity difference", sensitivityError);

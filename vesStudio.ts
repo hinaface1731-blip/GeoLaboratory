@@ -1,5 +1,6 @@
 import {
   curve,
+  sensitivities,
   evaluate,
   invert,
   limits,
@@ -212,7 +213,7 @@ function chart(
  ${[0, 8, 16, 24].map((i) => `<path class="grid" d="M${x(i)} 26V252"/><text x="${x(i)}" y="271" text-anchor="middle">${spacings[i]}</text>`).join("")}
  ${lines.map((line, j) => `<polyline fill="none" stroke="${["#17675d", "#b04d2d", "#64548f"][j]}" stroke-width="2.5" stroke-dasharray="${["none", "7 4", "2 4"][j]}" points="${line.map((n, i) => x(i) + "," + y(n)).join(" ")}"/>`).join("")}${dots}
  <text x="${(l + r) / 2}" y="293" text-anchor="middle">${axis} · log</text>
- ${obs.length ? `<rect x="${l}" width="${r - l}" y="${z(1)}" height="${68 / peak}" fill="#dfece5"/><path stroke="#8fa79d" d="M${l} 341H${r}"/><text x="9" y="345">ε</text>${[-peak, peak].map((v) => `<text x="${l - 5}" text-anchor="end" y="${z(v) + 4}">${v}</text>`).join("")}${residual.map((v, i) => `<path d="M${x(i)} 341V${z(v)}" stroke-width="${small ? 4 : 7}" stroke="${Math.abs(v) > 1 ? "#a94a29" : "#22665b"}"/>`).join("")}` : ""}</svg>`;
+ ${obs.length ? `<rect x="${l}" width="${r - l}" y="${z(1)}" height="${68 / peak}" fill="#dfece5"/><path stroke="#8fa79d" d="M${l} 341H${r}"/><text x="9" y="345">ε</text>${[-peak, peak].map((v) => `<text x="${l - 5}" text-anchor="end" y="${z(v) + 4}">${v}</text>`).join("")}${residual.map((v, i) => `<path d="M${x(i)} 341V${z(v)}" stroke-width="${small ? 4 : 7}" stroke="${Math.abs(v) > 1 ? "#a94a29" : "#22665b"}"/>`).join("")}` : ""}<g id="guide" pointer-events="none"><path d="M0 26V252${obs.length ? " M0 307V375" : ""}" stroke="#283d37" stroke-dasharray="4 4"/><circle r="5.2" fill="#17675d" stroke="#fff" stroke-width="2"/></g></svg>`;
 }
 let runs: Run[] = [];
 let revealed = false;
@@ -227,6 +228,8 @@ export function studio(
   t: (ru: string, en: string) => string,
 ) {
   let s = read();
+  let point = 12,
+    showInfluence = false;
   const unit = t("Ом·м", "Ω·m"),
     metre = t("м", "m");
   const get = (sel: string) => root.querySelector<HTMLElement>(sel)!;
@@ -254,6 +257,9 @@ export function studio(
     draw();
   }
   function draw() {
+    const focus = document.activeElement as HTMLElement | null;
+    const restoreId = focus && root.contains(focus) ? focus.id : "";
+    const restorePreset = focus?.dataset.preset;
     const { blind, model, array } = s;
     function options(values: number[], value: number) {
       return values
@@ -264,7 +270,8 @@ export function studio(
  <a href="#lab">← ${t("Лаборатории", "Labs")}</a>
  <div class="topline"><h1>${t("Зондирование · ВЭЗ", "Electrical sounding · VES")}</h1><div class="modes"><button id="direct" aria-pressed="${!blind}">${t("Прямая задача", "Forward")}</button><button id="blind" aria-pressed="${blind}">${t("Слепая инверсия", "Blind inversion")}</button></div></div>
  <p>${blind ? t("Восстановите три сопротивления и две мощности по 25 измерениям. Сравните решения при разных стартах.", "Recover three resistivities and two thicknesses from 25 measurements. Compare different starting models.") : t("Задайте свойства двух слоёв и основания. Сравните отклик проводящего и высокоомного промежуточного слоя.", "Set two finite layers and a basement. Compare a conductive and a resistive middle layer.")}</p>
- <div class="surveyControls">
+ <div class="quickJump"><button data-jump="settings">${t("Модель", "Model")}</button><button data-jump="responsePane">${t("Кривая", "Curve")}</button><button data-jump="results">${t("Результаты", "Results")}</button></div>
+ <div class="surveyControls" id="settings" tabindex="-1">
  <label>${t("Установка", "Array")}<select id="array"><option value="W">${t("Веннер", "Wenner")}</option><option value="S" ${array === "S" ? "selected" : ""}>${t("Шлюмберже", "Schlumberger")}</option></select></label>
  ${
    blind
@@ -272,26 +279,34 @@ export function studio(
      : `<div class="families">${Object.keys(presets)
          .map(
            (n) =>
-             `<button data-preset="${n}" aria-pressed="${model.every((x, i) => x === presets[n][i])}">${n}</button>`,
+             `<button data-preset="${n}" aria-pressed="${model.every((x, i) => x === presets[n][i])}">${n} <span>${({ H: t("минимум", "low"), K: t("максимум", "high"), A: t("рост", "rising"), Q: t("спад", "falling") } as Record<string, string>)[n]}</span></button>`,
          )
          .join("")}</div>`
  }
  <button id="clear">${t("Сброс", "Reset")}</button></div>
  <div class="soundBench"><div class="modelPane"><h3>${blind ? t("Начальная модель", "Starting model") : t("Модель среды", "Earth model")}</h3>
  <div id="column"></div>
- ${[0, 3, 1, 4, 2].map((i) => `<label class="parameter"><span>${names[i]} · ${i < 3 ? unit : metre}</span><input type="number" required data-field="${i}" min="5" max="${limits[i]}" step="any" value="${model[i]}"><input data-slider="${i}" aria-label="${names[i]}" type="range" min="5" max="${limits[i]}" value="${model[i]}"></label>`).join("")}
+ ${[0, 3, 1, 4, 2].map((i) => `<label class="parameter"><span>${names[i]} · ${i < 3 ? unit : metre}</span><input type="number" required data-field="${i}" min="5" max="${limits[i]}" step="any" value="${model[i]}"><input data-slider="${i}" aria-label="${names[i]} · ${i < 3 ? unit : metre}" type="range" min="5" max="${limits[i]}" value="${model[i]}"></label>`).join("")}
  <div id="invalid" role="alert"></div>
  ${blind ? `<button class="primary" id="run">${t("Запустить инверсию", "Run inversion")}</button><button id="reveal">${revealed ? t("Скрыть ответ", "Hide truth") : t("Показать ответ", "Reveal truth")}</button>` : ""}
- </div><div class="plotPane"><div class="topline"><h3>${t("Кажущееся сопротивление", "Apparent resistivity")}</h3><button id="export">↓ CSV</button></div>
+ </div><div class="plotPane" id="responsePane" tabindex="-1"><div class="topline"><h3>${t("Кажущееся сопротивление", "Apparent resistivity")}</h3><button id="export">↓ CSV</button></div>
  <div id="plot"></div><div role="status" id="status"></div></div></div>
  <div class="projectTools"><button id="saveProject">${t("Сохранить проект", "Save project")} ↓</button><button id="loadProject">${t("Открыть проект", "Open project")} ↑</button><input hidden type="file" id="openFile" accept=".json"><span>${t("JSON · параметры и два последних запуска", "JSON · settings and two latest runs")}</span></div>
- <div id="results"></div>
+ <div id="results" tabindex="-1"></div>
  <details class="notes"><summary>${t("Как читать эксперимент", "Reading the experiment")}</summary>
  <p>${t("ρ — удельное сопротивление. h — мощность, то есть толщина слоя. Глубина растёт вниз. Третий слой бесконечен. Сравните ρ₂ с соседями. H — минимум, K — максимум, A — рост, Q — спад по глубине.", "ρ denotes resistivity, h layer thickness. Depth increases downwards. Layer 3 is infinite. Compare ρ₂ with its neighbours. H has a minimum, K a maximum, A increases and Q decreases with depth.")}</p>
  <p>${t("Точечные электроды A–M–N–B на поверхности плоских изотропных слоёв. Для Веннера все шаги равны a. Для Шлюмберже MN/AB = 0,1. Разнос не задаёт глубину границы. Цифровой фильтр J₀ Ки (2012), учебный расчёт.", "Point electrodes A–M–N–B over horizontal isotropic layers. Wenner uses equal spacing a. Schlumberger uses MN/AB = 0.1. Spacing is not interface depth. Educational calculation with the Key (2012) J₀ filter.")}</p>
  <p>${t("Синтетические наблюдения получены интегрированием в SciPy с гауссовым шумом в ln ρ. ε = ln(расчёт / наблюдение) / σ. Полоса показывает ±1. RMS = √⟨ε²⟩. Минимизируем Σ ε² + λ Σ ln²(модель / старт). Увеличение λ удерживает модель ближе к старту. Выбор старта влияет и на априорную модель. Низкая ошибка не гарантирует верное строение.", "Synthetic observations from SciPy quadrature with Gaussian noise in ln ρ. ε = ln(predicted / observed) / σ. Shaded band is ±1. RMS = √⟨ε²⟩. We minimize Σ ε² + λ Σ ln²(model / start). Larger λ favours the starting model, which also serves as prior. Low error does not guarantee correct structure.")}</p>
  <p>${t("Попробуйте задачу 3. Меняйте λ и старт, сравнивайте отношение h₂/ρ₂. Два последних решения хранятся до смены данных или перезагрузки.", "Try survey 3. Change λ and the start, compare h₂/ρ₂. The last two fits are kept until a data change or reload.")}</p><a href="https://doi.org/10.1190/geo2011-0237.1">Key (2012) ↗</a></details>
  </section>`;
+    root.querySelectorAll<HTMLButtonElement>("[data-jump]").forEach(
+      (button) =>
+        (button.onclick = () => {
+          const panel = get("#" + button.dataset.jump);
+          panel.focus({ preventScroll: true });
+          panel.scrollIntoView({ block: "start" });
+        }),
+    );
     get("#saveProject").onclick = () => {
       if (root.querySelector("input:invalid")) return;
       download(
@@ -299,7 +314,7 @@ export function studio(
         JSON.stringify(
           {
             format: "geolab-ves/1",
-            version: "0.3.0",
+            version: "0.4.0",
             state: s,
             runs: runs.map((r) => ({
               start: r.scores[0].model,
@@ -435,6 +450,14 @@ export function studio(
       };
     }
     updatePlot();
+    if (restoreId)
+      root
+        .querySelector<HTMLElement>("#" + restoreId)
+        ?.focus({ preventScroll: true });
+    if (restorePreset)
+      root
+        .querySelector<HTMLElement>('[data-preset="' + restorePreset + '"]')
+        ?.focus({ preventScroll: true });
   }
   function updatePlot() {
     const { blind, model, array, lambda, noise } = s;
@@ -476,15 +499,15 @@ export function studio(
           String(model.every((v, i) => v === presets[b.dataset.preset!][i])),
         ),
       );
-    get("#column").innerHTML = `<div class="strata">${model
+    get("#column").innerHTML = `<div class="strata" aria-hidden="true">${model
       .slice(0, 3)
       .map(
         (v, i) =>
-          `<span style="flex:${i === 2 ? 45 : model[i + 3]};background-color:${v < 50 ? "#265d5c" : v < 200 ? "#976342" : "#613e32"}">${i + 1}</span>`,
+          `<span style="flex:${i === 2 ? 45 : model[i + 3]};background-color:${v < 50 ? "#265d5c" : v < 200 ? "#976342" : "#613e32"}">${i + 1} · ${fmt(v)} ${unit}</span>`,
       )
       .join(
         "",
-      )}</div><div class="depthList">0 ${metre}<br>↓ ${fmt(model[3])} ${metre}<br>↓ ${fmt(model[3] + model[4])} ${metre}<br>∞</div>`;
+      )}</div><div class="depthList">0 ${metre}<br>↓ ${fmt(model[3])} ${metre}<br>↓ ${fmt(model[3] + model[4])} ${metre}<br>∞</div><div class="schemeLabel">${t("Схема без масштаба", "Schematic · not to scale")}</div>`;
     get("#plot").innerHTML =
       `<div class="keys">${legends.map((n) => `<span>${n}</span>`).join("")}${blind ? `<b>● ${t("Данные", "Data")} ±σ</b>` : ""}</div><div class="plotLabel">${title}</div>` +
       chart(
@@ -496,9 +519,86 @@ export function studio(
         axis,
         get("#plot").clientWidth < 500,
       ) +
+      `<section class="probePanel"><div class="probeHead">${t("Точка кривой", "Curve sample")} <span id="probeCount"></span><span>ρₐ · ${unit}</span></div>
+      <div class="pointNav"><button id="previous" aria-label="${t("Предыдущая точка", "Previous point")}">←</button><input type="range" id="spacingProbe" min="0" max="24" step="1" aria-label="${t("Разнос", "Spacing")}"><button id="following" aria-label="${t("Следующая точка", "Next point")}">→</button></div>
+      <div class="probeReadout" aria-live="polite"></div>
+      <details id="influence"><summary>${t("Чувствительность к параметрам", "Parameter sensitivity")}</summary>
+      <div id="bars"></div>
+      <p>${t("Коэффициент ∂ln ρₐ / ∂ln m показывает, на сколько процентов примерно изменится ρₐ при увеличении параметра m на 1% при прочих равных. Знак указывает направление. Это локальная оценка для выбранной модели и разноса. По ней нельзя определить глубину объекта.", "Each ∂ln ρₐ / ∂ln m approximates the percentage change in ρₐ for a 1% increase in m, all else fixed. The sign gives the direction. This local estimate depends on the model and spacing. It does not locate a target.")}</p>
+      </details></section>` +
       (active
         ? `<div class="metrics"><span>RMS <b>${fmt(active.rms)}</b></span><span>Σ ε² <b>${fmt(active.misfit)}</b></span><span>${t("Штраф", "Penalty")} <b>${fmt(active.penalty)}</b></span><span>Φ <b>${fmt(active.objective)}</b></span></div>`
-        : `<div class="metrics">${[0, 8, 16, 24].map((i) => `<span>${spacings[i]} ${metre}<b>${fmt(pred[i])} ${unit}</b></span>`).join("")}</div>`);
+        : "");
+    const svg = root.querySelector<SVGSVGElement>(".vesGraph")!;
+    const readout = get(".probeReadout");
+    const cursor = get("#spacingProbe") as HTMLInputElement;
+    const explanation = get("#influence") as HTMLDetailsElement;
+    explanation.open = showInfluence;
+    function inspect(index: number) {
+      point = Math.max(0, Math.min(24, index));
+      cursor.value = String(point);
+      const a = spacings[point];
+      const points = svg.querySelector("polyline")!.points;
+      const at = points.getItem(point);
+      const guide = svg.querySelector("#guide")!;
+      guide.setAttribute("transform", "translate(" + at.x + " 0)");
+      guide.querySelector("circle")!.setAttribute("cy", String(at.y));
+      const sample = fmt(a) + " " + metre;
+      cursor.setAttribute("aria-valuetext", sample);
+      const vals = [
+        [array === "W" ? "a" : "AB/2", sample],
+        ...lines.map((line, i) => [legends[i], fmt(line[point])]),
+      ];
+      if (active)
+        vals.push(
+          [t("Данные", "Data"), fmt(obs[point])],
+          ["ε", fmt(active.residual[point])],
+        );
+      readout.innerHTML = vals
+        .map(([n, v]) => `<div>${n}<b>${v}</b></div>`)
+        .join("");
+      get("#probeCount").textContent = point + 1 + " / 25";
+      get("#previous").toggleAttribute("disabled", point === 0);
+      get("#following").toggleAttribute("disabled", point === 24);
+      if (!explanation.open) return;
+      const values = sensitivities(active?.model ?? model, array, a);
+      const range = Math.max(1, Math.ceil(Math.max(...values.map(Math.abs))));
+      const largest = values.reduce(
+        (j, v, i) => (Math.abs(v) > Math.abs(values[j]) ? i : j),
+        0,
+      );
+      get("#bars").innerHTML =
+        `<p>${t("Самый сильный локальный отклик при одинаковом относительном изменении даёт", "Largest local effect for equal fractional changes")} <b>${names[largest]}</b> · ${sample}</p>
+      <div class="barScale"><span>−${range}</span><span>0</span><span>+${range}</span></div>
+      ${values.map((v, i) => `<div class="influenceRow"><span>${names[i]}</span><div><i style="left:${50 + (Math.min(0, v) * 50) / range}%;width:${(Math.abs(v) * 50) / range}%;background:${v < 0 ? "#ac4728" : "#206359"}"></i></div><b>${Math.abs(v) < 0.0005 ? "≈ 0" : (v > 0 ? "+" : "") + v.toFixed(3)}</b></div>`).join("")}`;
+    }
+    cursor.oninput = () => inspect(+cursor.value);
+    explanation.ontoggle = () => {
+      if (explanation.isConnected) {
+        showInfluence = explanation.open;
+        inspect(point);
+      }
+    };
+    get("#previous").onclick = () => inspect(point - 1);
+    get("#following").onclick = () => inspect(point + 1);
+    const pick = (e: PointerEvent) => {
+      const matrix = svg.getScreenCTM();
+      if (!matrix || busy) return;
+      const pos = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+        matrix.inverse(),
+      );
+      inspect(
+        Math.round(((pos.x - 54) / (svg.viewBox.baseVal.width - 75)) * 24),
+      );
+    };
+    svg.onpointerdown = (e) => {
+      svg.setPointerCapture(e.pointerId);
+      pick(e);
+    };
+    svg.onpointermove = (e) => {
+      if (svg.hasPointerCapture(e.pointerId)) pick(e);
+    };
+    inspect(point);
     const cols = [
       axis,
       "rho_a_model (" + unit + ")",
