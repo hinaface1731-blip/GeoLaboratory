@@ -84,8 +84,16 @@ for (const k of "110121") {
 assert.match(await p.innerText(".progress"), /6 из 6/);
 await p.click("#lang");
 await p.click('nav a[href="#lab"]');
-await p.fill("input", "Wenner");
-assert.equal(await p.locator(".row:visible").count(), 1);
+for (const query of ["Wenner", "Веннер"]) {
+  await p.fill("input", query);
+  assert.deepEqual(
+    await p
+      .locator(".row:visible")
+      .evaluateAll((rows) => rows.map((r) => r.hash).sort()),
+    ["#ert", "#lab1", "#lab2", "#ves"],
+  );
+  await p.click("#lang");
+}
 await p.goto(standalone + "#demo5");
 await p.context().setOffline(true);
 await p.waitForSelector("#band", { timeout: 5000 });

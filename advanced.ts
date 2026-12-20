@@ -32,7 +32,7 @@ export function surveyLinks(t: T) {
   return methods
     .map(
       (m, i) =>
-        `<a class="row" data-search="${title(m, t)} ${["ERT ЭРТ", "TEM ЗС TDEM", "Сейсмика seismic"][i]}" href="#${m}"><span class="num">${["2½D", "1D", "2D"][i]}</span><svg viewBox="0 0 110 60" class="mini" aria-hidden="true"><path d="${["M6 9h98M6 18h98M34 29h42v20H34Z", "M5 6C25 6 21 52 103 53", "M4 9l101 45M4 29Q48 28 105 57M38 23l67 17"][i]}" fill="none" stroke="#186157" stroke-width="2"/></svg><div><strong>${title(m, t)}</strong><div class="muted">${[t("Веннер · 13 электродов · псевдоразрез", "Wenner · 13 electrodes · pseudosection"), t("Центр петли · спад dB/dt", "Central loop · dB/dt decay"), t("Годографы · первые вступления", "Travel times · first arrivals")][i]}</div></div><span class="duration">${t("Инверсия", "Inversion")}</span>→</a>`,
+        `<a class="row" data-search="${title(m, t)} ${["ERT ЭРТ Веннер Wenner", "TEM ЗС TDEM", "Сейсмика seismic"][i]}" href="#${m}"><span class="num">${["2½D", "1D", "2D"][i]}</span><svg viewBox="0 0 110 60" class="mini" aria-hidden="true"><path d="${["M6 9h98M6 18h98M34 29h42v20H34Z", "M5 6C25 6 21 52 103 53", "M4 9l101 45M4 29Q48 28 105 57M38 23l67 17"][i]}" fill="none" stroke="#186157" stroke-width="2"/></svg><div><strong>${title(m, t)}</strong><div class="muted">${[t("Веннер · 13 электродов · псевдоразрез", "Wenner · 13 electrodes · pseudosection"), t("Центр петли · спад dB/dt", "Central loop · dB/dt decay"), t("Годографы · первые вступления", "Travel times · first arrivals")][i]}</div></div><span class="duration">${t("Инверсия", "Inversion")}</span>→</a>`,
     )
     .join("");
 }

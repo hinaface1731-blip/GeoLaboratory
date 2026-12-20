@@ -175,7 +175,7 @@ function list(lab = false) {
   return labels()
     .map(
       ([name, desc], i) =>
-        `<a class="row" href="#${lab ? "lab" : "learn"}${i}" data-search="${name} ${desc}"><span class="num ${done.has(String(i)) ? "ok" : ""}">${done.has(String(i)) ? icon("check") : "0" + (i + 1)}</span>${miniature(i)}<div><strong>${name}</strong><div class="muted">${desc}</div></div><span class="duration">${icon("clock-3")}${time[i]} ${t("мин", "min")}</span>${icon("chevron-right")}</a>`,
+        `<a class="row" href="#${lab ? "lab" : "learn"}${i}" data-search="${name} ${desc} ${i === 1 || i === 2 ? "Wenner Веннер" : ""}"><span class="num ${done.has(String(i)) ? "ok" : ""}">${done.has(String(i)) ? icon("check") : "0" + (i + 1)}</span>${miniature(i)}<div><strong>${name}</strong><div class="muted">${desc}</div></div><span class="duration">${icon("clock-3")}${time[i]} ${t("мин", "min")}</span>${icon("chevron-right")}</a>`,
     )
     .join("");
 }
@@ -373,11 +373,13 @@ function render() {
     return;
   }
   if (route === "about") {
-    main.innerHTML = `<article><h1>${tabs[4]}</h1><p>${t("Учебные расчёты в СИ. Схема горного массива на обложке иллюстративна. ВЭЗ и МТ рассчитаны для горизонтальных изотропных слоёв без рельефа, μ = μ₀. Пренебрегаем токами смещения.", "Educational SI calculations. The mountain block is illustrative. VES and MT assume horizontal isotropic layers without terrain, μ = μ₀ and negligible displacement current.")}</p>${labels()
-      .map(([n, , , f, e]) => `<h3>${n}</h3><b>${f}</b><p>${e}</p>`)
-      .join(
-        "",
-      )}<a href="https://doi.org/10.1190/1.1437915">Cagniard (1953) ↗</a> · <a href="https://em.geosci.xyz/">EM GeoSci ↗</a> · <a href="https://github.com/hinaface1731-blip/mt_inv">mt_inv ↗</a></article>`;
+    main.innerHTML = `<article><h1>${tabs[4]}</h1><small>GeoLab · Astra 1.0</small><p>${t("Учебная версия для самостоятельной работы. Параметры синтетических моделей и варианты заданий сохраняются в браузере. Загруженные наблюдения обрабатываются локально. Ограничения каждой модели указаны рядом с опытом.", "Teaching edition for independent study. Model parameters and assignments are stored in this browser. Imported observations are processed locally. Each experiment lists its assumptions.")}</p>
+ <a href="#library">${t("Библиотека и источники", "Library and sources")} →</a>
+ <h3>${t("Проверка расчётов", "Numerical validation")}</h3><p>${t("Для двух блочных моделей ЭРТ максимальное расхождение с pyGIMLi на 44 точках составило 0,184 %. На профиле базового разлома оно составило 0,216 %. Для полупространства TEM выполнено сравнение с Geoana на 39 отсчётах. Эти оценки относятся только к проверенным случаям.", "Across 44 samples for two ERT blocks, maximum relative difference from pyGIMLi was 0.184%. On the reference fault profile it was 0.216%. Half-space TEM was compared against Geoana at 39 samples. These checks apply only to the cases tested.")}</p><p>${t("Учебные расчёты в СИ. Схема горного массива на обложке иллюстративна. ВЭЗ и МТ рассчитаны для горизонтальных изотропных слоёв без рельефа, μ = μ₀. Пренебрегаем токами смещения.", "Educational SI calculations. The mountain block is illustrative. VES and MT assume horizontal isotropic layers without terrain, μ = μ₀ and negligible displacement current.")}</p>${labels()
+   .map(([n, , , f, e]) => `<h3>${n}</h3><b>${f}</b><p>${e}</p>`)
+   .join(
+     "",
+   )}<a href="https://doi.org/10.1190/1.1437915">Cagniard (1953) ↗</a> · <a href="https://em.geosci.xyz/">EM GeoSci ↗</a> · <a href="https://github.com/hinaface1731-blip/mt_inv">mt_inv ↗</a></article>`;
     icons();
     return;
   }
@@ -389,7 +391,7 @@ function render() {
     return;
   }
   main.innerHTML = `<section class="wrap syllabus"><div class="heading"><h2>${tabs[2]}</h2><input type="search" aria-label="${t("Поиск по темам", "Search topics")}" placeholder="${t("Поиск по темам", "Search topics")}"></div>
- <a class="row studioLink" href="#ves" data-search="ВЭЗ VES Шлюмберже Schlumberger инверсия inversion 1D"><span class="num">1D</span>${miniature(2)}<div><strong>${t("Многослойное ВЭЗ", "Layered VES")}</strong><div class="muted">${t("Три слоя, две установки и слепая инверсия", "Three layers, two arrays and blind inversion")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
+ <a class="row studioLink" href="#ves" data-search="ВЭЗ VES Веннер Wenner Шлюмберже Schlumberger инверсия inversion 1D"><span class="num">1D</span>${miniature(2)}<div><strong>${t("Многослойное ВЭЗ", "Layered VES")}</strong><div class="muted">${t("Три слоя, две установки и слепая инверсия", "Three layers, two arrays and blind inversion")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
  ${surveyLinks(t)}${list(true)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
   $("input").oninput = () => {
     const value = ($("input") as HTMLInputElement).value.toLowerCase().trim();
