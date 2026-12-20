@@ -1,0 +1,278 @@
+.academy .hero {
+  background-color: var(--paper);
+}
+.academy .copy h1 {
+  font-size: clamp(38px, 4vw, 60px);
+}
+.academy .primary,
+.study .primary {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.studyMeter,
+.studyTrail,
+.courseTools,
+.studyActions,
+.measure,
+.plotLegend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.studyMeter {
+  margin: 22px 0;
+  color: var(--sea);
+}
+.courseList {
+  padding: 44px 0 80px;
+}
+.courseList h2,
+.study h2 {
+  font-size: clamp(26px, 3vw, 38px);
+}
+.courseTools {
+  gap: 22px;
+  margin: 10px 0;
+}
+.courseTools a,
+.study a:not(.primary) {
+  color: var(--sea);
+  font-weight: 500;
+}
+.study a:hover:not(.primary),
+.courseTools a:hover {
+  text-decoration: underline;
+}
+.subtle,
+.study .subtle,
+.prior {
+  color: #506760;
+  font-size: 15px;
+}
+.chapter {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 6%;
+  padding: 32px 0;
+  border-top: 1px solid #a3bbb1;
+  margin-top: 30px;
+}
+.chapter h3 {
+  font: 500 clamp(24px, 2.6vw, 36px)/1.18 "IBM Plex Serif";
+  letter-spacing: -0.035em;
+  margin: 14px 0;
+}
+.chapter span,
+.unitLink span,
+.measure b {
+  font-family: "IBM Plex Mono";
+  color: var(--sea);
+}
+.unitLink {
+  display: grid;
+  grid-template-columns: 34px 1fr 24px;
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 19px;
+}
+.unitLink:hover {
+  background: #eff5ef;
+}
+.unitLink em {
+  display: block;
+  color: #51675f;
+  font: 400 14px "IBM Plex Sans";
+  margin-top: 4px;
+}
+.dictionary {
+  margin-top: 40px;
+  padding: 18px;
+  background: var(--paper);
+}
+.dictionary p {
+  margin-top: 16px;
+}
+.study {
+  padding-bottom: 60px;
+}
+.studyTrail {
+  justify-content: space-between;
+  padding: 26px 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.studyTrail span {
+  color: #52675e;
+}
+.study h1 {
+  font-size: clamp(34px, 4.2vw, 58px);
+  max-width: 960px;
+}
+.study p {
+  font-size: 18px;
+  line-height: 1.62;
+  margin: 12px 0;
+  color: #324c44;
+}
+.study .leadStudy {
+  max-width: 830px;
+  font-size: clamp(18px, 1.65vw, 22px);
+}
+.studyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin-top: 32px;
+  padding: 34px 0;
+  border-top: 1px solid var(--line);
+}
+.studyGrid > * {
+  min-width: 0;
+}
+.studyPlot {
+  border: 1px solid #c9dbd1;
+  border-radius: 12px;
+  align-self: start;
+  padding: 24px;
+  box-shadow: 0 8px 26px #193e3109;
+}
+.studyPlot svg {
+  display: block;
+  fill: var(--ink);
+  font: 15px "IBM Plex Mono";
+  width: 100%;
+}
+.plotLegend {
+  justify-content: flex-end;
+  color: var(--sea);
+  margin-bottom: 12px;
+}
+.plotLegend span + span,
+#feedback {
+  color: var(--rust);
+}
+.measure {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.measure b {
+  font-size: 23px;
+}
+.studyActions {
+  gap: 8px;
+  margin: 14px 0;
+}
+.studyActions a {
+  margin-right: 12px;
+}
+.studyActions button[aria-pressed="true"],
+.courseTools button[aria-pressed="true"] {
+  color: white;
+  background: var(--sea);
+}
+.studyTheory {
+  margin-top: 34px;
+}
+.equation {
+  background: var(--paper);
+  border-left: 3px solid var(--rust);
+  padding: 16px;
+  font: 17px/1.6 "IBM Plex Mono";
+  overflow-wrap: anywhere;
+}
+.testArea {
+  background: var(--paper);
+  padding: 30px;
+  margin: 0;
+  border-radius: 12px;
+  border: none;
+}
+#numeric {
+  font: 18px "IBM Plex Mono";
+  width: 142px;
+  flex: 1;
+  min-width: 96px;
+  border: 1px solid #779389;
+  padding: 11px;
+  border-radius: 6px;
+}
+#grade label {
+  margin: 10px 0;
+}
+.study button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+@media (max-width: 850px) {
+  .studyGrid,
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .chapter {
+    padding: 22px 0 0;
+  }
+  .studyGrid {
+    margin-top: 18px;
+  }
+  .studyTheory {
+    margin-top: 24px;
+  }
+  .study .studyTrail {
+    padding: 20px 0;
+    margin-bottom: 16px;
+  }
+  .studyPlot,
+  .testArea {
+    padding: 16px;
+  }
+  .study p {
+    font-size: 16px;
+  }
+  .courseList .heading {
+    flex-wrap: wrap;
+  }
+  .courseTools {
+    gap: 12px;
+  }
+  .courseList input {
+    max-width: 100%;
+  }
+  .unitLink {
+    font-size: 17px;
+    padding: 12px 0;
+  }
+  .studyPlot svg {
+    font-size: 17px;
+  }
+}
+@media (max-width: 480px) {
+  .studyPlot {
+    padding: 12px;
+  }
+  .studyPlot svg {
+    font-size: 19px;
+  }
+  .studyActions button {
+    padding: 9px 11px;
+  }
+  .study .primary,
+  .academy .primary {
+    font-size: 16px;
+  }
+  .courseList {
+    padding-top: 14px;
+  }
+  .studyMeter {
+    gap: 8px;
+  }
+  .chapter h3 {
+    margin: 8px 0;
+  }
+  .study p {
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,3 +1,4 @@
+import { catalogue, resume, study } from "./course";
 import { earth, basinStation } from "./earth";
 import { atlas, gallery } from "./atlas";
 import { fieldPlate } from "./fieldPlate";
@@ -180,8 +181,8 @@ function welcome(next: number) {
       "learn",
       t("Обучение", "Learn"),
       t(
-        "Пройдите шесть уроков от закона Ома до инверсии.",
-        "Follow six lessons from Ohm’s law to inversion.",
+        "От масштаба карты и истории пород до инверсии.",
+        "From map scales and rock history to inversion.",
       ),
     ],
     [
@@ -208,11 +209,12 @@ function welcome(next: number) {
 }
 function home(next: number) {
   const idx = Math.max(next, 0);
+  const path = resume(t);
   main.innerHTML = `<section class="wrap home"><div class="heading"><h1>${t("Моя лаборатория", "My laboratory")}</h1><a href="#learn">${t("Программа курса", "Course outline")} ${icon("arrow-right")}</a></div>
  <div class="resume"><div><small>${t("Электроразведка", "Electrical methods")} · ${t("Урок", "Lesson")} ${idx + 1}</small><h2>${labels()[idx][0]}</h2><p>${labels()[idx][1]}</p>
  <div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div></div>
  ${terrain()}<a class="primary" href="#learn${idx}">${next < 0 ? t("Повторить курс", "Review course") : done.size ? t("Продолжить", "Continue") : t("Начать курс", "Start course")}${icon("arrow-right")}</a></div>
- <a class="basinLink" href="#earth">${icon("layers")} ${t("Открыть полигон «Осадочный бассейн»", "Explore the sedimentary basin")} ${icon("arrow-right")}</a>
+ <a class="basinLink" href="${path.link}">${icon("book-open")} ${t("Науки о Земле", "Earth sciences")} · ${path.count}/${path.total} · ${path.name} →</a> <a class="basinLink" href="#earth">${icon("layers")} ${t("Открыть полигон «Осадочный бассейн»", "Explore the sedimentary basin")} ${icon("arrow-right")}</a>
  <div class="quick"><div><small><i></i>${t("Быстрый опыт · ВЭЗ", "Quick experiment · VES")}</small><h2>${t("Сколько метров до границы?", "How deep is the interface?")}</h2><p>${t("Сдвиньте границу между слоями. Как изменится кажущееся сопротивление, если верхний проводящий слой станет толще?", "Move the interface. How does apparent resistivity change as the conductive top layer thickens?")}</p>
  <label>${t("Толщина слоя", "Thickness")} h <output id="thickness"></output><input type="range" id="depth" min="10" max="180" step="5" value="100"></label>
  <a href="#lab2" id="transfer">${t("Открыть кривую ВЭЗ", "Open VES curve")} ${icon("arrow-right")}</a></div>
@@ -251,11 +253,13 @@ function render() {
   ];
   const active = match
     ? match[1]
-    : ["field", "ves", "ves-basin"].includes(route)
-      ? "lab"
-      : route.startsWith("atlas")
-        ? "atlas"
-        : route;
+    : route.startsWith("study-")
+      ? "learn"
+      : ["field", "ves", "ves-basin"].includes(route)
+        ? "lab"
+        : route.startsWith("atlas")
+          ? "atlas"
+          : route;
   const sections = ["home", "learn", "lab", "atlas", "about", "earth"];
   const title =
     route === "field"
@@ -275,6 +279,16 @@ function render() {
     render();
     $("#lang").focus({ preventScroll: true });
   };
+  if (route.startsWith("study-")) {
+    study(main, t, route);
+    icons();
+    return;
+  }
+  if (route === "learn") {
+    catalogue(main, t, terrain(), list(), done.size);
+    icons();
+    return;
+  }
   if (route === "atlas" || route.startsWith("atlas-")) {
     atlas(main, t, route.slice(6));
     icons();
@@ -312,18 +326,14 @@ function render() {
     return;
   }
   const next = labels().findIndex((_, i) => !done.has(String(i)));
-  if (route === "home" || !["learn", "lab"].includes(route)) {
+  if (route !== "lab") {
     if (route === "home") home(next);
     else welcome(next);
     icons();
     return;
   }
-  const lab = route === "lab";
-  main.innerHTML =
-    (lab
-      ? ""
-      : `<section class="hero"><div class="wrap intro"><div class="copy"><small><i></i>${t("Курс по геофизике", "Geophysics course")}</small><h1>${t("Электроразведка", "Electrical methods")}</h1><p>${t("Узнайте, как электрические и магнитные поля помогают исследовать недра Земли. От закона Ома до восстановления модели по измерениям.", "Explore the Earth with electric and magnetic fields. Work from Ohm’s law to recovering a subsurface model from measurements.")}</p><div class="meta">${icon("book-open")} 6 ${t("уроков", "lessons")} <em></em>${icon("clock-3")} 35 ${t("мин", "min")}<em></em>${icon("layers")}${t("Базовый уровень", "Beginner")}</div><a class="primary" href="#learn${Math.max(0, next)}">${done.size === 6 ? t("Повторить курс", "Review course") : done.size ? t("Продолжить", "Continue") : t("Начать обучение", "Start learning")}${icon("arrow-right")}</a></div>${terrain()}</div></section>`) +
-    `<section class="wrap syllabus"><div class="heading"><h2>${lab ? tabs[2] : t("Программа курса", "Course outline")}</h2>${lab ? `<input type="search" placeholder="${t("Поиск по темам", "Search topics")}">` : `<div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div>`}</div>${lab ? `<a class="row studioLink" href="#ves" data-search="ВЭЗ VES Шлюмберже Schlumberger инверсия inversion 1D"><span class="num">1D</span>${miniature(2)}<div><strong>${t("Многослойное ВЭЗ", "Layered VES")}</strong><div class="muted">${t("Три слоя, две установки и слепая инверсия", "Three layers, two arrays and blind inversion")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>` : ""}${list(lab)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
+  const lab = true;
+  main.innerHTML = `<section class="wrap syllabus"><div class="heading"><h2>${lab ? tabs[2] : t("Программа курса", "Course outline")}</h2>${lab ? `<input type="search" placeholder="${t("Поиск по темам", "Search topics")}">` : `<div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div>`}</div>${lab ? `<a class="row studioLink" href="#ves" data-search="ВЭЗ VES Шлюмберже Schlumberger инверсия inversion 1D"><span class="num">1D</span>${miniature(2)}<div><strong>${t("Многослойное ВЭЗ", "Layered VES")}</strong><div class="muted">${t("Три слоя, две установки и слепая инверсия", "Three layers, two arrays and blind inversion")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>` : ""}${list(lab)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
   if (lab)
     $("input").oninput = () => {
       let count = 0;
