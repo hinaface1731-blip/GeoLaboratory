@@ -1,4 +1,4 @@
-# GeoLab · Astra 0.2
+# GeoLab · Astra 0.3
 Интерактивный курс электроразведки RU/EN. Учебные синтетические примеры. Не применять для производственных решений.
 Bilingual electrical geophysics course. Synthetic examples only. Not for field decisions.
 
@@ -12,7 +12,6 @@ npm run build
 python3 offline.py
 npm run dev -- --host 127.0.0.1
 # second terminal
-python3 -m http.server 5190 --bind 127.0.0.1 &
 npm run e2e
 ```
 
@@ -27,3 +26,9 @@ No redistribution license granted for original work. Third-party terms in THIRD_
 - /#home — главная, прогресс и управляемый разрез ВЭЗ / progress & interactive VES
 - /#learn — курс / course
 - /#lab4 — переключение двух- и трёхслойной модели МТ / two- and three-layer MT
+
+## 0.3 · ВЭЗ / VES
+Перейдите в Лаборатории → Многослойное ВЭЗ (#ves). Выберите «Открыть проект», загрузите examples/ves-equivalence.json. Сравните мощности второго слоя, продольную проводимость и нормированные невязки. Нажмите «Показать ответ». Локальное сохранение возвращает параметры, история запусков переносится через JSON. Сброс и переключение режимов очищают сравнение.
+Open Labs → Layered VES (#ves) and load examples/ves-equivalence.json via Open project. Compare thickness, longitudinal conductance and normalized residuals. Reveal the hidden model. Local storage retains settings. Save JSON to preserve both runs before switching modes or resetting.
+
+Independent reference fixtures can be regenerated with Python and SciPy 1.17.0 using `python tests/ves_reference.py`. No Python packages are required to run the browser solver. Test scripts start a loopback-only ephemeral server for the standalone HTML.
