@@ -20,3 +20,10 @@
 - The Groundwater Project, [Hydraulic Conductivity](https://books.gw-project.org/hydrogeologic-properties-of-earth-materials-and-principles-of-groundwater-flow/chapter/hydraulic-conductivity/). Коэффициент фильтрации задан отдельно от электропроводности.
 
 Значения параметров бассейна учебные. Иллюстрации разреза и условные знаки построены программно.
+
+## 1.0
+- [GeoSci, Seismic](https://gpg.geosci.xyz/content/seismic/index.html) и [Elastic properties](https://gpg.geosci.xyz/content/seismic/elastic_properties.html) — упругие свойства, годографы.
+- [EM GeoSci, Inversion](https://em.geosci.xyz/content/inversion/index.html) — постановка и ограничения обратной задачи.
+- [Geostatistics Lessons, J. Deutsch, 2015](https://geostatisticslessons.com/lessons/variogramparameters) — пары, лаги, направления. [H. Markvoort and C. Deutsch, 2024](https://geostatisticslessons.com/lessons/krigingweights) — веса и избыточность. Задача для двух точек выведена для линейной вариограммы.
+- [Penn State GEOG 160](https://courses.ems.psu.edu/geog160/) — картография и привязка. [NIST/SEMATECH](https://www.itl.nist.gov/div898/handbook/) — статистическая справочная литература.
+- [pyGIMLi](https://www.pygimli.org/) 1.6.1, pygimli.physics.ert.simulate — независимые эталоны для блока и разлома. [Geoana](https://geoana.simpeg.xyz/) 0.9.0, geoana.em.tdem.simple_functions.vertical_magnetic_flux_time_deriv_horizontal_loop — аналитический контроль TEM. В рабочем приложении нет зависимости от этих Python-пакетов. Скрипты и численные эталоны в tests.

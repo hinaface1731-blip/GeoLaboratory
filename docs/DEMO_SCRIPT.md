@@ -18,3 +18,20 @@ English prompt: Can two layers of different thickness explain the same observati
 2. Сбросьте параметры и зафиксируйте модель при x = 275 м. Измените цемент с 7 до 12 %. Пористость падает, плотность растёт, ρ песчаника меняется с 93,33 до 140,58 Ом·м. Этот шаг сохранён в examples/basin-cement.json.
 3. Увеличьте цемент до 13 %. Нажмите «Подобрать смесь». Доля более концентрированной воды вырастет с 25 до 63 %. Сопоставьте электрические кривые и гравитацию. Сохранённая пара находится в examples/basin-equivalence.json.
 4. Верните эталон и обнулите смещение восточного блока. На западе локальная колонка останется прежней. Гравитация реагирует на изменение соседнего блока. Обсудите, насколько надёжно это сравнение при неопределённой геометрии и шуме.
+
+## 1.0 · Сценарий на 3–5 минут
+
+До демонстрации распакуйте автономную сборку. Проверьте локальный адрес и офлайн-расчёты. Откройте вкладки #earth, #mission-ore и #ert. История привязана к адресу и профилю браузера. Для посетителей используйте отдельный профиль. В #demo0 доступна кнопка полного экрана, клавиша Esc выводит из него.
+
+1. На полигоне при исходных параметрах нажмите x = 400 м в блоке ЭРТ. Спросите, что видит измерение по разные стороны от разлома. Объясните относительное отличие от 1D и погрешность сетки.
+2. В #ert переместите кровлю блока на 15 м. Запустите инверсию и попробуйте второе решение. Покажите разницу геометрии блока и номера разноса n. При 100 Ом·м в блоке сигнал не определяет его местоположение.
+3. В #mission-ore начните вариант заново. Сделайте гравиметрические измерения в точках 200, 400 и 600 м. У моделей с одинаковым центром и плотностью равны прогнозы. Переключите метод на ΔBz и снимите показание в предполагаемом центре. Сравните вероятности и χ², выберите гипотезу и пробурите скважину. Расшифруйте интервал. Скачайте JSON.
+4. Обсудите неопределённость и стоимость. В #mission-void даже данные на двух высотах не различают эквивалентные тела. Смотрите также #chapter-5 и #library.
+
+English narration. A sounding assumes a stack of laterally continuous layers. Our fault breaks that assumption. Compare the same array against the local column and the entire section. Next, change burial depth and distinguish the spacing index from depth. In the ore mission, two equally dense bodies can explain the gravity observations at the same location. Where should we measure the magnetic field? Commit to a model before drilling. A successful borehole tests one prediction. It cannot verify every assumption.
+
+### Abstract for a teaching demonstration
+
+GeoLab pairs browser-based geophysical forward models with prediction tasks and synthetic survey design. A faulted sedimentary section links pore chemistry, bulk properties, gravity, and electrical observations. Students compare a Fourier-domain 2.5D finite-volume solution against local 1D soundings and examine how model assumptions affect interpretation. A separate discrete search makes competing hypotheses visible before virtual drilling. On a reference fault traverse, the maximum relative difference between the teaching solver and an independent pyGIMLi mesh was 0.216% across 22 Wenner observations. A central-loop transient test against Geoana spans 39 data. These checks establish numerical agreement on selected examples. Student learning outcomes have not been measured.
+
+Для стенда используйте изображения разреза, ЭРТ и профиля в docs/screens/v1. Публичного адреса и QR-кода нет.

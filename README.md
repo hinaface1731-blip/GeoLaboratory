@@ -1,6 +1,26 @@
-# GeoLab · Astra 0.5
-Интерактивный курс электроразведки RU/EN. Учебные синтетические примеры. Не применять для производственных решений.
-Bilingual electrical geophysics course. Synthetic examples only. Not for field decisions.
+# GeoLab · Astra 1.0
+Учебная версия RU/EN. 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
+
+Bilingual teaching release. 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
+
+## Быстрый запуск / Quick start
+В автономном комплекте запустите `python3 serve.py` (Windows — `py serve.py`) и откройте http://127.0.0.1:8765/#learn. Сервер отдаёт только GeoLab.html. Облачный профиль не нужен. Выгрузите результаты, заметки и отчёты до очистки хранилища браузера.
+
+With the offline bundle, run `python3 serve.py` or `py serve.py` on Windows and open http://127.0.0.1:8765/#learn. No internet connection or account is needed. The launcher serves only GeoLab.html. Export progress, notes and reports before clearing browser data.
+
+| Путь / Route | Работа / Activity |
+|---|---|
+| #learn · #chapter-1 … #chapter-8 | Карта, разборы, конспект / Map, cases and notes |
+| #study-scale · #study-svd | Масштаб и разрешение / Map scale and resolution |
+| #exam-42 · #library | Итоговая работа и источники / Assessment and sources |
+| #earth | Связанный разрез и профиль ЭРТ / Basin and ERT traverse |
+| #ert · #tem · #seismic | Синтез, импорт, инверсия / Simulation, import and inversion |
+| #mission-water · #mission-ore · #mission-void | Полевые задачи / Field missions |
+| #demo0 | Режим показа / Presentation |
+
+[Путеводитель по курсу](docs/COURSE.md) · [Поддержка CSV](docs/OBSERVATIONS.md) · [Проверка расчётов](docs/SCIENTIFIC_VALIDATION.md)
+
+## Сборка из исходников / Source build
 
 Node 24, npm, Python 3 for standalone packaging. Chromium at /usr/bin/chromium for E2E.
 
@@ -17,8 +37,8 @@ npm run e2e
 
 http://127.0.0.1:5173/ · #learn0 → #learn5 · #lab · #about · #demo5
 
-Офлайн откройте GeoLab.html в Chromium. Состояние хранится локально отдельно для каждого origin. Для file:// поведение хранилища зависит от браузера. Экспорт CSV содержит таблицу, не весь проект.
-Open GeoLab.html locally in Chromium. Progress and sliders use local storage. CSV exports the table only. See docs/ for validation, scope, roadmap and demo.
+Состояние хранится локально отдельно для каждого origin. Для file:// поведение хранилища зависит от браузера. Экспорт CSV содержит таблицу, не весь проект.
+Progress and sliders use local storage. CSV exports the table only. See docs/ for validation, scope, roadmap and demo.
 No redistribution license granted for original work. Third-party terms in THIRD_PARTY_NOTICES.
 
 ## 0.2
@@ -43,4 +63,4 @@ Rebuild the optional sensitivity benchmarks with SciPy 1.17.0 using `python -B t
 ## 0.5 · Полигон / Basin
 Откройте «Полигон» (#earth). Выберите скважину на профиле. Зафиксируйте модель, измените цементацию, затем подберите смесь воды. Сравните Δg, ВЭЗ и МТ. Кнопка «Открыть JSON» загружает examples/basin-cement.json или examples/basin-equivalence.json вместе с эталоном. Ход опыта приведён в docs/DEMO_SCRIPT.md. Допущения и численные тесты описаны в docs/SCIENTIFIC_VALIDATION.md.
 
-Open Basin (#earth), pin a reference, vary calcite cement and match the fluid mix. Compare 2D gravity with local 1D Wenner and MT predictions. Load examples/basin-equivalence.json for a worked comparison. The VES editor receives an independent copy. Only synthetic data are supported.
+Open Basin (#earth), pin a reference, vary calcite cement and match the fluid mix. Compare 2D gravity with local 1D Wenner and MT predictions. Load examples/basin-equivalence.json for a worked comparison. The VES editor receives an independent copy. The basin accepts synthetic model files only.

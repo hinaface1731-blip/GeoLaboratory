@@ -1,0 +1,15 @@
+GeoLab Astra 1.0
+
+Распакуйте архив в отдельную папку. В терминале из этой папки выполните python3 serve.py
+В Windows можно использовать py serve.py
+Откройте http://127.0.0.1:8765/#learn
+Для выхода нажмите Ctrl+C в терминале. Интернет для занятий не нужен.
+Путеводитель находится в docs/COURSE.md. Примеры и данные в examples.
+Если браузер позволяет открывать локальные HTML, можно попробовать GeoLab.html напрямую. Надёжность сохранения при file:// зависит от браузера.
+Синтетические примеры предназначены для обучения. Данные браузера могут быть удалены, поэтому скачивайте отчёты и заметки.
+
+Extract the archive. Run python3 serve.py (Windows: py serve.py) in this folder.
+Open http://127.0.0.1:8765/#learn and use the language switch in the header.
+Stop the local server with Ctrl+C. External reading links require internet access.
+Worked examples are in examples. See docs/OBSERVATIONS.md for CSV specifications.
+Teaching models only. Export reports and notes before clearing browser data.
