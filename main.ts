@@ -169,6 +169,32 @@ function list(lab = false) {
     )
     .join("");
 }
+function welcome(next:number){
+ const items=[
+ ["book-open","learn",t("Обучение","Learn"),t("Пройдите шесть уроков от закона Ома до инверсии.","Follow six lessons from Ohm’s law to inversion.")],
+ ["activity","lab",t("Лаборатории","Labs"),t("Меняйте параметры и сравнивайте графики отклика.","Adjust parameters and compare response curves.")],
+ ["layers","demo5",t("Научное демо","Live demo"),t("Найдите разные модели, которые объясняют одни данные.","Find different models that fit the same data.")]]
+ main.innerHTML=`<section class="cover"><div class="wrap"><small><i></i>${t("Интерактивные науки о Земле","Interactive Earth science")}</small><h1>${t("Что скрыто<br>под землёй?","What lies<br>underground?")}</h1><p>${t("Изучайте геофизику на опытах. Измеряйте поля, меняйте свойства пород и проверяйте свои гипотезы.","Explore geophysics through experiments. Measure fields, change rock properties and test your hypotheses.")}</p><div class="startActions"><a class="primary" href="#home">${t("Начать исследование","Start exploring")}${icon("arrow-right")}</a><a href="#${done.size&&next>=0?'learn'+next:'demo0'}">${icon(done.size&&next>=0?'book-open':'play')}${done.size&&next>=0?t("Продолжить курс","Resume course"):t("Смотреть демо","View demo")}</a></div></div></section><section class="wrap doors">${items.map(([symbol,url,n,p])=>`<a href="#${url}">${icon(symbol)}<div><strong>${n} ${icon("arrow-right")}</strong><span>${p}</span></div></a>`).join('')}</section>`
+}
+function home(next:number){
+ const idx=Math.max(next,0)
+ main.innerHTML=`<section class="wrap home"><div class="heading"><h1>${t('Моя лаборатория','My laboratory')}</h1><a href="#learn">${t('Программа курса','Course outline')} ${icon('arrow-right')}</a></div>
+ <div class="resume"><div><small>${t('Электроразведка','Electrical methods')} · ${t('Урок','Lesson')} ${idx+1}</small><h2>${labels()[idx][0]}</h2><p>${labels()[idx][1]}</p>
+ <div class="progress">${done.size} ${t("из 6 пройдено","of 6 completed")} <progress value="${done.size}" max="6"></progress></div></div>
+ ${terrain()}<a class="primary" href="#learn${idx}">${next<0?t("Повторить курс","Review course"):done.size?t("Продолжить","Continue"):t("Начать курс","Start course")}${icon('arrow-right')}</a></div>
+ <div class="quick"><div><small><i></i>${t('Быстрый опыт · ВЭЗ','Quick experiment · VES')}</small><h2>${t('Сколько метров до границы?','How deep is the interface?')}</h2><p>${t('Сдвиньте границу между слоями. Как изменится кажущееся сопротивление, если верхний проводящий слой станет толще?','Move the interface. How does apparent resistivity change as the conductive top layer thickens?')}</p>
+ <label>${t('Толщина слоя','Thickness')} h <output id="thickness"></output><input type="range" id="depth" min="10" max="180" step="5" value="100"></label>
+ <a href="#lab2" id="transfer">${t("Открыть кривую ВЭЗ","Open VES curve")} ${icon("arrow-right")}</a></div>
+ <div class="sectionPlot"><div class="muted">${t("Веннер · шаг 100 м · схема без масштаба","Wenner · 100 m spacing · schematic")}</div>
+ <svg viewBox="0 0 450 214" role="img" aria-label="${t('Разрез двухслойной среды','Two-layer cross-section')}"><defs><pattern id="beds" width="18" height="9" patternUnits="userSpaceOnUse"><path d="M0 8H18" stroke="#fff" opacity=".14"/></pattern></defs><rect y="37" width="450" height="177" fill="#935137"/><rect id="upper" y="37" width="450" fill="#25665c"/><rect y="37" width="450" height="177" fill="url(#beds)"/>${[...'AMNB'].map((n,i)=>`<g transform="translate(${45+120*i} 0)"><text y="19" text-anchor="middle">${n}</text><path stroke="#172f27" stroke-width="3" d="M0 26V53"/><circle cy="33" r="5" fill="#c95129"/></g>`).join('')}<g fill="white"><text x="18" y="64">20 ${unit()}</text><text x="18" y="200">300 ${unit()}</text></g></svg>
+ <div class="readout">${t("Кажущееся сопротивление","Apparent resistivity")} <output id="response"></output></div></div></div>
+ <div class="heading"><h2>${t("Опыты по темам","Experiments by topic")}</h2><a href="#lab">${t("Все лаборатории","All labs")} ${icon("arrow-right")}</a></div>${list(true)}</section>`
+ const depth=$('#depth') as HTMLInputElement
+ const update=()=>{const h=+depth.value;$('#thickness').textContent=h+t(' м',' m');$('#upper').setAttribute('height',String(32+h*.57));$('#response').textContent=ves(100,20,h,300).toFixed(2)+' '+unit()}
+ depth.oninput=update;update()
+ $('#transfer').onclick=()=>{sessionStorage.vesPreview=depth.value}
+}
+
 function render() {
   document.documentElement.lang = en ? "en" : "ru";
   const route = location.hash.slice(1),
@@ -176,14 +202,14 @@ function render() {
   demo = match?.[1] === "demo";
   document.body.classList.toggle("demo", demo);
   const tabs = [
-    t("Обзор", "Discover"),
+    t("Главная", "Home"),
     t("Обучение", "Learn"),
     t("Лаборатории", "Labs"),
     t("Методика", "Methods"),
   ];
   const active = match ? match[1] : route;
   $("header").innerHTML =
-    `<div class="wrap bar"><a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#194d44" d="M1 10L18 2L35 10L18 18ZM1 15L18 23L35 15V20L18 28L1 20Z"/><path fill="#b95735" d="M1 24L18 32L35 24V28L18 36L1 28Z"/></svg>GeoLab</a><nav>${["", "learn", "lab", "about"].map((v, i) => `<a class="${active === v ? "active" : ""}" href="#${v}">${tabs[i]}</a>`).join("")}</nav><button id="lang">${icon("globe")}${en ? "EN" : "RU"}</button><a class="mode" href="${demo ? "#" : "#demo0"}">${icon("monitor")}${demo ? t("Выход", "Exit") : t("Демо", "Demo")}</a></div>`;
+    `<div class="wrap bar"><a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#194d44" d="M1 10L18 2L35 10L18 18ZM1 15L18 23L35 15V20L18 28L1 20Z"/><path fill="#b95735" d="M1 24L18 32L35 24V28L18 36L1 28Z"/></svg>GeoLab</a><nav>${["home", "learn", "lab", "about"].map((v, i) => `<a class="${active === v ? "active" : ""}" href="#${v}">${tabs[i]}</a>`).join("")}</nav><button id="lang">${icon("globe")}${en ? "EN" : "RU"}</button><a class="mode" href="${demo ? "#home" : "#demo0"}">${icon("monitor")}${demo ? t("Выход", "Exit") : t("Демо", "Demo")}</a></div>`;
   $("#lang").onclick = () => {
     en = !en;
     localStorage.lang = en ? "en" : "ru";
@@ -205,9 +231,13 @@ function render() {
     return;
   }
   const next = labels().findIndex((_, i) => !done.has(String(i)));
+  if(route==="home" || !["learn","lab"].includes(route)){
+    if(route==="home")home(next);else welcome(next)
+    icons();return
+  }
   const lab = route === "lab";
   main.innerHTML =
-    (route
+    (lab
       ? ""
       : `<section class="hero"><div class="wrap intro"><div class="copy"><small><i></i>${t("Курс по геофизике", "Geophysics course")}</small><h1>${t("Электроразведка", "Electrical methods")}</h1><p>${t("Узнайте, как электрические и магнитные поля помогают исследовать недра Земли. От закона Ома до восстановления модели по измерениям.", "Explore the Earth with electric and magnetic fields. Work from Ohm’s law to recovering a subsurface model from measurements.")}</p><div class="meta">${icon("book-open")} 6 ${t("уроков", "lessons")} <em></em>${icon("clock-3")} 35 ${t("мин", "min")}<em></em>${icon("layers")}${t("Базовый уровень", "Beginner")}</div><a class="primary" href="#learn${Math.max(0, next)}">${done.size === 6 ? t("Повторить курс", "Review course") : done.size ? t("Продолжить", "Continue") : t("Начать обучение", "Start learning")}${icon("arrow-right")}</a></div>${terrain()}</div></section>`) +
     `<section class="wrap syllabus"><div class="heading"><h2>${lab ? tabs[2] : t("Программа курса", "Course outline")}</h2>${lab ? `<input type="search" placeholder="${t("Поиск по темам", "Search topics")}">` : `<div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div>`}</div>${list(lab)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
@@ -388,7 +418,12 @@ function lesson(kind: string) {
   } catch {
     /* defaults */
   }
-  main.innerHTML = `<section class="wrap work"><a href="#${lab ? "lab" : "learn"}">${icon("arrow-left")} ${lab ? t("Лаборатории", "Labs") : t("Программа курса", "Course outline")}</a><h2>${step + 1} / 6 · ${name}</h2><p>${desc}</p><div class="bench"><aside>${miniature(step)}<h3>${formula}</h3>${params.map(([label, min, max], i) => `<label>${label}<output>${vals[i]}</output><input type="range" min="${min}" max="${max}" value="${vals[i]}"></label>`).join("")}${step === 5 ? `<button id="band">${wide ? t("Убрать", "Remove") : t("Добавить", "Add")} 100–10 000 ${t("Гц", "Hz")}</button><button id="truth">${reveal ? t("Скрыть", "Hide") : t("Показать", "Show")} ${t("модель", "model")}</button>` : ""}<div class="actions"><button id="reset">${icon("rotate-ccw")}${t("Сброс", "Reset")}</button><button id="csv">${icon("download")} CSV</button></div></aside><div id="output"></div></div><div class="quiz"><h3>${q}</h3>${[t("Увеличится", "Increase"), t("Уменьшится", "Decrease"), t("Не изменится", "Stay constant")].map((s, i) => `<button data-answer="${i}">${s}</button>`).join("")}<p role="status"></p><details><summary>${t("Объяснение и ограничения", "Explanation and limits")}</summary><p>${explain}</p><a href="#about">${t("Источники", "References")} ↗</a></details></div><a class="primary" href="#${step === 5 ? "" : kind + (step + 1)}">${step === 5 ? t("К обзору", "Overview") : t("Далее", "Next")}${icon("arrow-right")}</a></section>`;
+  if (kind==="lab" && step===2 && sessionStorage.vesPreview) {
+  const h=Number(sessionStorage.vesPreview)
+  if(Number.isInteger(h)&&h>=10&&h<=180)vals=[20,h,300]
+  sessionStorage.removeItem('vesPreview')
+  }
+  main.innerHTML = `<section class="wrap work"><a href="#${lab ? "lab" : "learn"}">${icon("arrow-left")} ${lab ? t("Лаборатории", "Labs") : t("Программа курса", "Course outline")}</a><h2>${step + 1} / 6 · ${name}</h2><p>${desc}</p><div class="bench"><aside>${miniature(step)}<h3>${formula}</h3>${params.map(([label, min, max], i) => `<label>${label}<output>${vals[i]}</output><input type="range" min="${min}" max="${max}" value="${vals[i]}"></label>`).join("")}${step === 5 ? `<button id="band">${wide ? t("Убрать", "Remove") : t("Добавить", "Add")} 100–10 000 ${t("Гц", "Hz")}</button><button id="truth">${reveal ? t("Скрыть", "Hide") : t("Показать", "Show")} ${t("модель", "model")}</button>` : ""}<div class="actions"><button id="reset">${icon("rotate-ccw")}${t("Сброс", "Reset")}</button><button id="csv">${icon("download")} CSV</button></div></aside><div id="output"></div></div><div class="quiz"><h3>${q}</h3>${[t("Увеличится", "Increase"), t("Уменьшится", "Decrease"), t("Не изменится", "Stay constant")].map((s, i) => `<button data-answer="${i}">${s}</button>`).join("")}<p role="status"></p><details><summary>${t("Объяснение и ограничения", "Explanation and limits")}</summary><p>${explain}</p><a href="#about">${t("Источники", "References")} ↗</a></details></div><a class="primary" href="#${step === 5 ? "home" : kind + (step + 1)}">${step === 5 ? t("На главную", "Home") : t("Далее", "Next")}${icon("arrow-right")}</a></section>`;
   compute(vals);
   document.querySelectorAll<HTMLInputElement>("aside input").forEach(
     (input, i) =>

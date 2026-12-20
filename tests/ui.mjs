@@ -14,11 +14,19 @@ p.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text());
 });
 await p.goto("http://127.0.0.1:5173/");
-await p.waitForSelector(".intro");
+await p.waitForSelector(".cover");
+await p.click(".cover .primary");
+await p.waitForSelector("#depth");
+assert.match(await p.innerText("#response"),/28.32/);
+await p.locator("#depth").press("ArrowRight");
+await p.click("#transfer");
+await p.waitForSelector("#output");
+assert.equal(await p.locator("aside output").nth(1).innerText(),"105");
 for (const width of [1440, 390, 768, 1280, 1920]) {
   await p.setViewportSize({ width, height: width === 390 ? 844 : 1080 });
   for (const route of [
     "",
+    "home",
     "learn",
     "lab",
     "about",
