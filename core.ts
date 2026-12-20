@@ -88,14 +88,22 @@ export function layeredMT(f: number, rho: number[], h: number[]) {
 
 // Surface source A and sink B in an isotropic half-space, z positive down.
 // x, z, half-spacing in m. Resistivity in Ω·m, injected current in A.
-export function dipoleField(x:number,z:number,half=20,rho=100,current=1){
- positive(half,rho,current)
- if(!Number.isFinite(x)||!Number.isFinite(z)||z<0)throw RangeError('coordinates')
- const a=Math.hypot(x+half,z),b=Math.hypot(x-half,z)
- if(!a||!b)throw RangeError('electrode singularity')
- const k=rho*current/(2*Math.PI)
- const potential=k*(1/a-1/b)
- const ex=k*((x+half)/a**3-(x-half)/b**3)
- const ez=k*z*(1/a**3-1/b**3)
- return {potential,ex,ez,strength:Math.hypot(ex,ez)}
+export function dipoleField(
+  x: number,
+  z: number,
+  half = 20,
+  rho = 100,
+  current = 1,
+) {
+  positive(half, rho, current);
+  if (!Number.isFinite(x) || !Number.isFinite(z) || z < 0)
+    throw RangeError("coordinates");
+  const a = Math.hypot(x + half, z),
+    b = Math.hypot(x - half, z);
+  if (!a || !b) throw RangeError("electrode singularity");
+  const k = (rho * current) / (2 * Math.PI);
+  const potential = k * (1 / a - 1 / b);
+  const ex = k * ((x + half) / a ** 3 - (x - half) / b ** 3);
+  const ez = k * z * (1 / a ** 3 - 1 / b ** 3);
+  return { potential, ex, ez, strength: Math.hypot(ex, ez) };
 }

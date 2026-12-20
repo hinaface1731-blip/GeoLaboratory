@@ -46,18 +46,36 @@ for (const [f, r, p] of [
 }
 assert.throws(() => layeredMT(1, [1, 2], []));
 assert.throws(() => layeredMT(1, [1, 2], [-10]));
-import {dipoleField} from '../core.ts'
-const atCentre=dipoleField(0,10)
-near(atCentre.potential,0)
-near(atCentre.ex,100*40/(2*Math.PI*500**1.5))
-near(atCentre.ez,0)
-near(dipoleField(-5,0,15).potential-dipoleField(5,0,15).potential,field(10,100,1))
-for(const x of [-24,-8,0,14,29]){
- const z=6,dx=.0001
- const {potential,ex,ez}=dipoleField(x,z)
- near(dipoleField(-x,z).potential,-potential)
- near(ex,(dipoleField(x-dx,z).potential-dipoleField(x+dx,z).potential)/(2*dx))
- near(ez,(dipoleField(x,z-dx).potential-dipoleField(x,z+dx).potential)/(2*dx))
- near(dipoleField(x,0).ez,0)
+import { dipoleField } from "../core.ts";
+const atCentre = dipoleField(0, 10);
+near(atCentre.potential, 0);
+near(atCentre.ex, (100 * 40) / (2 * Math.PI * 500 ** 1.5));
+near(atCentre.ez, 0);
+near(
+  dipoleField(-5, 0, 15).potential - dipoleField(5, 0, 15).potential,
+  field(10, 100, 1),
+);
+for (const x of [-24, -8, 0, 14, 29]) {
+  const z = 6,
+    dx = 0.0001;
+  const { potential, ex, ez } = dipoleField(x, z);
+  near(dipoleField(-x, z).potential, -potential);
+  near(
+    ex,
+    (dipoleField(x - dx, z).potential - dipoleField(x + dx, z).potential) /
+      (2 * dx),
+  );
+  near(
+    ez,
+    (dipoleField(x, z - dx).potential - dipoleField(x, z + dx).potential) /
+      (2 * dx),
+  );
+  near(dipoleField(x, 0).ez, 0);
 }
-for(const pt of [[20,0],[-20,0],[0,-1],[NaN,5]])assert.throws(()=>dipoleField(...pt))
+for (const pt of [
+  [20, 0],
+  [-20, 0],
+  [0, -1],
+  [NaN, 5],
+])
+  assert.throws(() => dipoleField(...pt));

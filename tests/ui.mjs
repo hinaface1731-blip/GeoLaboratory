@@ -47,7 +47,10 @@ for (const width of [1440, 390, 768, 1280, 1920]) {
     await p.goto("http://127.0.0.1:5173/#" + route);
     await p.waitForTimeout(90);
     if (/[0-5]$/.test(route)) await p.waitForSelector(".graph");
-    await p.evaluate(() => document.fonts.ready);
+    await p.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all([...document.images].map((img) => img.decode()));
+    });
     if (
       await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)
     )

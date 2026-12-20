@@ -6,6 +6,11 @@ def uri(s):
 css=next(root.glob('assets/*.css')).read_text()
 css=re.sub(r'url\((/[^)]+)\)',lambda m:'url('+uri(m[1])+')',css)
 js=next(root.glob('assets/*.js')).read_text().replace('/block.webp',uri('block.webp'))
+for photo in (root/'minerals').glob('*.jpg'):
+ path='/minerals/'+photo.name
+ # Keep the Commons identifier separate from the embedded source URL.
+ assert path in js, path
+ js=js.replace(path,uri(path))
 html=(root/'index.html').read_text().replace('/icon.svg',uri('icon.svg'))
 html=re.sub(r'<script .*?</script>',lambda m:'<script type="module">'+js+'</script>',html)
 html=re.sub(r'<link rel="stylesheet"[^>]*>',lambda m:'<style>'+css+'</style>',html)

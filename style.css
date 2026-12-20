@@ -93,8 +93,12 @@ nav a {
   padding-top: 3px;
   color: #445751;
 }
-.active,
 nav a:hover {
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+nav a.active {
   color: var(--sea);
   border-color: var(--sea);
 }

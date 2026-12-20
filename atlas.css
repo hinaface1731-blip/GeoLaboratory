@@ -1,0 +1,391 @@
+.gallery,
+.atlas {
+  border-top: 1px solid var(--line);
+  padding: 46px 0 64px;
+}
+.gallery .heading a,
+.atlasFoot a,
+.credits a,
+.atlasNotes a {
+  color: var(--sea);
+}
+.specimenStrip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+.specimenStrip a {
+  display: block;
+}
+.specimenStrip a:hover strong,
+.gallery a:hover,
+.atlas a:hover {
+  text-decoration: underline;
+}
+.specimenStrip img,
+.specimen img,
+.paired img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+}
+.specimenStrip img {
+  height: 150px;
+  margin: 18px 0;
+}
+.specimenStrip span,
+.atlasFoot span,
+.specText h2 span {
+  font: 16px "IBM Plex Mono";
+  color: var(--sea);
+}
+.credits {
+  font: 13px/1.7 "IBM Plex Sans";
+  color: #4c5e58;
+  margin: 14px 0;
+}
+.atlasHead,
+.mineralTabs,
+.specimen figcaption,
+.atlasFoot,
+.viewerHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.atlasHead h1 {
+  font-size: clamp(36px, 4vw, 56px);
+  margin: 10px 0;
+}
+.atlasHead button {
+  color: white;
+  background: var(--sea);
+}
+.atlasHead button:hover,
+.plate button:hover {
+  background: var(--ink);
+}
+.mineralTabs {
+  border-block: 1px solid var(--line);
+  margin: 20px 0 40px;
+  justify-content: flex-start;
+  gap: clamp(14px, 3vw, 42px);
+}
+.mineralTabs a {
+  padding: 14px 0 11px;
+  border-bottom: 3px solid transparent;
+  color: #42574f;
+}
+.mineralTabs [aria-current] {
+  color: var(--sea);
+  border-color: currentColor;
+  font-weight: 600;
+}
+.specimen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: start;
+}
+.specimen figure {
+  margin: 0;
+  min-width: 0;
+}
+.photo {
+  border: 0;
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 0;
+  cursor: zoom-in;
+}
+.photo img {
+  height: clamp(320px, 32vw, 464px);
+}
+.photo:hover {
+  background: white;
+}
+.photo span {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  height: 44px;
+  width: 44px;
+  font-size: 25px;
+  line-height: 42px;
+}
+.specimen figcaption {
+  padding-top: 20px;
+  font-size: 15px;
+}
+.specText {
+  background: var(--paper);
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 10px;
+}
+.specText h2 {
+  font-size: clamp(34px, 3vw, 48px);
+  margin: 10px 0 14px;
+}
+.specText h2 span {
+  letter-spacing: 0;
+  font-size: 21px;
+}
+.specText h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 18px 0 4px;
+}
+.atlas .specText p {
+  margin: 0;
+  line-height: 1.6;
+}
+.specText dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  border-block: 1px solid #d3d7cb;
+  padding: 16px 0;
+}
+.specText dt,
+.fact b {
+  font-size: 14px;
+  color: #495f58;
+}
+.specText dd {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 4px 0 0;
+}
+.atlasFoot {
+  border-block: 1px solid var(--line);
+  padding: 16px 0;
+  margin: 34px 0 12px;
+}
+.atlasFoot a {
+  min-height: 36px;
+}
+.atlasNotes {
+  max-height: none;
+}
+#viewer {
+  width: min(92vw, 860px);
+  max-height: 92dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 12px;
+  color: var(--ink);
+  padding: 0 26px 22px;
+}
+#viewer::backdrop {
+  background: #122d28b0;
+}
+.viewerHead {
+  position: sticky;
+  top: 0;
+  padding: 16px 0;
+  background: white;
+  z-index: 2;
+}
+.viewerHead h3 {
+  margin: 0;
+}
+.viewerHead button {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  font-size: 25px;
+}
+.enlarged {
+  text-align: center;
+}
+.enlarged img {
+  max-width: 100%;
+  max-height: 70dvh;
+}
+.paired {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 20px;
+  overflow-wrap: anywhere;
+}
+.paired select {
+  padding: 8px;
+  min-width: 0;
+  color: var(--ink);
+  font: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.paired img {
+  height: clamp(115px, 25vh, 225px);
+  margin: 12px 0;
+}
+.fact {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+@media (max-width: 1150px) {
+  .bar nav {
+    gap: 18px;
+    margin: 0;
+  }
+}
+@media (max-width: 980px) {
+  .bar nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .specimenStrip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .specimen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .mineralTabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 10px;
+    margin: 18px 0;
+  }
+  .mineralTabs a {
+    justify-content: center;
+    font-size: 14px;
+    padding: 10px 0;
+  }
+  .photo img {
+    height: 275px;
+  }
+  .gallery,
+  .atlas {
+    padding-top: 28px;
+  }
+  .specimenStrip {
+    gap: 16px;
+  }
+  .specimenStrip img {
+    height: 110px;
+    margin: 8px 0;
+  }
+  .specimenStrip strong {
+    font-size: 16px;
+  }
+  .specText {
+    padding: 18px;
+  }
+  .specText dd {
+    font-size: 16px;
+  }
+  #viewer {
+    padding: 0 14px 16px;
+  }
+  .viewerHead h3 {
+    font-size: 17px;
+  }
+  .paired {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .paired.credits {
+    display: block;
+  }
+  .paired.credits div {
+    margin-top: 12px;
+  }
+  .atlasFoot a {
+    font-size: 14px;
+  }
+}
+@media (max-width: 570px) {
+  .bar nav {
+    font-size: clamp(11px, 3.1vw, 15px);
+    gap: 3px;
+  }
+  .specimenStrip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .atlas .atlasFoot {
+    gap: 4px;
+  }
+}
+.atlas .mineralTabs a,
+.atlas .atlasFoot a {
+  text-decoration: none;
+}
+.atlas .atlasFoot a:hover,
+.atlas .mineralTabs a:hover {
+  color: var(--rust);
+  border-color: currentColor;
+}
+.atlasActions,
+.identified {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.atlasActions {
+  flex-wrap: wrap;
+}
+.atlasHead #identify {
+  background: white;
+  color: var(--sea);
+}
+.atlasHead #identify:hover {
+  background: var(--paper);
+}
+.identify h2 {
+  font-size: clamp(22px, 3vw, 32px);
+  margin: 18px 0 22px;
+}
+.answers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.answers button {
+  justify-content: center;
+  padding: 12px 4px;
+}
+.answers button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.identified img {
+  width: 32%;
+  max-height: 190px;
+  object-fit: contain;
+}
+.identify .primary {
+  margin: 14px 0;
+}
+@media (max-width: 540px) {
+  .atlasActions {
+    gap: 8px;
+  }
+  .atlasActions button {
+    padding: 11px 8px;
+    font-size: 14px;
+  }
+  .answers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .identified {
+    flex-direction: column;
+  }
+  .identified img {
+    width: 55%;
+  }
+  .viewerHead h3 {
+    max-width: 75%;
+  }
+}
