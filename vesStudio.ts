@@ -215,8 +215,11 @@ function chart(
  <text x="${(l + r) / 2}" y="293" text-anchor="middle">${axis} · log</text>
  ${obs.length ? `<rect x="${l}" width="${r - l}" y="${z(1)}" height="${68 / peak}" fill="#dfece5"/><path stroke="#8fa79d" d="M${l} 341H${r}"/><text x="9" y="345">ε</text>${[-peak, peak].map((v) => `<text x="${l - 5}" text-anchor="end" y="${z(v) + 4}">${v}</text>`).join("")}${residual.map((v, i) => `<path d="M${x(i)} 341V${z(v)}" stroke-width="${small ? 4 : 7}" stroke="${Math.abs(v) > 1 ? "#a94a29" : "#22665b"}"/>`).join("")}` : ""}<g id="guide" pointer-events="none"><path d="M0 26V252${obs.length ? " M0 307V375" : ""}" stroke="#283d37" stroke-dasharray="4 4"/><circle r="5.2" fill="#17675d" stroke="#fff" stroke-width="2"/></g></svg>`;
 }
-let runs: Run[] = [];
-let revealed = false;
+const savedRuns: { runs: Run[]; revealed: boolean } = {
+  runs: [],
+  revealed: false,
+};
+
 let disconnect = () => {};
 let cancel: () => void = () => {};
 export function stopStudio() {
@@ -226,8 +229,12 @@ export function stopStudio() {
 export function studio(
   root: HTMLElement,
   t: (ru: string, en: string) => string,
+  site?: { model: Model; x: number },
 ) {
-  let s = read();
+  let s = site ? { ...initial(), model: site.model.slice() } : read();
+  let runs = site ? [] : savedRuns.runs,
+    revealed = site ? false : savedRuns.revealed;
+
   let point = 12,
     showInfluence = false;
   const unit = t("Ом·м", "Ω·m"),
@@ -241,7 +248,7 @@ export function studio(
   let busy = false,
     current: Score | undefined;
   function save() {
-    localStorage.setItem(key, JSON.stringify(s));
+    if (!site) localStorage.setItem(key, JSON.stringify(s));
   }
   function resetRuns() {
     runs = [];
@@ -267,6 +274,7 @@ export function studio(
         .join("");
     }
     root.innerHTML = `<section class="wrap studio">
+ ${site ? `<div class="siteNote"><a href="#earth">← ${t("Полигон", "Basin")} · x = ${site.x} ${metre}</a><p>${t("Исходная колонка скопирована с полигона. Правки здесь локальны. Сброс восстанавливает колонку. Слепые задачи используют отдельные данные.", "Initial column copied from the basin. Edits are local. Reset restores the column. Blind exercises use separate data.")}</p></div>` : ""}
  <a href="#lab">← ${t("Лаборатории", "Labs")}</a>
  <div class="topline"><h1>${t("Зондирование · ВЭЗ", "Electrical sounding · VES")}</h1><div class="modes"><button id="direct" aria-pressed="${!blind}">${t("Прямая задача", "Forward")}</button><button id="blind" aria-pressed="${blind}">${t("Слепая инверсия", "Blind inversion")}</button></div></div>
  <p>${blind ? t("Восстановите три сопротивления и две мощности по 25 измерениям. Сравните решения при разных стартах.", "Recover three resistivities and two thicknesses from 25 measurements. Compare different starting models.") : t("Задайте свойства двух слоёв и основания. Сравните отклик проводящего и высокоомного промежуточного слоя.", "Set two finite layers and a basement. Compare a conductive and a resistive middle layer.")}</p>
@@ -364,7 +372,7 @@ export function studio(
     };
     get("#direct").onclick = () => {
       if (blind) {
-        s.model = presets.H.slice();
+        s.model = (site?.model ?? presets.H).slice();
         s.blind = false;
         change(true);
       }
@@ -380,7 +388,7 @@ export function studio(
       s = {
         ...initial(),
         blind,
-        model: blind ? defaults.slice() : presets.H.slice(),
+        model: blind ? defaults.slice() : (site?.model ?? presets.H).slice(),
       };
       change(true);
     };
@@ -764,5 +772,11 @@ export function studio(
     }
   });
   observer.observe(root);
-  disconnect = () => observer.disconnect();
+  disconnect = () => {
+    observer.disconnect();
+    if (!site) {
+      savedRuns.runs = runs;
+      savedRuns.revealed = revealed;
+    }
+  };
 }

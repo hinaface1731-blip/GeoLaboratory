@@ -1,3 +1,4 @@
+import { earth, basinStation } from "./earth";
 import { atlas, gallery } from "./atlas";
 import { fieldPlate } from "./fieldPlate";
 import { studio, stopStudio } from "./vesStudio";
@@ -194,11 +195,11 @@ function welcome(next: number) {
     ],
     [
       "layers",
-      "demo5",
-      t("Научное демо", "Live demo"),
+      "earth",
+      t("Геологический полигон", "Field site"),
       t(
-        "Найдите разные модели, которые объясняют одни данные.",
-        "Find different models that fit the same data.",
+        "Свяжите строение недр, состав воды и данные геофизики.",
+        "Connect geology, pore water and geophysical measurements.",
       ),
     ],
   ];
@@ -211,6 +212,7 @@ function home(next: number) {
  <div class="resume"><div><small>${t("Электроразведка", "Electrical methods")} · ${t("Урок", "Lesson")} ${idx + 1}</small><h2>${labels()[idx][0]}</h2><p>${labels()[idx][1]}</p>
  <div class="progress">${done.size} ${t("из 6 пройдено", "of 6 completed")} <progress value="${done.size}" max="6"></progress></div></div>
  ${terrain()}<a class="primary" href="#learn${idx}">${next < 0 ? t("Повторить курс", "Review course") : done.size ? t("Продолжить", "Continue") : t("Начать курс", "Start course")}${icon("arrow-right")}</a></div>
+ <a class="basinLink" href="#earth">${icon("layers")} ${t("Открыть полигон «Осадочный бассейн»", "Explore the sedimentary basin")} ${icon("arrow-right")}</a>
  <div class="quick"><div><small><i></i>${t("Быстрый опыт · ВЭЗ", "Quick experiment · VES")}</small><h2>${t("Сколько метров до границы?", "How deep is the interface?")}</h2><p>${t("Сдвиньте границу между слоями. Как изменится кажущееся сопротивление, если верхний проводящий слой станет толще?", "Move the interface. How does apparent resistivity change as the conductive top layer thickens?")}</p>
  <label>${t("Толщина слоя", "Thickness")} h <output id="thickness"></output><input type="range" id="depth" min="10" max="180" step="5" value="100"></label>
  <a href="#lab2" id="transfer">${t("Открыть кривую ВЭЗ", "Open VES curve")} ${icon("arrow-right")}</a></div>
@@ -245,15 +247,16 @@ function render() {
     t("Лаборатории", "Labs"),
     t("Атлас", "Atlas"),
     t("Методика", "Methods"),
+    t("Полигон", "Basin"),
   ];
   const active = match
     ? match[1]
-    : ["field", "ves"].includes(route)
+    : ["field", "ves", "ves-basin"].includes(route)
       ? "lab"
       : route.startsWith("atlas")
         ? "atlas"
         : route;
-  const sections = ["home", "learn", "lab", "atlas", "about"];
+  const sections = ["home", "learn", "lab", "atlas", "about", "earth"];
   const title =
     route === "field"
       ? t("Электрическое поле", "Electric field")
@@ -283,8 +286,13 @@ function render() {
     icons();
     return;
   }
-  if (route === "ves") {
-    studio(main, t);
+  if (route === "earth") {
+    earth(main, t);
+    icons();
+    return;
+  }
+  if (route === "ves" || route === "ves-basin") {
+    studio(main, t, route === "ves-basin" ? basinStation() : undefined);
     icons();
     return;
   }

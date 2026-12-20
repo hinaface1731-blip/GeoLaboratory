@@ -1,4 +1,4 @@
-# GeoLab · Astra 0.4
+# GeoLab · Astra 0.5
 Интерактивный курс электроразведки RU/EN. Учебные синтетические примеры. Не применять для производственных решений.
 Bilingual electrical geophysics course. Synthetic examples only. Not for field decisions.
 
@@ -39,3 +39,8 @@ Independent reference fixtures can be regenerated with Python and SciPy 1.17.0 u
 - /#atlas — шесть образцов с лицензиями, увеличение, сравнение и упражнения. Six mineral specimens with photo credits, zoom, comparison and a quiz.
 
 Rebuild the optional sensitivity benchmarks with SciPy 1.17.0 using `python -B tests/sensitivity_reference.py`. The script also regenerates the VES fixtures. Photos retain CC BY-SA 3.0. See THIRD_PARTY_NOTICES.
+
+## 0.5 · Полигон / Basin
+Откройте «Полигон» (#earth). Выберите скважину на профиле. Зафиксируйте модель, измените цементацию, затем подберите смесь воды. Сравните Δg, ВЭЗ и МТ. Кнопка «Открыть JSON» загружает examples/basin-cement.json или examples/basin-equivalence.json вместе с эталоном. Ход опыта приведён в docs/DEMO_SCRIPT.md. Допущения и численные тесты описаны в docs/SCIENTIFIC_VALIDATION.md.
+
+Open Basin (#earth), pin a reference, vary calcite cement and match the fluid mix. Compare 2D gravity with local 1D Wenner and MT predictions. Load examples/basin-equivalence.json for a worked comparison. The VES editor receives an independent copy. Only synthetic data are supported.

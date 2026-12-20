@@ -1,0 +1,390 @@
+.earth {
+  padding: 38px 0 78px;
+}
+.earth h1 {
+  font-size: clamp(34px, 4vw, 54px);
+  margin: 12px 0;
+}
+.earth h2 {
+  font-size: clamp(27px, 2.4vw, 35px);
+  margin: 12px 0;
+}
+.earth h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0;
+}
+.earth p,
+.siteNote p {
+  color: #485c55;
+  line-height: 1.55;
+  margin: 12px 0;
+}
+.earthHead,
+.earthActions,
+.pinnedKey,
+.logHeader,
+.rockKey,
+.stages {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.earthHead,
+.logHeader {
+  justify-content: space-between;
+}
+.earthHead {
+  margin-bottom: 16px;
+}
+.earth button {
+  font-size: 15px;
+  min-height: 42px;
+}
+.earth button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.earth #pin,
+.stages [aria-pressed="true"] {
+  background: var(--sea);
+  color: white;
+  border-color: var(--sea);
+}
+.earth #pin:hover {
+  background: var(--ink);
+}
+.pinnedKey {
+  background: #f4f6ef;
+  margin-bottom: 18px;
+  padding: 10px 16px;
+}
+.pinnedKey span {
+  color: var(--sea);
+  margin-right: 10px;
+}
+.pinnedKey span + span {
+  color: #974326;
+  margin-right: auto;
+}
+.earthGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 312px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.earthControls {
+  background: var(--paper);
+  padding: 20px 22px;
+}
+.earthControls h3 + label {
+  margin-top: 14px;
+}
+.earthControls h3:not(:first-child) {
+  border-top: 1px solid #cbd6cb;
+  margin-top: 18px;
+  padding-top: 15px;
+}
+.earth label {
+  font-size: 15px;
+  margin: 9px 0;
+}
+.earth output {
+  font-family: "IBM Plex Mono";
+  font-size: 14px;
+  color: var(--sea);
+}
+.earth input {
+  margin: 3px 0;
+  height: 31px;
+}
+.mapPanel {
+  min-width: 0;
+  padding: 22px 24px;
+}
+.stages {
+  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stages button {
+  padding: 8px 6px;
+  justify-content: center;
+}
+#stageNote {
+  min-height: 46px;
+  font-size: 15px;
+}
+.basinMap,
+.linkedPlots svg {
+  width: 100%;
+  display: block;
+  fill: var(--ink);
+  font: 16px "IBM Plex Mono";
+}
+#basinScene {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.rockKey {
+  gap: 20px;
+  color: #465c55;
+  font-size: 14px;
+  justify-content: center;
+}
+.rockKey span:before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  height: 12px;
+  margin-right: 7px;
+  background: #d7b180;
+}
+.rockKey span:nth-child(2):before {
+  background: #9ac9bb;
+}
+.rockKey span:nth-child(3):before {
+  background: #365853;
+}
+.rockKey span:last-child:before {
+  display: none;
+}
+.boreControl {
+  padding: 6px 0 2px;
+}
+.logHeader {
+  border-top: 1px solid var(--line);
+  padding: 14px 0 8px;
+}
+.logHeader b {
+  font: 16px "IBM Plex Mono";
+  color: var(--sea);
+}
+.earthScroll {
+  overflow: auto;
+}
+.earth table {
+  white-space: nowrap;
+}
+.earth th,
+.earth td {
+  font-size: 14px;
+  font-weight: 400;
+}
+.earth th {
+  color: #445f58;
+  background: #f2f6f2;
+}
+.earth tr > :first-child {
+  text-align: left;
+  font-family: "IBM Plex Sans";
+}
+.linksEarth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin: 44px 0;
+}
+.worldData {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 16px;
+}
+.worldData > div {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.worldData dt {
+  font-size: 14px;
+  color: #4d625c;
+}
+.worldData dd {
+  font: 18px "IBM Plex Mono";
+  margin: 4px 0 0;
+}
+.earth a,
+.basinLink,
+.siteNote a {
+  color: var(--sea);
+  font-weight: 500;
+}
+.earth a:hover,
+.basinLink:hover,
+.siteNote a:hover {
+  text-decoration: underline;
+}
+.basinLink {
+  margin: 20px 0 0;
+}
+.siteNote {
+  background: var(--paper);
+  padding: 12px 18px;
+  margin: 0 0 16px;
+}
+.linkedPlots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+.linkedPlots figure {
+  margin: 0;
+}
+.linkedPlots figcaption {
+  text-align: center;
+  font-weight: 500;
+}
+.linkedPlots svg {
+  font-size: 13px;
+}
+.warning1d {
+  border-left: 3px solid var(--rust);
+  padding: 10px 18px;
+  background: var(--paper);
+}
+.earth details {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.earth .worldNotes {
+  max-height: none;
+  margin: 8px 0 20px;
+}
+#present {
+  margin: 20px 0;
+}
+@media (min-width: 891px) and (max-width: 1160px) {
+  .bar nav {
+    font-size: 14px;
+    gap: 14px;
+    margin-left: 0;
+  }
+  .bar {
+    gap: 12px;
+  }
+}
+@media (max-width: 1020px) {
+  .earthGrid {
+    grid-template-columns: 100%;
+  }
+  .earthControls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 24px;
+  }
+  .earthControls h3 {
+    grid-column: 1/-1;
+  }
+  .earthControls h3 + label {
+    margin-top: 9px;
+  }
+  .linkedPlots {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  }
+}
+@media (max-width: 670px) {
+  .mapPanel {
+    padding: 12px;
+  }
+  .earthControls {
+    display: block;
+    padding: 18px;
+  }
+  .stages {
+    grid-template-columns: 1fr 1fr;
+  }
+  .linksEarth {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .rockKey {
+    gap: 9px;
+    font-size: 12px;
+  }
+  .rockKey span:before {
+    margin-right: 4px;
+    width: 10px;
+  }
+  .earth .worldData dd {
+    font-size: 15px;
+  }
+  .earth .worldData dt {
+    font-size: 13px;
+  }
+  .earth h3 {
+    font-size: 17px;
+  }
+  .earth button {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .earth {
+    padding: 24px 0 54px;
+  }
+  .earth td,
+  .earth th {
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+  .basinMap {
+    font-size: 24px;
+  }
+  .earth .logHeader b {
+    font-size: 14px;
+  }
+  .earthActions button {
+    flex: auto;
+    justify-content: center;
+  }
+}
+@media (max-width: 465px) {
+  .bar nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: auto;
+    gap: 0 4px;
+    font-size: 14px;
+  }
+  .bar nav a {
+    padding: 8px 0;
+    justify-content: center;
+  }
+  .demo .bar nav {
+    display: none;
+  }
+  .earth .earthControls label {
+    font-size: 14px;
+  }
+  .earth output {
+    font-size: 13px;
+  }
+}
+@media (max-width: 465px) {
+  header .bar nav {
+    height: auto;
+    gap: 0 4px;
+    font-size: 13px;
+  }
+  .basinMap {
+    font-size: 29px;
+  }
+}
+.mixLab {
+  grid-column: 1/-1;
+  border-top: 1px solid #cbd6cb;
+  padding-top: 18px;
+  margin-top: 14px;
+}
+.earth .mixLab p {
+  font-size: 15px;
+}
+.earth #mixWater {
+  width: 100%;
+  justify-content: center;
+}
+.earth #mixStatus {
+  color: var(--sea);
+  font-weight: 500;
+}

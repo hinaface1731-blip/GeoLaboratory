@@ -1,0 +1,25 @@
+{
+  "format": "geolab-basin/1",
+  "model": {
+    "station": 275,
+    "thickness": 64,
+    "fold": 11,
+    "offset": 32,
+    "erosion": 17,
+    "cement": 12,
+    "brine": 25,
+    "reaction": 10,
+    "gradient": 4
+  },
+  "snapshot": {
+    "station": 275,
+    "thickness": 64,
+    "fold": 11,
+    "offset": 32,
+    "erosion": 17,
+    "cement": 7,
+    "brine": 25,
+    "reaction": 10,
+    "gradient": 4
+  }
+}
