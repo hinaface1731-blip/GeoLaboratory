@@ -1,0 +1,82 @@
+.notebook {
+  padding-bottom: 60px;
+}
+.notebook h1 {
+  font-size: clamp(36px, 4vw, 56px);
+  max-width: 920px;
+}
+.readerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: 8%;
+  margin-top: 28px;
+}
+.readerGrid p {
+  font-size: 19px;
+  line-height: 1.72;
+  color: #2d453e;
+}
+.readerGrid section > p:first-child {
+  font-size: 21px;
+}
+.readerGrid h2 {
+  font-size: 32px;
+  margin: 30px 0 12px;
+}
+.related {
+  display: flex;
+  gap: 14px;
+  align-items: start;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  padding: 10px 0 10px 24px;
+  align-self: start;
+}
+.related small:not(:first-child) {
+  margin-top: 20px;
+}
+.related a,
+.chapterLink {
+  color: var(--sea);
+}
+.related a:hover,
+.chapterLink:hover {
+  text-decoration: underline;
+}
+.chapterLink {
+  margin-top: 16px;
+  display: block;
+}
+.fieldTask {
+  margin: 32px 0;
+  background: var(--paper);
+  border-left: 3px solid var(--rust);
+  padding: 22px;
+}
+.fieldTask p {
+  margin: 12px 0 20px;
+}
+#notes {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #8da39a;
+  border-radius: 6px;
+  font: 17px/1.6 "IBM Plex Sans";
+  resize: vertical;
+}
+@media (max-width: 810px) {
+  .readerGrid {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .readerGrid p,
+  .readerGrid section > p:first-child {
+    font-size: 17px;
+  }
+  .related {
+    padding-left: 15px;
+  }
+  .fieldTask {
+    padding: 14px;
+  }
+}

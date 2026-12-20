@@ -1,3 +1,4 @@
+import { notebook } from "./notebook";
 import { stopTraverse } from "./profileWidget";
 import { assessment, library } from "./assessment";
 import { advanced, stopForward, surveyLinks } from "./advanced";
@@ -261,6 +262,7 @@ function render() {
   const active = match
     ? match[1]
     : route === "library" ||
+        route.startsWith("chapter-") ||
         route.startsWith("exam-") ||
         route.startsWith("mission-") ||
         route.startsWith("study-")
@@ -308,6 +310,11 @@ function render() {
     render();
     $("#lang").focus({ preventScroll: true });
   };
+  if (/^chapter-[1-8]$/.test(route)) {
+    notebook(main, t, Number(route.slice(-1)) - 1);
+    icons();
+    return;
+  }
   if (route === "library") {
     library(main, t);
     icons();
