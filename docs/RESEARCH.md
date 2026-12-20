@@ -23,3 +23,15 @@ WCAG 2.2 https://www.w3.org/TR/WCAG22/ — ориентир, соответст�
 |ЭРТ|https://www.pygimli.org|проверить до подключения|не проверена|полупространство|Python|сетка|
 |EM|https://simpeg.xyz|проверить|не проверена|слоистая модель|Python|ресурсы|
 |гравитация|https://www.fatiando.org|проверить по пакету|не проверена|сфера|Python|не подключён|
+
+## 0.4 · Книги, статьи и интерфейсы
+
+Прочитаны доступные без подписки разделы. Учебные вопросы, пояснения и графика созданы для GeoLab. Иллюстрации из книг не копировались.
+
+|Материал|Вывод для интерфейса|Реализовано|
+|---|---|---|
+|Claus O. Wilke, Fundamentals of Data Visualization, [Redundant coding](https://clauswilke.com/dataviz/redundant-coding.html), [Multi-panel figures](https://clauswilke.com/dataviz/multi-panel-figures.html), [Titles and captions](https://clauswilke.com/dataviz/figure-titles-captions.html)|Сопоставление панели и легенды требует усилий, особенно если серии близки|Один указатель для отклика и невязки. Названия и числа в выбранной точке. Знак чувствительности показан направлением, числом и цветом|
+|Rougier, Droettboom, Bourne, [Ten Simple Rules for Better Figures](https://doi.org/10.1371/journal.pcbi.1003833), правила 1–3|Выбирать основной вопрос и учитывать устройство|Один опыт о нулевом потенциале, на телефоне доступен прямой переход к кривой и результатам|
+|NN/g, [Recognition and recall](https://www.nngroup.com/articles/recognition-and-recall/)|Обозначение без пояснений требует знания терминов|У H/K/A/Q есть подписи, образцы можно сравнивать рядом|
+|W3C [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/), [Target Size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)|Ползунок должен иметь клавиатурный эквивалент, небольшая мишень на графике требует альтернативного управления|Нативные range, Home/End, стрелки, числовые поля, отдельные кнопки перехода по точкам|
+|Steven Earle, [Physical Geology, 2nd ed., §2.6](https://opentextbc.ca/physicalgeology2ed/chapter/2-6-mineral-properties/)|Одного цвета или формы для идентификации недостаточно|Отдельные описания экземпляра и справочных свойств. Сравнение пар и тренировка по диагностическим признакам|

@@ -6,3 +6,12 @@
 0.2 — public/landscape.webp, оригинальная иллюстрация из landscape.py, seed 71, Python + Pillow + NumPy + SciPy. Художественный разрез без масштаба и геопривязки.
 
 0.3 — key201.ts, Kerry Key, 2012, CC BY 4.0. Перенесены узлы и веса J₀ из libdlf 0.3.0 без J₁. Коммерческое использование допускается при атрибуции. См. THIRD_PARTY_NOTICES. surveys.ts, tests/ves_reference.json — собственная синтетика в СИ, генератор tests/ves_reference.py. Нет внешних измерений, географической привязки и персональных данных.
+
+## 0.4 · Минеральные образцы
+2026-12-20 по системным часам среды. Все шесть файлов проверены по отдельным страницам Wikimedia Commons. Автор и требуемая атрибуция для каждого — Rob Lavinsky, iRocks.com – CC-BY-SA-3.0. [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) разрешает коммерческое использование с указанием авторства и сохранением лицензии производных работ. Оригинальные JPEG без изменений, включая сборку HTML (кодирование base64). Лицензия фотографий сохраняется независимо от кода. Авторство указано рядом с изображениями и в THIRD_PARTY_NOTICES.
+- [public/minerals/Calcite-114508.jpg](https://commons.wikimedia.org/wiki/File:Calcite-114508.jpg)
+- [public/minerals/Graphite-233436.jpg](https://commons.wikimedia.org/wiki/File:Graphite-233436.jpg)
+- [public/minerals/Hematite-254990.jpg](https://commons.wikimedia.org/wiki/File:Hematite-254990.jpg)
+- [public/minerals/Magnetite-118736.jpg](https://commons.wikimedia.org/wiki/File:Magnetite-118736.jpg)
+- [public/minerals/Pyrite-200582.jpg](https://commons.wikimedia.org/wiki/File:Pyrite-200582.jpg)
+- [public/minerals/Quartz-221141.jpg](https://commons.wikimedia.org/wiki/File:Quartz-221141.jpg)
