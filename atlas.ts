@@ -1,3 +1,5 @@
+import { families } from "./crystal";
+import { displayMask } from "./mineralDisplay";
 import { additions, properties } from "./mineralData";
 import { mineralLab } from "./mineralLab";
 import "./atlas.css";
@@ -184,7 +186,7 @@ const source = (s: Specimen) =>
 const credit = (s: Specimen) =>
   `<a href="${source(s)}">Rob Lavinsky, iRocks.com ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>`;
 const picture = (s: Specimen) =>
-  `<img src="${s.src}" alt="${s.alt}" decoding="async">`;
+  `<img ${displayMask(s.key)} src="${s.src}" alt="${s.alt}" decoding="async">`;
 export function gallery(t: Translate) {
   return `<section class="wrap gallery"><div class="heading"><h2>${t("Атлас минералов", "Mineral atlas")}</h2><a href="#atlas">${t("Открыть атлас", "Open atlas")} →</a></div><div class="specimenStrip">${collection(
     t,
@@ -200,8 +202,8 @@ export function gallery(t: Translate) {
 }
 export function atlas(root: HTMLElement, t: Translate, key: string) {
   const items = collection(t);
-  if (key === "lab" || key === "mix")
-    return mineralLab(root, t, items, key === "mix");
+  if (key === "lab" || key === "mix" || key.startsWith("crystal-"))
+    return mineralLab(root, t, items, key);
   const current = items.find((s) => s.key === key) ?? items[0];
   const pos = items.indexOf(current);
   document.title =
@@ -241,9 +243,10 @@ export function atlas(root: HTMLElement, t: Translate, key: string) {
  <div class="atlasHead"><div><small><i></i>${t("Минералогия", "Mineralogy")}</small><h1>${t("Атлас минералов", "Mineral atlas")}</h1></div><div class="atlasActions"><a class="toMinerals" href="#atlas-lab">${t("Практикум и каталог", "Lab and catalogue")} →</a><a href="#specimen">${t("Песчаник под лупой", "Explore sandstone")} →</a><button id="identify">${t("Проверить себя", "Test yourself")}</button><button id="contrast">${t("Сравнить образцы", "Compare specimens")} ⇄</button></div></div>
  <div class="mineralTabs">${items.map((s) => `<a href="#atlas-${s.key}" ${s === current ? 'aria-current="page"' : ""}>${s.name}</a>`).join("")}</div>
  <section class="specimen">
- <figure><button class="photo" aria-label="${t("Увеличить", "Enlarge")} · ${current.name}">${picture(current)}<span>＋</span></button><figcaption><b>${current.place}</b><span>${current.size} ${cm}</span></figcaption><div class="credits">${credit(current)}</div></figure>
+ <figure><button class="photo" aria-label="${t("Увеличить", "Enlarge")} · ${current.name}">${picture(current)}<span>＋</span></button><figcaption><b>${current.place}</b><span>${current.size} ${cm}</span></figcaption><div class="credits">${credit(current)} · ${t("Контур для показа. Оригинал доступен при увеличении.", "Display mask. Open the viewer for the original.")}</div></figure>
  <div class="specText"><small>${current.group}</small><h2>${current.name} <span>${current.formula}</span></h2><p>${current.observe}</p>
  <dl>${[1, 2, 4, 5, 6, 7].map((i) => `<div><dt>${facts[i]}</dt><dd>${values(current)[i]}</dd></div>`).join("")}</dl>
+ ${Object.hasOwn(families, current.key) ? `<a class="openCrystal" href="#atlas-crystal-${current.key}">${t("Вращать модель спайности", "Rotate cleavage model")} →</a>` : ""}
  <h3>${t("Как распознать", "Identification")}</h3><p>${current.clue}</p>
  <h3>${t("В горной породе", "In a rock")}</h3><p>${current.note}</p>
  <div class="credits">${factsheet(current)} · <a href="https://gpg.geosci.xyz/content/${propertyPage}.html">GeoSci ↗</a></div></div></section>
@@ -255,7 +258,17 @@ export function atlas(root: HTMLElement, t: Translate, key: string) {
   const heading = dialog.querySelector("h3")!;
   root.querySelector<HTMLButtonElement>(".photo")!.onclick = () => {
     heading.textContent = current.name;
-    box.innerHTML = `<div class="enlarged">${picture(current)}<div class="credits">${credit(current)}</div></div>`;
+    box.innerHTML = `<div class="enlarged"><div class="minScene" data-back="0">${picture(current)}</div><div class="minBack">${[t("Светлый", "Light"), t("Тёмный", "Dark"), t("Оригинал", "Original")].map((name, i) => `<button aria-pressed="${i === 0}">${name}</button>`).join("")}</div><div class="credits">${credit(current)}</div></div>`;
+    const modes = box.querySelectorAll<HTMLButtonElement>(".minBack button");
+    modes.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          box.querySelector<HTMLElement>(".minScene")!.dataset.back = String(i);
+          modes.forEach((mode, j) =>
+            mode.setAttribute("aria-pressed", String(i === j)),
+          );
+        }),
+    );
     dialog.showModal();
   };
   root.querySelector<HTMLButtonElement>("#identify")!.onclick = () => {

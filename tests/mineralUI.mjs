@@ -26,7 +26,7 @@ try {
     if (lang === "en") await p.click("#lang");
     for (const width of [1440, 390, 768, 1920, 320]) {
       await p.setViewportSize({ width, height: 960 });
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 5; i++) {
         await mode(i);
         await p.evaluate(() => scrollTo(0, 0));
         assert.ok(
@@ -41,6 +41,19 @@ try {
       }
     }
   }
+  await mode(4);
+  assert.equal(await p.innerText("#crAngle"), "70.53°");
+  await p.click('[data-crystal="halite"]');
+  assert.equal(await p.innerText("#crAngle"), "90.00°");
+  await p.click('[data-crystal="sphalerite"]');
+  assert.equal(await p.innerText("#crAngle"), "60.00°");
+  await p.selectOption("#crB", "3");
+  const before = await p.innerHTML("#crFigure");
+  await p.fill("#crYaw", "137");
+  assert.equal(await p.innerText("#crAngle"), "90.00°");
+  assert.notEqual(await p.innerHTML("#crFigure"), before);
+  await p.click("#crReset");
+  assert.equal(await p.innerHTML("#crFigure"), before);
   await mode(0);
   assert.equal(await p.locator(".minGrid a").count(), 18);
   await p.fill("#minSearch", "FeS2");
@@ -107,7 +120,7 @@ try {
   assert.equal(await p.inputValue("#porosity"), "11.5");
   assert.deepEqual(errors, []);
   console.log(
-    "Mineralogy · 40 views, offline search, scratch, section and survey undo/redo passed",
+    "Mineralogy · 50 views, offline search, scratch, section and survey undo/redo passed",
   );
 } finally {
   await browser.close();

@@ -18,6 +18,8 @@ try {
     "learn",
     "atlas",
     "atlas-lab",
+    "atlas-crystal-fluorite",
+    "atlas-mix",
     "home",
     "volume",
     "earth",

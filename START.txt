@@ -1,4 +1,4 @@
-GeoLab Astra 1.4
+GeoLab Astra 1.5
 
 Распакуйте архив в отдельную папку. В терминале из этой папки выполните python3 serve.py
 В Windows можно использовать py serve.py
@@ -35,3 +35,9 @@ http://127.0.0.1:8765/#study-fault
 http://127.0.0.1:8765/#atlas-lab
 18 образцов, шкала Мооса, шлиф и расчёт плотности породы.
 18 specimens, Mohs scale, thin section and rock density.
+
+1.5 · Кристаллы / Crystals
+http://127.0.0.1:8765/#atlas-crystal-fluorite
+Перетаскивайте модель или меняйте углы ползунками. В атласе нажмите на снимок, чтобы вернуть исходный фон.
+Drag the solid or use the rotation sliders. Enlarge a specimen and choose Original to restore the background.
+PDF для печати / Printable PDF · GeoLab-ru.pdf, GeoLab-en.pdf

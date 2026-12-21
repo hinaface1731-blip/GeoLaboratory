@@ -1,4 +1,4 @@
-# GeoLab · Astra 1.4
+# GeoLab · Astra 1.5
 Учебная версия RU/EN. 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
 
 Bilingual teaching release. 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
@@ -94,3 +94,11 @@ Run `npm run pages` before `npm run test:access` for the axe-core audit. Results
 Откройте «Обучение» → «Минералогия» или `#atlas-lab`. Введите FeS2 и сравните результаты по твёрдости. В «Составе породы» замените магнетит галитом. Проследите, как меняется знак Δg. Кнопка применения переносит округлённый контраст плотности в текущий полигон. Для отмены используйте ↶ на полигоне. После применения рецепт сохраняется в JSON. Введите контраст вручную, чтобы отвязать состав. Подробный разбор есть в docs/COURSE.md.
 
 Open Learn → Mineralogy or `#atlas-lab`. Search 18 specimens by name or formula, compare scratch ranges, inspect paired thin-section photographs and predict gravity from solid volume fractions and water-filled porosity. Apply transfers only the rounded density contrast to the saved survey. Undo is available there. Applied recipes persist in the active model and its JSON until the contrast is edited manually. Try examples/magnetite-mix.json and examples/hematite-mix.json. Image sources and licences are recorded in docs/ASSET_REGISTER.md.
+
+## 1.5 · Кристаллы / Crystals
+
+Откройте #atlas-crystal-fluorite. Выберите галит, флюорит или сфалерит. Потяните за модель или меняйте поворот и наклон ползунками. Сравните индексы граней A и B. Нажмите «Открыть образец», увеличьте фотографию и выберите светлый фон, тёмный или оригинал. Контуры вручную приближены к видимой границе образца. Для наблюдений на краях используйте исходный снимок.
+
+Open #atlas-crystal-fluorite to compare ideal cubic cleavage forms. Drag or use both sliders, then choose planes A and B. Open the specimen photograph for light, dark and original views. Use Original for details near the silhouette. Petrographic slides and field photographs retain their context.
+
+After `npm run pages`, run `npm run plates` for two printable A4 PDFs in dist/plates. Each has 18 specimen records linked to the full photograph and the corresponding mineral data sheet, plus three exercises. The offline ZIP includes both PDFs. The site branch only carries the app and notices.

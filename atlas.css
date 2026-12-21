@@ -389,3 +389,75 @@
     max-width: 75%;
   }
 }
+img.minCut {
+  mask: var(--outline) center / contain no-repeat;
+  background: transparent;
+}
+.atlas .photo,
+.mineralLab .minPair a,
+.minScene,
+.minGrid a:has(img.minCut) {
+  background: radial-gradient(ellipse at 48% 32%, #fcfcf8 20%, #e6ebe5 88%);
+}
+.minGrid a .minCut,
+.minPair a .minCut {
+  background: transparent;
+}
+.minGrid a .minCut {
+  box-sizing: border-box;
+  padding: 12px;
+  mask-origin: content-box;
+}
+.minGrid a:has(img.minCut) div {
+  background: transparent;
+  padding-top: 5px;
+}
+.minGrid a:has(img.minCut):hover {
+  background: #e2eee8;
+}
+.minGrid a:has(img.minCut):hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.minPair a:has(.minCut) {
+  padding: 12px 0;
+}
+.minScene {
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+.minScene[data-back="1"] {
+  background: #162e2c;
+}
+.minScene[data-back="2"] {
+  background: transparent;
+}
+.minScene[data-back="2"] .minCut {
+  mask: none;
+}
+.minScene img {
+  max-height: 58dvh;
+  min-width: 0;
+}
+.minBack {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px auto;
+}
+.minBack button {
+  font-size: 14px;
+  padding: 8px;
+}
+.minBack [aria-pressed="true"] {
+  color: white;
+  background: var(--sea);
+}
+.openCrystal {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--sea);
+  font-weight: 600;
+}

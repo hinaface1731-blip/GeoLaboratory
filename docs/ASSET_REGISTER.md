@@ -48,3 +48,6 @@ Original JPEG files, unchanged. Commercial reuse permitted under the licence.
 public/minerals/apatite-section.jpg · kallerna · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
 https://commons.wikimedia.org/wiki/File:Thin_section_microscopy_Siilinj%C3%A4rvi_R301_6170_apatite.jpg
 Resized to 1800 pixels wide, metadata removed and recompressed. This image remains CC BY-SA 4.0. Commercial reuse permitted under that licence.
+
+## 1.5 · Контуры и печать
+2026-12-21. Исходные JPEG из реестров 0.4 и 1.4 сохранены без изменений. Для 18 снимков Rob Lavinsky, iRocks.com вручную заданы контуры видимой части в mineralDisplay.ts. В интерфейсе применяются CSS-маски, при печати используются те же координаты в SVG. Изображения с масками распространяются на условиях CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ с указанием авторства, изменений и ссылками на исходники. Коммерческое использование допускается согласно условиям лицензии. Упрощённые края не подходят для морфометрии. Модели многогранников построены в crystal.ts по заданным плоскостям. Сторонние 3D-ресурсы не используются.

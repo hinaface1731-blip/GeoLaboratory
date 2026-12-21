@@ -35,3 +35,6 @@ English narration. A sounding assumes a stack of laterally continuous layers. Ou
 GeoLab pairs browser-based geophysical forward models with prediction tasks and synthetic survey design. A faulted sedimentary section links pore chemistry, bulk properties, gravity, and electrical observations. Students compare a Fourier-domain 2.5D finite-volume solution against local 1D soundings and examine how model assumptions affect interpretation. A separate discrete search makes competing hypotheses visible before virtual drilling. On a reference fault traverse, the maximum relative difference between the teaching solver and an independent pyGIMLi mesh was 0.216% across 22 Wenner observations. A central-loop transient test against Geoana spans 39 data. These checks establish numerical agreement on selected examples. Student learning outcomes have not been measured.
 
 Для стенда используйте изображения разреза, ЭРТ и профиля в docs/screens/v1. Публичного адреса и QR-кода нет.
+
+## 1.5 · Грань и спайность за 90 секунд
+В #atlas-fluorite покажите исходный снимок и скрытый фон. Откройте модель спайности флюорита. Предложите угадать число направлений до поворота модели. Перейдите к галиту и сфалериту. Сопоставьте пары граней и углы с последним листом печатного атласа. Объясните, почему у трёх кубических минералов разное число направлений.

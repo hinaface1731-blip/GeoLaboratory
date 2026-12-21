@@ -304,3 +304,106 @@
     grid-row: 4;
   }
 }
+.crChoices,
+.crPlanes {
+  display: flex;
+  gap: 12px;
+}
+.crChoices button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.crChoices button[aria-pressed="true"] {
+  background: #e2eee8;
+  border: 2px solid var(--sea);
+  color: var(--ink);
+  font-weight: 600;
+}
+.crChoices img {
+  object-fit: contain;
+  height: 56px;
+  width: 62px;
+}
+.crBox {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin: 24px 0;
+}
+.crBox > div:first-child {
+  background: radial-gradient(ellipse at 50% 33%, #fff, #e3ebe6);
+  padding: 12px 6% 20px;
+  border-radius: 12px;
+}
+#crFigure {
+  touch-action: none;
+  cursor: grab;
+}
+#crFigure:active {
+  cursor: grabbing;
+}
+#crFigure svg {
+  width: 100%;
+  height: clamp(240px, 27vw, 350px);
+}
+.crBox input,
+.crBox select {
+  display: block;
+  width: 100%;
+  accent-color: var(--sea);
+  margin: 7px 0 16px;
+}
+.crBox output {
+  float: right;
+  font-family: "IBM Plex Mono", monospace;
+}
+.crBox h3 {
+  margin: 12px 0;
+  font:
+    500 clamp(23px, 2.4vw, 36px) "IBM Plex Serif",
+    serif;
+}
+.crPlanes label {
+  flex: 1;
+  border-top: 4px solid #197f7b;
+  padding-top: 10px;
+}
+.crPlanes label + label {
+  border-color: #d47037;
+}
+.crReadout {
+  background: var(--paper);
+  padding: 16px;
+}
+#crAngle {
+  display: block;
+  float: none;
+  color: var(--sea);
+  font-size: 30px;
+}
+#crLink {
+  color: var(--sea);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .crBox {
+    grid-template-columns: 100%;
+    gap: 24px;
+  }
+  .crChoices {
+    gap: 4px;
+  }
+  .crChoices button {
+    flex-direction: column;
+    font-size: 13px;
+  }
+  .crChoices img {
+    height: 44px;
+  }
+  .minModes button:last-child {
+    grid-column: span 2;
+  }
+}

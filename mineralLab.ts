@@ -1,3 +1,5 @@
+import { crystalView } from "./crystalView";
+import { displayMask } from "./mineralDisplay";
 import type { Specimen } from "./atlas";
 import { scratch, mix, applyDensity, savedRecipe } from "./mineralPhysics";
 import { readWorld, fieldSolver } from "./spatial";
@@ -8,7 +10,7 @@ export function mineralLab(
   root: HTMLElement,
   t: T,
   items: Specimen[],
-  openMix = false,
+  route = "lab",
 ) {
   const title = t("Минералогия", "Mineralogy");
   document.title = title + " · GeoLab";
@@ -17,6 +19,7 @@ export function mineralLab(
     t("Твёрдость", "Hardness"),
     t("Шлиф", "Thin section"),
     t("Состав породы", "Rock composition"),
+    t("Кристаллы", "Crystals"),
   ];
   const options = (key: string) =>
     items
@@ -61,7 +64,7 @@ ${modes.map((name, i) => `<section aria-label="${name}" id="minPanel${i}" ${i ? 
       results
         .map(
           (s) =>
-            `<a href="#atlas-${s.key}"><img alt="" src="${s.src}"><div><span>${s.group}</span><strong>${s.name}</strong><b>${s.formula}</b></div></a>`,
+            `<a href="#atlas-${s.key}"><img ${displayMask(s.key)} alt="" src="${s.src}"><div><span>${s.group}</span><strong>${s.name}</strong><b>${s.formula}</b></div></a>`,
         )
         .join("") ||
       `<p>${t("Нет совпадений. Попробуйте убрать фильтр группы.", "No matches. Try clearing the group filter.")}</p>`;
@@ -79,7 +82,7 @@ ${modes.map((name, i) => `<section aria-label="${name}" id="minPanel${i}" ${i ? 
     return [0, 1].map((i) => {
       const s = find(get(id + i).value);
       get(id + "Photo" + i).innerHTML =
-        `<a href="#atlas-${s.key}"><img alt="${s.name}" src="${s.src}">${s.density + " " + t("кг/м³", "kg/m³")} ↗</a>`;
+        `<a href="#atlas-${s.key}"><img ${displayMask((s as Specimen).key)} alt="${s.name}" src="${s.src}">${s.density + " " + t("кг/м³", "kg/m³")} ↗</a>`;
       return s;
     });
   }
@@ -121,7 +124,7 @@ ${modes.map((name, i) => `<section aria-label="${name}" id="minPanel${i}" ${i ? 
     for (const [i, s] of [a, b].entries()) {
       get("scratchPhoto" + i).innerHTML =
         "src" in s
-          ? `<a href="#atlas-${(s as Specimen).key}"><img alt="${s.name}" src="${s.src}">${s.hardness} · ${(s as Specimen).streak} ↗</a>`
+          ? `<a href="#atlas-${(s as Specimen).key}"><img ${displayMask((s as Specimen).key)} alt="${s.name}" src="${s.src}">${s.hardness} · ${(s as Specimen).streak} ↗</a>`
           : `<a href="https://www.handbookofmineralogy.org/pdfs/${key}.pdf"><strong>${ref}</strong>Handbook ↗</a>`;
     }
     const winner = scratch(a.hardness, b.hardness);
@@ -172,7 +175,9 @@ ${modes.map((name, i) => `<section aria-label="${name}" id="minPanel${i}" ${i ? 
     first.value = String(recipe.solidPercent);
     second.value = String(recipe.porePercent);
   }
-  if (openMix) buttons[3].click();
+  crystalView(panel(4), t, items, route.slice(8));
+  if (route.startsWith("crystal-")) buttons[4].click();
+  if (route === "mix") buttons[3].click();
   function calculate() {
     const [a, b] = selection("mix");
     const r = mix(
