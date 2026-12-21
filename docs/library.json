@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Earle-full.pdf",
+    "url": "https://opentextbc.ca/physicalgeology2ed/open/download?type=pdf",
+    "sha256": "a7b41fd3a6e4fbcc047193c085ea439f7a7e6788db8c47b904304fcde4e4ca8f",
+    "bytes": 261168076
+  },
+  {
+    "name": "Structure.pdf",
+    "url": "https://pressbooks.openeducationalberta.ca/introductorystructuralgeology/open/download?type=pdf",
+    "sha256": "f6c519f4339230ae79089facb9a593dfed68567d8b69e6b85f54f65138f6dd89",
+    "bytes": 32266020
+  },
+  {
+    "name": "Petrology.pdf",
+    "url": "https://commons.und.edu/cgi/viewcontent.cgi?filename=1&article=1029&context=oers&type=additional",
+    "sha256": "5c66e6ea513545a7d61e9df5b43b9d1a3250ec7526b68af03aa4dc41986b6c30",
+    "bytes": 50082310
+  },
+  {
+    "name": "Mineralogy.epub",
+    "url": "https://commons.und.edu/context/oers/article/1019/type/native/viewcontent",
+    "sha256": "360ce2868e5d3cb331fccf9cd379a0d84686d1e9de3056b8322479cfa4b93a92",
+    "bytes": 20279788
+  },
+  {
+    "name": "BGS.pdf",
+    "url": "https://nora.nerc.ac.uk/id/eprint/3223/1/RR99006.pdf",
+    "sha256": "cd8fe7b4014bb30d47cb517d847921bb566270599ab4bce6c9ff6dd33a7124d4",
+    "bytes": 515830
+  },
+  {
+    "name": "quartz.pdf",
+    "url": "https://www.handbookofmineralogy.org/pdfs/quartz.pdf",
+    "sha256": "cfe6f7472ed885212f1221ad8314c3eed7654032a7d8824f2f07ea3bdfe07aec",
+    "bytes": 74124
+  },
+  {
+    "name": "orthoclase.pdf",
+    "url": "https://www.handbookofmineralogy.org/pdfs/orthoclase.pdf",
+    "sha256": "915fa3d94e2e0699e86a4a79411737e1d7a98dbbaa6ff86b48bacefab28e3878",
+    "bytes": 81783
+  },
+  {
+    "name": "albite.pdf",
+    "url": "https://www.handbookofmineralogy.org/pdfs/albite.pdf",
+    "sha256": "5732f5da9f88cc505c2f032729dbd641a71a5faec124731877aba78b854a688b",
+    "bytes": 90276
+  },
+  {
+    "name": "anorthite.pdf",
+    "url": "https://www.handbookofmineralogy.org/pdfs/anorthite.pdf",
+    "sha256": "0f07d2ecdf578e47b3bc2d3a083c529fba2cab020e180999fa69fcdfa19e28b8",
+    "bytes": 88895
+  },
+  {
+    "name": "nepheline.pdf",
+    "url": "https://www.handbookofmineralogy.org/pdfs/nepheline.pdf",
+    "sha256": "6a2e1f1ddfa63a20a31a8bff31d62b6a394e6345f231ca82960913389603bab0",
+    "bytes": 78775
+  },
+  {
+    "name": "biotite.pdf",
+    "url": "https://www.handbookofmineralogy.org/pdfs/biotite.pdf",
+    "sha256": "1bd77d4d0f713da42c71ab002695225b9ab2c8c2a6a4eef26175d0e6464567b5",
+    "bytes": 84934
+  },
+  {
+    "name": "magnetite.pdf",
+    "url": "https://www.handbookofmineralogy.org/pdfs/magnetite.pdf",
+    "sha256": "5de270faee31cbb37ca222a8e0279a65d765bd391c9d81b1376006eb95c23b03",
+    "bytes": 151327
+  },
+  {
+    "name": "Porosity.html",
+    "url": "https://books.gw-project.org/hydrogeologic-properties-of-earth-materials-and-principles-of-groundwater-flow/chapter/total-porosity/",
+    "sha256": "da6b2dbcd6af818deb0146960e4a52413a316cf9e39f4f7cc462596daba341d4",
+    "bytes": 120040
+  },
+  {
+    "name": "Effective.html",
+    "url": "https://books.gw-project.org/hydrogeologic-properties-of-earth-materials-and-principles-of-groundwater-flow/chapter/effective-porosity/",
+    "sha256": "5dade967b949e49b7f03778e664fab38eb4f0df7327a1a0c560a374e0c220c36",
+    "bytes": 123096
+  },
+  {
+    "name": "Thin.html",
+    "url": "https://viva.pressbooks.pub/analyticalmethodsingeosciences/chapter/2-2-thin-section-and-thick-section-anatomy/",
+    "sha256": "4a418043e16b10064897286b47765038b56b7e80498bdb598330b637288923a0",
+    "bytes": 112799
+  },
+  {
+    "name": "GWDensity.html",
+    "url": "https://books.gw-project.org/hydrogeologic-properties-of-earth-materials-and-principles-of-groundwater-flow/chapter/density-of-common-minerals-rock-types-and-soils/",
+    "sha256": "f633ad07f77d6743d809104aaf9d2de65b99ffd4e6e14d643cd262741bdc4b04",
+    "bytes": 108992
+  }
+]

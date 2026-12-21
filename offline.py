@@ -6,7 +6,7 @@ def uri(s):
 css=next(root.glob('assets/*.css')).read_text()
 css=re.sub(r'url\((/[^)]+)\)',lambda m:'url('+uri(m[1])+')',css)
 js=next(root.glob('assets/*.js')).read_text().replace('/block.webp',uri('block.webp'))
-for photo in [*(root/'minerals').glob('*.jpg'),*(root/'sandstone').glob('*.jpg')]:
+for photo in [root/'minerals/granite.png',*(root/'minerals').glob('*.jpg'),*(root/'sandstone').glob('*.jpg')]:
  path='/'+photo.relative_to(root).as_posix()
  # Keep the Commons identifier separate from the embedded source URL.
  assert path in js, path

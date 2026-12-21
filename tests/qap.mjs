@@ -97,3 +97,11 @@ for (const [q, a, p, f, m, u] of [
 console.log(
   "BGS field labels, explicit feldspar allocations and Ab–An charge balance passed",
 );
+// Perkins, Petrology §8.4 fig. 8.51 gives ternary fractions only.
+// If these are modal fractions of a suitable intrusion, BGS fig. 12 implies 3b.
+const perkins = classify(mode(54, 28, 18));
+assert.equal(perkins.z, 54);
+assert.ok(Math.abs(perkins.lo - 39.130434782608695) < 1e-10);
+assert.ok(Math.abs((1 - perkins.z / 100) * (100 - perkins.lo) - 28) < 1e-10);
+assert.deepEqual(perkins.ids, ["3b"]);
+console.log("Perkins fig. 8.51 ternary composition passed");

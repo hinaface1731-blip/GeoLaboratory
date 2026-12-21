@@ -72,3 +72,7 @@ https://raw.githubusercontent.com/usgs-coupled/phreeqc3/v3.7.3/database/phreeqc.
 ## 1.7
 
 Схема QAP/FAP в rocksView.ts построена программно по координатам полей в qap.ts. Геометрия основана на классификации из BGS RR 99–06, рис. 11–12. Скан, оформление и сторонние графические файлы не включены. Все составы примеров синтетические.
+
+## 1.8
+
+public/minerals/granite.png · [Steven Earle, Physical Geology, 2nd edition, Fig. 1.4.2](https://opentextbc.ca/physicalgeology2ed/chapter/1-4-minerals-and-rocks/) · [PNG 985 × 1024](https://opentextbc.ca/physicalgeology2ed/wp-content/uploads/sites/298/2019/08/close-up-view-of-the-rock-granite-985x1024.png) · © Steven Earle · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Без изменения пикселей. Контекст, метки и миллиметровая шкала составляют часть учебного изображения. Атрибуция присутствует на странице и в THIRD_PARTY_NOTICES.

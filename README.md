@@ -1,4 +1,4 @@
-# GeoLab · Astra 1.7
+# GeoLab · Astra 1.8
 Учебная версия RU/EN. 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
 
 Bilingual teaching release. 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
@@ -127,3 +127,9 @@ python3 bundle.py
 ```
 
 Архив создаётся рядом с каталогом проекта. Повторный запуск заменяет архив той же версии. После npm run pages пересоберите PDF, поскольку Vite очищает dist.
+
+## 1.8 · От состава к гравитации / From composition to gravity
+
+В #atlas-rocks исходные доли минералов вместе с пористостью и плотностью флюида задают контраст тела для #volume. [Объяснения и контрольные задания](docs/READING.md) связаны с открытыми учебниками. Для проверки локальной библиотеки используйте python3 library.py. Отдельная загрузка полных учебников для пользователей приложения не требуется.
+
+Use #atlas-rocks to propagate point counts into grain density, dry and saturated bulk density and a 3D gravity scenario. Review the assumed group densities before applying. Only density contrast changes. The model stores counts, allocation, densities and porosity in project JSON. Run node tests/modal.mjs and, after npm run pages, node tests/modalUI.mjs.

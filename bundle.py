@@ -15,7 +15,7 @@ files = {
     )
 }
 for pattern in (
-    "docs/*.md", "docs/screens/volume*.webp", "docs/screens/deep*.webp",
+    "docs/*.md", "docs/library.json", "docs/screens/volume*.webp", "docs/screens/deep*.webp",
     "docs/screens/equal-mass.webp", "docs/screens/v*/*.webp",
     "examples/*.json", "examples/*.csv", "benchmarks/*",
 ):

@@ -1,3 +1,4 @@
+import { editModal, modalDensity } from "./modalDensity";
 import { collection } from "./atlas";
 import {
   recipeContrast,
@@ -187,20 +188,34 @@ export function volumePage(root: HTMLElement, t: Translator) {
   });
   let lastTrace = "";
   function refresh() {
-    get("vRecipe").textContent =
+    const modal = recipe && "kind" in recipe ? recipe : null;
+    const link = get<HTMLAnchorElement>("vRecipe");
+    link.href = modal ? "#atlas-rocks" : "#atlas-mix";
+    link.onclick = () => {
+      if (modal) editModal(modal);
+    };
+    link.textContent =
       recipe && recipeContrast(recipe) === w.volume.contrast
-        ? namesByKey.get(recipe.a) +
-          " " +
-          recipe.solidPercent +
-          "% + " +
-          namesByKey.get(recipe.b) +
-          " " +
-          (100 - recipe.solidPercent) +
-          "% · φ " +
-          recipe.porePercent +
-          "% · " +
-          t("Изменить состав", "Edit composition") +
-          " →"
+        ? "kind" in recipe
+          ? "QAPF · " +
+            modalDensity(recipe).ids.join(" / ") +
+            " · φ " +
+            recipe.porePercent +
+            "% · " +
+            t("Изменить состав", "Edit composition") +
+            " →"
+          : namesByKey.get(recipe.a) +
+            " " +
+            recipe.solidPercent +
+            "% + " +
+            namesByKey.get(recipe.b) +
+            " " +
+            (100 - recipe.solidPercent) +
+            "% · φ " +
+            recipe.porePercent +
+            "% · " +
+            t("Изменить состав", "Edit composition") +
+            " →"
         : t(
             "Рассчитать плотность по минералам",
             "Calculate density from minerals",

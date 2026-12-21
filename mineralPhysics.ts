@@ -1,3 +1,4 @@
+import { cleanModal, modalDensity, type Modal } from "./modalDensity.ts";
 import { ranges } from "./spatial.ts";
 export function scratch(a: string, b: string) {
   function endpoints(h: string) {
@@ -38,12 +39,14 @@ export function mix(a: number, b: number, x: number, phi: number) {
   };
 }
 import { properties } from "./mineralData.ts";
-export type Recipe = {
-  a: string;
-  b: string;
-  solidPercent: number;
-  porePercent: number;
-};
+export type Recipe =
+  | Modal
+  | {
+      a: string;
+      b: string;
+      solidPercent: number;
+      porePercent: number;
+    };
 export const recipeKey = "geolab-minerals/1";
 function density(key: string) {
   if (
@@ -54,7 +57,13 @@ function density(key: string) {
     throw RangeError("mineral");
   return properties(key, (ru) => ru).density;
 }
-export function recipeContrast({ a, b, solidPercent, porePercent }: Recipe) {
+export function recipeContrast(r: Recipe) {
+  if ("kind" in r) {
+    const contrast = modalDensity(r).transfer;
+    if (contrast === null) throw RangeError("contrast");
+    return contrast;
+  }
+  const { a, b, solidPercent, porePercent } = r;
   if (
     !Number.isInteger(solidPercent) ||
     typeof porePercent !== "number" ||
@@ -75,7 +84,13 @@ export function parseRecipe(value: unknown, expected: number): Recipe | null {
   if (value === null || value === undefined) return null;
   if (typeof value !== "object" || Array.isArray(value))
     throw RangeError("recipe");
-  const { a, b, solidPercent, porePercent } = value as Recipe;
+  if ("kind" in value) {
+    const r = cleanModal(value as Modal);
+    if (recipeContrast(r) !== expected)
+      throw RangeError("inconsistent density");
+    return r;
+  }
+  const { a, b, solidPercent, porePercent } = value as Exclude<Recipe, Modal>;
   const r = { a, b, solidPercent, porePercent };
   if (recipeContrast(r) !== expected) throw RangeError("inconsistent density");
   return r;

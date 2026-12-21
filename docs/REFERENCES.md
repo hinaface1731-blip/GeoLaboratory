@@ -42,3 +42,7 @@
 ## QAPF · 1.7
 
 Gillespie M. R., Styles M. T. (1999). [BGS Rock Classification Scheme, Volume 1. Classification of igneous rocks](https://nora.nerc.ac.uk/id/eprint/3223/1/RR99006.pdf). British Geological Survey, Research Report RR 99–06, §§3.1, 5.1.3, figs. 11–12. Группы минералов, доли, поля, корневые названия и условие разделения по An. В приложении на точной границе перечислены все соседние поля.
+
+## 1.8
+
+[Открытые учебники и проверенные фрагменты](READING.md) · [Реестр файлов издателей](library.json). Локальные копии и извлечённые тексты остаются вне Git.

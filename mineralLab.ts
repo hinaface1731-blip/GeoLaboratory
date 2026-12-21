@@ -170,7 +170,7 @@ ${modes.map((name, i) => `<section aria-label="${name}" id="minPanel${i}" ${i ? 
 <details class="atlasNotes"><summary>${t("Формула и допущения", "Equation and assumptions")}</summary><p>ρ = (1 − φ) [xρA + (1 − x)ρB] + φ · 1000</p><p>${t("x — объёмная доля A в твёрдой части. Массовая доля A в ней равна xρA / [xρA + (1 − x)ρB]. Вмещающая порода имеет плотность 2700 кг/м³. Плотности минералов справочные. Объёмы складываются, реакции не учитываются. Галит в пресной воде растворялся бы.", "x is the volume fraction of A among solids. Its solid mass fraction is xρA / [xρA + (1 − x)ρB]. Host density is 2700 kg/m³. Representative densities and additive volumes are assumed. Reactions are omitted. Halite would dissolve in fresh water.")}</p></details>${credits}`;
   const [first, second] = [get("fraction"), get("porosity")];
   const recipe = savedRecipe(v.contrast);
-  if (recipe) {
+  if (recipe && !("kind" in recipe)) {
     get("mix0").value = recipe.a;
     get("mix1").value = recipe.b;
     first.value = String(recipe.solidPercent);

@@ -1,17 +1,17 @@
 {
   "name": "geolab",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "",
   "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "node tests/core.mjs && node tests/ves.mjs && node tests/basin.mjs && node tests/curriculum.mjs && node tests/expeditions.mjs && node tests/forward.mjs && node tests/observations.mjs && node tests/traverse.mjs && node tests/spatial.mjs && node tests/acoustic.mjs && node tests/deep.mjs && node tests/specimen.mjs && node tests/minerals.mjs && node tests/crystal.mjs && node tests/carbonate.mjs && node tests/qap.mjs",
+    "test": "node tests/core.mjs && node tests/ves.mjs && node tests/basin.mjs && node tests/curriculum.mjs && node tests/expeditions.mjs && node tests/forward.mjs && node tests/observations.mjs && node tests/traverse.mjs && node tests/spatial.mjs && node tests/acoustic.mjs && node tests/deep.mjs && node tests/specimen.mjs && node tests/minerals.mjs && node tests/crystal.mjs && node tests/carbonate.mjs && node tests/qap.mjs && node tests/modal.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "lint": "eslint *.ts",
-    "e2e": "node tests/notebook.mjs && node tests/assessment.mjs && node tests/course.mjs && node tests/missions.mjs && node tests/advanced.mjs && node tests/earth.mjs && node tests/explore.mjs && node tests/studio.mjs && node tests/ui.mjs && node tests/volume.mjs && node tests/projects.mjs && node tests/illustrations.mjs && node tests/sketches.mjs && node tests/mineralUI.mjs && node tests/display.mjs && node tests/petro.mjs && node tests/rocks.mjs",
+    "e2e": "node tests/notebook.mjs && node tests/assessment.mjs && node tests/course.mjs && node tests/missions.mjs && node tests/advanced.mjs && node tests/earth.mjs && node tests/explore.mjs && node tests/studio.mjs && node tests/ui.mjs && node tests/volume.mjs && node tests/projects.mjs && node tests/illustrations.mjs && node tests/sketches.mjs && node tests/mineralUI.mjs && node tests/display.mjs && node tests/petro.mjs && node tests/rocks.mjs && node tests/modalUI.mjs",
     "test:launcher": "node tests/launcher.mjs",
     "pages": "npm run build && python3 offline.py && python3 pages.py",
     "test:pages": "node tests/pages.mjs",

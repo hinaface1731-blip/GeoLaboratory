@@ -1,3 +1,4 @@
+import { modalPanel } from "./modalView";
 import {
   example,
   formula,
@@ -91,10 +92,11 @@ ${keys.map((k, i) => `<label><b>${k === "an" ? "An" : k.toUpperCase()}</b>${labe
 <p>${t("U входит в сумму шпатов. Оставьте An пустым, если доля анортитового компонента неизвестна.", "U counts towards feldspar. Leave An blank if the anorthite fraction is unknown.")}</p><small id="rockSave"></small></section>
 <figure id="rockPlot"></figure>
 <section><h2>${t("Определение", "Identification")}</h2><div id="rockResult" aria-live="polite"></div><button id="rockCSV">↓ ${t("Скачать расчёт", "Download calculation")} · CSV</button></section></div>
-<div class="rockNotes"><section><h2>${t("Как читать треугольник", "Reading the triangle")}</h2><p>${t("Уберите M из суммы. Высота точки показывает долю Q или F в остатке. На этой высоте отсчитайте слева направо долю P среди шпатов. При F > 0 треугольник F–A–P развёрнут вершиной вверх.", "Exclude M. Height gives the Q or F fraction in the remainder. At that height read the P fraction of feldspars from left to right. When F > 0 the F–A–P triangle is shown apex up.")}</p>
+<div id="modalRock"></div><div class="rockNotes"><section><h2>${t("Как читать треугольник", "Reading the triangle")}</h2><p>${t("Уберите M из суммы. Высота точки показывает долю Q или F в остатке. На этой высоте отсчитайте слева направо долю P среди шпатов. При F > 0 треугольник F–A–P развёрнут вершиной вверх.", "Exclude M. Height gives the Q or F fraction in the remainder. At that height read the P fraction of feldspars from left to right. When F > 0 the F–A–P triangle is shown apex up.")}</p>
 <p>${t("К A относят и альбит с An ниже 5. В M входят, например, биотит, пироксены и апатит. Доли площади оценивают объём при репрезентативной выборке. Массовые проценты оксидов для этой диаграммы не подходят.", "A includes albite below An 5. M includes biotite, pyroxenes and apatite. Area fractions estimate volume with representative sampling. Oxide weight percentages cannot be used here.")}</p><a href="#atlas">${t("Атлас минералов", "Mineral atlas")} →</a></section>
 <section><h2>${t("Опыт с двумя ответами", "A two-answer experiment")}</h2><p>${t("Выберите «Без кварца». Уменьшите An с 65 до 35. Почему точка осталась на месте? Затем уменьшите M до 5.", "Choose Quartz-free. Lower An from 65 to 35. Why did the point stay put? Then reduce M to 5.")}</p><details><summary>${t("Проверить объяснение", "Check your explanation")}</summary><p>${t("P занимает 76 из 80 точек шпатов, то есть 95 %. В поле 10 состав плагиоклаза различает габбро и диорит. После замены M доля прочих минералов равна 5/85 ≈ 5,88 %. При M < 10 % получаем анортозит.", "P occupies 76 of 80 feldspar points, or 95%. In field 10 plagioclase chemistry distinguishes gabbro from diorite. After editing M, other minerals make up 5/85 ≈ 5.88%. Below 10% M the rock is anorthosite.")}</p></details>
 <a href="https://nora.nerc.ac.uk/id/eprint/3223/1/RR99006.pdf">BGS · RR 99/06 · §5.1.3 · ${t("рис.", "fig.")} 11–12 →</a></section></div></article>`;
+  const panel = modalPanel(root, t);
   const inputs = keys.map((k) =>
     root.querySelector<HTMLInputElement>("#rock-" + k)!,
   );
@@ -116,6 +118,7 @@ ${keys.map((k, i) => `<label><b>${k === "an" ? "An" : k.toUpperCase()}</b>${labe
       ]),
     ) as Mode;
     const r = classify(mode);
+    panel.update("error" in r ? undefined : mode);
     root
       .querySelectorAll<HTMLButtonElement>("[data-example]")
       .forEach((b, i) =>
@@ -241,5 +244,5 @@ ${keys.map((k, i) => `<label><b>${k === "an" ? "An" : k.toUpperCase()}</b>${labe
   } catch {
     /* start with granite */
   }
-  fill(initial);
+  fill(panel.initial ?? initial);
 }

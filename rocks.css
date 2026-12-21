@@ -174,3 +174,66 @@
   color: var(--ink);
   background: white;
 }
+#modalRock h2 {
+  margin-top: 12px;
+}
+.rockRho {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rockRho label {
+  flex: 1;
+  min-width: 76px;
+  font-weight: 500;
+}
+.rockRho input {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+  border: 1px solid #80988c;
+  border-radius: 6px;
+  color: var(--ink);
+  font:
+    16px "IBM Plex Mono",
+    monospace;
+  padding: 9px 3px;
+}
+#rockK {
+  display: block;
+  width: 100%;
+  margin: 8px 0 20px;
+  accent-color: var(--sea);
+}
+.rockStats {
+  background: #edf4ee;
+  padding: clamp(16px, 2vw, 32px);
+  border-radius: 16px;
+}
+#modalAnswer b {
+  font:
+    500 clamp(20px, 2vw, 32px) "IBM Plex Mono",
+    monospace;
+  color: var(--sea);
+}
+#modalAnswer div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #baccc4;
+}
+#modalApply {
+  background: var(--sea);
+  color: white;
+  margin-top: 12px;
+}
+.rockPhoto img {
+  width: 100%;
+  height: auto;
+  max-width: 470px;
+  justify-self: center;
+}
+.rockPhoto {
+  align-items: center;
+}
