@@ -299,12 +299,15 @@ export function experiment(
   return { observed, exact, sigma, fits: fits.slice(0, 3) };
 }
 
-let layeredRef: number[] | undefined;
+const layeredRef = new Map<number, number[]>();
 export function traverse(
   section: (x: number, z: number, v: number) => [number, number],
+  h = 2.5,
 ) {
+  if (![2.5, 1.25].includes(h)) throw RangeError("grid");
   const body = { center: 0, top: 0, rho: 100 };
-  layeredRef ??= potentials(body, 2.5, () => [0.01, 0.01]);
-  const values = potentials(body, 2.5, section);
-  return values.map((y, i) => (100 * y) / layeredRef![i]);
+  const ref = layeredRef.get(h) ?? potentials(body, h, () => [0.01, 0.01]);
+  layeredRef.set(h, ref);
+  const values = potentials(body, h, section);
+  return values.map((y, i) => (100 * y) / ref[i]);
 }

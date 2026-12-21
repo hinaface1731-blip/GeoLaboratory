@@ -48,3 +48,15 @@
 3. Compare brine and cement changes in the same column. Export traces at 15 and 65 Hz. Distinguish interference from impedance changes.
 4. Import examples/equal-mass.json. Verify equal excess masses and compare magnetic profiles. Remove magnetisation from both spheres. Propose a drilling test.
 5. In VES load examples/ves-prior.json. Repeat with zero penalty. Then pin the prior and vary only the start. Report the two fits, a limiting case, assumptions and a measurement that could distinguish alternatives.
+
+## Практикум 1.2 • Видит ли электротомография глубокое тело?
+
+Загрузите examples/deep-cylinder.json в #volume. До расчёта запишите ожидаемый знак эффекта и укажите, где должно быть его максимальное абсолютное значение. В разделе «Электрический отклик тела» рассчитайте два профиля на одной сетке. В таблице координата E обозначает середину установки. Разнос a нельзя подставлять в качестве глубины.
+
+1. Выгрузите измерения при шагах сетки 12.5 и 6.25 м. Для a = 200 м сопоставьте изменение от тела с изменением от сетки. Объясните, почему максимум на единственной точке этого разноса слабо ограничивает горизонтальное положение цели.
+2. Задайте телу 850 Ом·м. Почему электрическая разность исчезла, хотя сохранились магнитная и гравитационная аномалии? Смените сопротивление на 2000 Ом·м и проверьте знак.
+3. Верните 50 Ом·м и меняйте долю рассола. Пересчитайте фон и отклик. Обсудите экранирование глубинного тела проводящим слоем.
+4. Если независимая относительная ошибка каждого из двух измерений 1 %, то около единичного отношения стандартное отклонение разности примерно 1.41 п.п. Сопоставьте эту оценку с эффектом −1.382 %. Назовите ограничения вывода при коррелированных ошибках и неизвестном фоне.
+
+### Does the array resolve the deep cylinder?
+Load examples/deep-cylinder.json in #volume. Predict the anomaly sign and peak location. Compare both grids at a = 200 m. Set source resistivity to 850 Ω·m and explain why the magnetic anomaly survives. Repeat at 2000 Ω·m. Restore 50 Ω·m, change brine fraction and repeat. Compare the observed effect to the approximate 1.41 percentage point uncertainty of a ratio near unity for two independent measurements with 1% relative error. Discuss correlated errors and uncertain background.

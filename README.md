@@ -1,4 +1,4 @@
-# GeoLab · Astra 1.1
+# GeoLab · Astra 1.2
 Учебная версия RU/EN. 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
 
 Bilingual teaching release. 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
@@ -72,3 +72,11 @@ Open Basin (#earth), pin a reference, vary calcite cement and match the fluid mi
 Откройте `#volume` и загрузите `examples/equal-mass.json` кнопкой ↑ JSON. Две сферы дают одинаковый гравитационный профиль. Сравните магнитный отклик и длину пересечения. В `#ves` откройте `examples/ves-prior.json` для двух инверсий с одинаковым стартом. [Инструкции](docs/COURSE.md) и [снимок экрана](docs/screens/volume1440.webp).
 
 Open `#volume` and import `examples/equal-mass.json` with ↑ JSON. The spheres have equal gravity responses. Compare magnetic anomalies and well intercepts. In `#ves` open `examples/ves-prior.json` to compare two fits from the same start. Electrical solvers only use the central section without the deep source.
+
+## 1.2 · Глубинный профиль / Deep ERT
+Загрузите examples/deep-cylinder.json в #volume. Откройте «Электрический отклик тела» и выберите «Рассчитать ЭРТ». Доступны две сетки, фоновый и целевой расчёты, 22 измерения и CSV. [Практикум](docs/COURSE.md) · [Снимок](docs/screens/deep1440.webp).
+
+Load examples/deep-cylinder.json in #volume, then select Compute ERT. The 600 m profile supports a strike-invariant cylinder on the central section. Earlier models without source resistivity default to 50 Ω·m.
+
+### GitHub Pages
+Run `npm run pages` followed by `npm run test:pages`. Publish only the contents of dist/pages. Branch gh-pages contains index.html, licenses.txt and .nojekyll. Select Settings → Pages → Deploy from a branch → gh-pages → / (root). Check plan eligibility for a private repository. Keep source visibility unchanged. Browser data is local to the origin and will not automatically transfer between localhost and GitHub Pages.

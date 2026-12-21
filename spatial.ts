@@ -1,6 +1,7 @@
 import { base, parseBasin, horizons, rock, G, type Basin } from "./basin.ts";
 // Local orthogonal axes East, North, Down. Elevation is positive UP.
 export const ranges = {
+  bodyRho: [10, 5000, 10],
   seal: [0, 2000, 10],
   line: [0, 400, 5],
   relief: [0, 80, 1],
@@ -26,6 +27,7 @@ export type Volume = Record<SpatialKey, number> & {
 };
 export const initialVolume: Volume = {
   line: 200,
+  bodyRho: 50,
   seal: 100,
   relief: 58,
   plunge: 12,
@@ -54,7 +56,10 @@ export function parseVolume(value: unknown) {
   const out = { ...initialVolume, shape: v.shape };
   for (const name of Object.keys(ranges) as SpatialKey[]) {
     const [min, max, step] = ranges[name],
-      a = v[name];
+      a =
+        name === "bodyRho" && v[name] === undefined
+          ? initialVolume.bodyRho
+          : v[name];
     if (!Number.isInteger(a) || a < min || a > max || (a - min) % step)
       throw RangeError(name);
     out[name] = a;
@@ -186,7 +191,7 @@ export function borehole(w: World) {
     { kind: 2, top: bed, bed: hit?.top ?? 440, density: 2700, rho: 850 },
     ...(hit
       ? [
-          { kind: 3, ...hit, density: 2700 + v.contrast, rho: null },
+          { kind: 3, ...hit, density: 2700 + v.contrast, rho: v.bodyRho },
           { kind: 2, top: hit.bed, bed: 440, density: 2700, rho: 850 },
         ]
       : []),

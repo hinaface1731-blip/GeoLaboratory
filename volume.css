@@ -272,3 +272,83 @@
     gap: 12px;
   }
 }
+#deepDC {
+  padding: 24px 0;
+  margin-top: 24px;
+  border-block: 1px solid var(--line);
+}
+.deepDesign {
+  background: #edf4ee;
+  color: #174e42;
+  padding: 14px 18px;
+  margin: 12px 0 16px;
+}
+#dcResult:not(:empty) {
+  margin-top: 20px;
+}
+.deepFigure {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(210px, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+.deepFigure svg {
+  width: 100%;
+  min-width: 570px;
+  font:
+    13px "IBM Plex Mono",
+    monospace;
+}
+@media (max-width: 850px) {
+  .deepFigure {
+    grid-template-columns: 100%;
+  }
+}
+.dcSmall {
+  display: none;
+}
+#deepDC .earthActions label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+@media (max-width: 670px) {
+  .dcSmall {
+    display: block;
+  }
+  .deepFigure svg {
+    display: none;
+  }
+  .dcBar {
+    display: grid;
+    grid-template-columns: 66px 1fr 100px;
+    align-items: center;
+    gap: 6px;
+    font:
+      14px "IBM Plex Mono",
+      monospace;
+    padding: 7px 0;
+  }
+  .dcBar b {
+    display: block;
+    position: relative;
+    background: linear-gradient(
+      to right,
+      #ecf0ed 49.5%,
+      #91a39a 49.5% 50.5%,
+      #ecf0ed 50.5%
+    );
+    height: 18px;
+    border-radius: 4px;
+  }
+  .dcBar i {
+    display: block;
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+  }
+  .dcBar span:last-child {
+    text-align: right;
+  }
+}

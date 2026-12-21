@@ -1,3 +1,4 @@
+import { deepPanel } from "./deepPanel";
 import { aquifer } from "./aquifer";
 import { seismicPanel } from "./seismicPanel";
 import { velocities, parseAcoustic } from "./acoustic";
@@ -61,6 +62,7 @@ export function volumePage(root: HTMLElement, t: Translator) {
     north: t("Центр N", "Centre N"),
     depth: t("Глубина от нуля", "Depth below datum"),
     radius: t("Радиус", "Radius"),
+    bodyRho: t("Тело · Ω·м", "Source · Ω·m"),
     contrast: "Δρ · " + density,
     susceptibility: "χ · 10⁻³ SI",
     field: "F · " + nT,
@@ -88,7 +90,15 @@ export function volumePage(root: HTMLElement, t: Translator) {
     return `<div class="vParam" id="row-${k}"><label for="num-${k}">${title}</label><input id="num-${k}" type="number" required ${attr}><input type="range" id="rng-${k}" aria-label="${title}" ${attr}></div>`;
   };
   const groups: Key[][] = [
-    ["east", "north", "depth", "radius", "contrast", "susceptibility"],
+    [
+      "east",
+      "north",
+      "depth",
+      "radius",
+      "contrast",
+      "susceptibility",
+      "bodyRho",
+    ],
     ["relief", "plunge", "thickness", "fold", "offset", "erosion"],
     [
       "field",
@@ -133,7 +143,7 @@ export function volumePage(root: HTMLElement, t: Translator) {
  <div class="vToolbar"><select id="move" aria-label="${t("Двигать", "Move")}"><option>● ${t("Скважина", "Well")}</option><option>■ ${t("Источник", "Source")}</option></select><label><input type="checkbox" id="grad"> ${t("Градиенты вниз", "Downward gradients")}</label><span>800 × 400 ${m}</span></div>
  <div class="vMaps">${[t("Магнитное поле", "Magnetics"), t("Сила тяжести", "Gravity")].map((a, i) => `<article><h3>${a} <output id="reading${i}"></output></h3><canvas width="1280" height="1170" id="map${i}" role="img" aria-label="${a}"></canvas><div id="extreme${i}"></div><button id="mapSave${i}">↓ PNG</button></article>`).join("")}</div>
  <div id="comparison"></div>
- <h2>${t("Скважина", "Well log")}</h2><p id="vWell"></p><div class="earthScroll"><table><thead><tr><th>${t("Порода", "Material")}</th><th>${t("От устья", "From collar")} · ${m}</th><th>${density}</th><th>Ω·m</th></tr></thead><tbody id="vLog"></tbody></table></div>
+ <section id="deepDC"></section><h2>${t("Скважина", "Well log")}</h2><p id="vWell"></p><div class="earthScroll"><table><thead><tr><th>${t("Порода", "Material")}</th><th>${t("От устья", "From collar")} · ${m}</th><th>${density}</th><th>Ω·m</th></tr></thead><tbody id="vLog"></tbody></table></div>
  <div class="earthHead"><h2>${t("Поток через разлом", "Flow across the fault")}</h2><button id="waterCsv">↓ ${t("Напор", "Head")} CSV</button></div>
  <div id="hydrograph"></div>
  <p>${t("В разделе «Вода» измените эквивалентную длину барьера. Она задаёт сопротивление разлома через длину песчаника с тем же сопротивлением потоку. На E = 400 м показаны обе стороны разлома. Скважина на границе принадлежит восточному блоку.", "Change the equivalent barrier length in Water. It is the length of sandstone with the same resistance to flow as the fault. Both sides appear at E = 400 m. A well on the boundary belongs to the eastern block.")}</p>
@@ -145,7 +155,7 @@ export function volumePage(root: HTMLElement, t: Translator) {
  <details open><summary>${t("Геометрия и границы расчёта", "Geometry and scope")}</summary>
  <p>${t("E на восток, N на север, глубина вниз от нулевой отметки. Поворот мышью меняет сторону отсечения. Центральное сечение N = 200 м совпадает с полигоном. Смещение слоёв к северной границе задано относительно центра. Вне центра рельеф меняет мощность покрова и отметку датчика.", "E east, N north, depth positive down from datum. Drag to orbit and change the cut side. N = 200 m reproduces the basin. Northward drop is measured from the centre to the north edge. Relief changes cover thickness and sensor elevation.")}</p>
  <p>${t("Карты показывают только вклад однородного тела в граните. Фоновые слои и притяжение рельефа исключены. I положительно вниз, D по часовой стрелке от севера. Учитывается размагничивание. ΔT = |F + B| − |F|. Градиент равен разности нижнего и верхнего показаний, делённой на базу. Пик поля может быть смещён от центра.", "Maps isolate the homogeneous source in granite. Background layers and terrain attraction are excluded. I is positive down, D clockwise from north. Demagnetisation is included. ΔT = |F + B| − |F|. Gradients use lower minus upper readings divided by spacing. Peaks can be displaced from the source.")}</p>
- <p>${t("Электрические расчёты на странице бассейна используют исходный разрез без глубинного тела. Сопротивление тела не задано. Вода меняет свойства песчаника. Сравнение профилей не выполняет совместную инверсию.", "Electrical solvers on the basin page use the original section without the deep source. Its resistivity is unspecified. Water affects sandstone properties. Profile comparison performs no joint inversion.")}</p></details>
+ <p>${t("Электрические расчёты на странице бассейна используют исходный разрез без глубинного тела. Здесь длинный профиль ЭРТ учитывает цилиндр на центральной линии. Вода меняет свойства песчаника. Сравнение профилей не выполняет совместную инверсию.", "Electrical solvers on the basin page use the original section without the deep source. Here the long ERT profile includes the cylinder on the central section. Water affects sandstone properties. Profile comparison performs no joint inversion.")}</p></details>
  </section>`;
   const get = <T extends HTMLElement = HTMLInputElement>(id: string) =>
     root.querySelector<T>("#" + id)!;
@@ -160,8 +170,14 @@ export function volumePage(root: HTMLElement, t: Translator) {
     acoustic = a;
     commit();
   });
+  const updateDC = deepPanel(get("deepDC"), t, () => {
+    w.volume.shape = "cylinder";
+    w.volume.line = 200;
+    commit();
+  });
   let lastTrace = "";
   function refresh() {
+    updateDC(w);
     get("answer").textContent = "";
     const {
       line,

@@ -1,3 +1,4 @@
+import { stopDeep } from "./deepPanel";
 import { volumePage } from "./volume";
 import { notebook } from "./notebook";
 import { stopTraverse } from "./profileWidget";
@@ -247,6 +248,7 @@ function render() {
   stopStudio();
   stopForward();
   stopTraverse();
+  stopDeep();
   document.documentElement.lang = en ? "en" : "ru";
   const route = location.hash.slice(1),
     match = /^(learn|lab|demo)([0-5])$/.exec(route);
