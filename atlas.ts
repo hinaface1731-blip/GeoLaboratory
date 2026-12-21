@@ -1,6 +1,8 @@
+import { additions, properties } from "./mineralData";
+import { mineralLab } from "./mineralLab";
 import "./atlas.css";
 type Translate = (a: string, b: string) => string;
-function collection(t: Translate) {
+export function collection(t: Translate) {
   return [
     {
       key: "magnetite",
@@ -173,9 +175,10 @@ function collection(t: Translate) {
         "Calcite cement may fill pores in sandstone. Dissolution can reopen pathways for water.",
       ),
     },
-  ];
+    ...additions(t),
+  ].map((item) => ({ ...item, ...properties(item.key, t) }));
 }
-type Specimen = ReturnType<typeof collection>[number];
+export type Specimen = ReturnType<typeof collection>[number];
 const source = (s: Specimen) =>
   "https://commons.wikimedia.org/wiki/File:" + s.file;
 const credit = (s: Specimen) =>
@@ -186,6 +189,7 @@ export function gallery(t: Translate) {
   return `<section class="wrap gallery"><div class="heading"><h2>${t("Атлас минералов", "Mineral atlas")}</h2><a href="#atlas">${t("Открыть атлас", "Open atlas")} →</a></div><div class="specimenStrip">${collection(
     t,
   )
+    .slice(0, 6)
     .map(
       (s) =>
         `<a href="#atlas-${s.key}">${picture(s)}<strong>${s.name}</strong><span>${s.formula}</span></a>`,
@@ -196,6 +200,8 @@ export function gallery(t: Translate) {
 }
 export function atlas(root: HTMLElement, t: Translate, key: string) {
   const items = collection(t);
+  if (key === "lab" || key === "mix")
+    return mineralLab(root, t, items, key === "mix");
   const current = items.find((s) => s.key === key) ?? items[0];
   const pos = items.indexOf(current);
   document.title =
@@ -214,21 +220,34 @@ export function atlas(root: HTMLElement, t: Translate, key: string) {
     t("Твёрдость по Моосу", "Mohs hardness"),
     t("Цвет черты", "Streak"),
     t("Группа", "Group"),
+    t("Сингония", "Crystal system"),
+    t("Спайность / отдельность", "Cleavage / parting"),
+    t("Плотность ≈ кг/м³", "Density ≈ kg/m³"),
+    t("Оптика", "Optics"),
   ];
-  const values = (s: Specimen) => [s.formula, s.hardness, s.streak, s.group];
+  const values = (s: Specimen) => [
+    s.formula,
+    s.hardness,
+    s.streak,
+    s.group,
+    s.system,
+    s.cleavage,
+    s.density,
+    s.optics,
+  ];
   const factsheet = (s: Specimen) =>
     `<a href="https://www.handbookofmineralogy.org/pdfs/${s.key}.pdf">Handbook of Mineralogy · ${s.name} ↗</a>`;
   root.innerHTML = `<article class="wrap atlas">
- <div class="atlasHead"><div><small><i></i>${t("Минералогия", "Mineralogy")}</small><h1>${t("Атлас минералов", "Mineral atlas")}</h1></div><div class="atlasActions"><a href="#specimen">${t("Песчаник под лупой","Explore sandstone")} →</a><button id="identify">${t("Проверить себя", "Test yourself")}</button><button id="contrast">${t("Сравнить образцы", "Compare specimens")} ⇄</button></div></div>
+ <div class="atlasHead"><div><small><i></i>${t("Минералогия", "Mineralogy")}</small><h1>${t("Атлас минералов", "Mineral atlas")}</h1></div><div class="atlasActions"><a class="toMinerals" href="#atlas-lab">${t("Практикум и каталог", "Lab and catalogue")} →</a><a href="#specimen">${t("Песчаник под лупой", "Explore sandstone")} →</a><button id="identify">${t("Проверить себя", "Test yourself")}</button><button id="contrast">${t("Сравнить образцы", "Compare specimens")} ⇄</button></div></div>
  <div class="mineralTabs">${items.map((s) => `<a href="#atlas-${s.key}" ${s === current ? 'aria-current="page"' : ""}>${s.name}</a>`).join("")}</div>
  <section class="specimen">
  <figure><button class="photo" aria-label="${t("Увеличить", "Enlarge")} · ${current.name}">${picture(current)}<span>＋</span></button><figcaption><b>${current.place}</b><span>${current.size} ${cm}</span></figcaption><div class="credits">${credit(current)}</div></figure>
  <div class="specText"><small>${current.group}</small><h2>${current.name} <span>${current.formula}</span></h2><p>${current.observe}</p>
- <dl>${[1, 2].map((i) => `<div><dt>${facts[i]}</dt><dd>${values(current)[i]}</dd></div>`).join("")}</dl>
+ <dl>${[1, 2, 4, 5, 6, 7].map((i) => `<div><dt>${facts[i]}</dt><dd>${values(current)[i]}</dd></div>`).join("")}</dl>
  <h3>${t("Как распознать", "Identification")}</h3><p>${current.clue}</p>
  <h3>${t("В горной породе", "In a rock")}</h3><p>${current.note}</p>
  <div class="credits">${factsheet(current)} · <a href="https://gpg.geosci.xyz/content/${propertyPage}.html">GeoSci ↗</a></div></div></section>
- <div class="atlasFoot"><a href="#atlas-${items[(pos + 5) % 6].key}">← ${items[(pos + 5) % 6].name}</a><span>${pos + 1} / 6</span><a href="#atlas-${items[(pos + 1) % 6].key}">${items[(pos + 1) % 6].name} →</a></div>
+ <div class="atlasFoot"><a href="#atlas-${items[(pos + items.length - 1) % items.length].key}">← ${items[(pos + items.length - 1) % items.length].name}</a><span>${pos + 1} / ${items.length}</span><a href="#atlas-${items[(pos + 1) % items.length].key}">${items[(pos + 1) % items.length].name} →</a></div>
  <details class="atlasNotes"><summary>${t("Что можно определить по фотографии?", "What can a photograph tell us?")}</summary><p>${t("Фотография показывает форму и блеск. Твёрдость и черта (цвет порошка) приведены по справочнику для минерала. Эти свойства на образцах не измерялись. Размеры взяты из описаний фотографий. Изображения показаны в разном масштабе.", "The photos show form and lustre. Hardness and streak (powder colour) are species reference values, not measurements of the pictured specimens. Dimensions come from the image descriptions. Photos have different scales.")}</p><a href="https://opentextbc.ca/physicalgeology2ed/chapter/2-6-mineral-properties/">Physical Geology · 2.6 ↗</a></details>
  <dialog id="viewer" aria-labelledby="viewerName"><div class="viewerHead"><h3 id="viewerName"></h3><form method="dialog"><button aria-label="${t("Закрыть", "Close")}">×</button></form></div><div class="contents"></div></dialog></article>`;
   const dialog = root.querySelector("dialog")!;
@@ -245,6 +264,7 @@ export function atlas(root: HTMLElement, t: Translate, key: string) {
       const j = Math.floor(Math.random() * (i + 1));
       [order[i], order[j]] = [order[j], order[i]];
     }
+    order.length = 6;
     let index = 0,
       first = 0;
     function question() {
@@ -255,9 +275,12 @@ export function atlas(root: HTMLElement, t: Translate, key: string) {
         " · " +
         (index + 1) +
         " / " +
-        items.length;
+        order.length;
       box.innerHTML = `<section class="identify"><h2 tabindex="-1">${s.clue}</h2>
- <div class="answers">${items.map((item) => `<button data-answer-key="${item.key}">${item.name}</button>`).join("")}</div>
+ <div class="answers">${items
+   .filter((item) => order.includes(item))
+   .map((item) => `<button data-answer-key="${item.key}">${item.name}</button>`)
+   .join("")}</div>
  <p role="status"></p><details><summary>${t("Подсказка", "Hint")}</summary>${s.group} · ${s.formula}</details>
  <div id="discovery"></div></section>`;
       const status = box.querySelector<HTMLElement>("[role=status]")!;

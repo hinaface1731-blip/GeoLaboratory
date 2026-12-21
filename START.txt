@@ -1,4 +1,4 @@
-GeoLab Astra 1.3
+GeoLab Astra 1.4
 
 Распакуйте архив в отдельную папку. В терминале из этой папки выполните python3 serve.py
 В Windows можно использовать py serve.py
@@ -30,3 +30,8 @@ http://127.0.0.1:8765/#volume
 http://127.0.0.1:8765/#specimen
 http://127.0.0.1:8765/#array
 http://127.0.0.1:8765/#study-fault
+
+1.4 · Минералогия / Mineralogy
+http://127.0.0.1:8765/#atlas-lab
+18 образцов, шкала Мооса, шлиф и расчёт плотности породы.
+18 specimens, Mohs scale, thin section and rock density.

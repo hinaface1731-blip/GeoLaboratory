@@ -17,6 +17,7 @@ try {
     "study-pores",
     "learn",
     "atlas",
+    "atlas-lab",
     "home",
     "volume",
     "earth",

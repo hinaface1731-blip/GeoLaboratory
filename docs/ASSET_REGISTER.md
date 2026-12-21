@@ -27,3 +27,24 @@
 |[public/sandstone/slab.jpg](https://commons.wikimedia.org/wiki/File:USDA_Mineral_Sandstone_93c3955.jpg)|Ken Hammond, USDA, 93cs3955|PD-USGov-USDA, работа федерального ведомства в общественном достоянии США, коммерческое использование в США разрешено|Оригинал 640 × 436, без эмблемы или заявления об одобрении ведомством|
 
 Программные схемы studySketch.ts, specimenView.ts, arrayView.ts разработаны для GeoLab. Графика отрисовывается из текущих параметров. Уведомления для встроенных фотографий есть в THIRD_PARTY_NOTICES, заголовок источника на странице образца ведёт на Commons. axe-core 4.14.1 (MPL-2.0) применяется только при тестировании, в браузерную сборку не входит.
+
+## 1.4 · Mineralogy · 2026-12-21
+
+Rob Lavinsky, iRocks.com · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+Original JPEG files, unchanged. Commercial reuse permitted under the licence.
+- public/minerals/Albite-70858.jpg · https://commons.wikimedia.org/wiki/File:Albite-70858.jpg
+- public/minerals/Azurite-23164.jpg · https://commons.wikimedia.org/wiki/File:Azurite-23164.jpg
+- public/minerals/Beryl-209736.jpg · https://commons.wikimedia.org/wiki/File:Beryl-209736.jpg
+- public/minerals/Chalcopyrite-199453.jpg · https://commons.wikimedia.org/wiki/File:Chalcopyrite-199453.jpg
+- public/minerals/Fluorite-146260.jpg · https://commons.wikimedia.org/wiki/File:Fluorite-146260.jpg
+- public/minerals/Gypsum-24382.jpg · https://commons.wikimedia.org/wiki/File:Gypsum-24382.jpg
+- public/minerals/Halite-249324.jpg · https://commons.wikimedia.org/wiki/File:Halite-249324.jpg
+- public/minerals/Malachite-153552.jpg · https://commons.wikimedia.org/wiki/File:Malachite-153552.jpg
+- public/minerals/Orthoclase-36872.jpg · https://commons.wikimedia.org/wiki/File:Orthoclase-36872.jpg
+- public/minerals/Sphalerite-221270.jpg · https://commons.wikimedia.org/wiki/File:Sphalerite-221270.jpg
+- public/minerals/Talc-177589.jpg · https://commons.wikimedia.org/wiki/File:Talc-177589.jpg
+- public/minerals/Topaz-200562.jpg · https://commons.wikimedia.org/wiki/File:Topaz-200562.jpg
+
+public/minerals/apatite-section.jpg · kallerna · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Thin_section_microscopy_Siilinj%C3%A4rvi_R301_6170_apatite.jpg
+Resized to 1800 pixels wide, metadata removed and recompressed. This image remains CC BY-SA 4.0. Commercial reuse permitted under that licence.

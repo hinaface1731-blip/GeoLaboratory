@@ -1,0 +1,43 @@
+{
+  "format": "geolab-world/1",
+  "basin": {
+    "station": 495,
+    "thickness": 64,
+    "fold": 11,
+    "offset": 32,
+    "erosion": 17,
+    "cement": 7,
+    "brine": 25,
+    "reaction": 10,
+    "gradient": 4
+  },
+  "volume": {
+    "line": 200,
+    "bodyRho": 850,
+    "seal": 100,
+    "relief": 0,
+    "plunge": 12,
+    "east": 495,
+    "north": 200,
+    "depth": 270,
+    "radius": 70,
+    "contrast": 350,
+    "susceptibility": 0,
+    "field": 50000,
+    "inclination": 61,
+    "declination": 12,
+    "remanence": 0,
+    "remDip": -25,
+    "remAzimuth": -80,
+    "altitude": 0,
+    "separation": 10,
+    "shape": "sphere"
+  },
+  "recipe": {
+    "a": "hematite",
+    "b": "quartz",
+    "solidPercent": 24,
+    "porePercent": 10
+  },
+  "reference": null
+}

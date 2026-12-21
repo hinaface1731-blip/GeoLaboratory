@@ -1,3 +1,11 @@
+import { collection } from "./atlas";
+import {
+  recipeContrast,
+  parseRecipe,
+  savedRecipe,
+  recipeKey,
+  takeDensity,
+} from "./mineralPhysics";
 import { deepPanel } from "./deepPanel";
 import { aquifer } from "./aquifer";
 import { seismicPanel } from "./seismicPanel";
@@ -39,7 +47,9 @@ export function volumePage(root: HTMLElement, t: Translator) {
   } catch {
     /* ignore invalid comparison */
   }
-  const state = () => ({ w, reference, acoustic });
+  let recipe = savedRecipe(w.volume.contrast);
+  const namesByKey = new Map(collection(t).map((s) => [s.key, s.name]));
+  const state = () => ({ w, reference, acoustic, recipe });
   const history = new Revisions(state()),
     cam = { ...camera };
   const m = t("м", "m"),
@@ -137,7 +147,7 @@ export function volumePage(root: HTMLElement, t: Translator) {
  <div class="vTabs">${titles.map((a, i) => `<button data-vtab="${i}" aria-pressed="${!i}">${a}</button>`).join("")}</div>
  ${groups.map((keys, i) => `<div id="tab${i}" ${i ? "hidden" : ""}>${i === 0 ? `<select id="shape" aria-label="${t("Форма", "Shape")}"><option value="sphere">${t("Сфера", "Sphere")}</option><option value="cylinder">${t("Бесконечный цилиндр N–S", "Infinite N–S cylinder")}</option></select>` : ""}${keys.map(control).join("")}</div>`).join("")}
  <div id="waterSummary"></div></div></div>
- <div class="earthActions vFiles"><button id="vSave">↓ JSON</button><button id="vOpen">↑ JSON</button><input type="file" id="vFile" hidden accept=".json"><button id="vPng">↓ 3D PNG</button><button id="vCsv">↓ ${t("Сетка", "Grid")} CSV</button><button id="vProfile">↓ ${t("Профиль", "Line")} CSV</button></div><div role="status" id="vStatus"></div>
+ <a id="vRecipe" href="#atlas-mix"></a><div class="earthActions vFiles"><button id="vSave">↓ JSON</button><button id="vOpen">↑ JSON</button><input type="file" id="vFile" hidden accept=".json"><button id="vPng">↓ 3D PNG</button><button id="vCsv">↓ ${t("Сетка", "Grid")} CSV</button><button id="vProfile">↓ ${t("Профиль", "Line")} CSV</button></div><div role="status" id="vStatus"></div>
  <div class="earthHead"><h2>${t("Поля источника", "Source fields")}</h2><div class="earthActions"><button id="vPin">${t("Запомнить профиль", "Pin profile")}</button><button hidden id="vClear">${t("Убрать сравнение", "Clear reference")}</button></div></div>
  <p>${t("Перетащите точку на карте или задайте координаты выше. На профиле под картой показан тот же ряд наблюдений с запада на восток.", "Drag on a map or enter coordinates above. Each profile follows the same survey line from west to east.")}</p>
  <div class="vToolbar"><select id="move" aria-label="${t("Двигать", "Move")}"><option>● ${t("Скважина", "Well")}</option><option>■ ${t("Источник", "Source")}</option></select><label><input type="checkbox" id="grad"> ${t("Градиенты вниз", "Downward gradients")}</label><span>800 × 400 ${m}</span></div>
@@ -177,6 +187,24 @@ export function volumePage(root: HTMLElement, t: Translator) {
   });
   let lastTrace = "";
   function refresh() {
+    get("vRecipe").textContent =
+      recipe && recipeContrast(recipe) === w.volume.contrast
+        ? namesByKey.get(recipe.a) +
+          " " +
+          recipe.solidPercent +
+          "% + " +
+          namesByKey.get(recipe.b) +
+          " " +
+          (100 - recipe.solidPercent) +
+          "% · φ " +
+          recipe.porePercent +
+          "% · " +
+          t("Изменить состав", "Edit composition") +
+          " →"
+        : t(
+            "Рассчитать плотность по минералам",
+            "Calculate density from minerals",
+          ) + " →";
     updateDC(w);
     get("answer").textContent = "";
     const {
@@ -368,6 +396,7 @@ export function volumePage(root: HTMLElement, t: Translator) {
   }
   function persist() {
     try {
+      localStorage.setItem(recipeKey, JSON.stringify(recipe));
       localStorage.setItem("geolab-basin/1", JSON.stringify(w.basin));
       localStorage.setItem("geolab-acoustic/1", JSON.stringify(acoustic));
       localStorage.setItem(worldFormat, JSON.stringify(w.volume));
@@ -384,6 +413,7 @@ export function volumePage(root: HTMLElement, t: Translator) {
   }
   function commit() {
     w = parseWorld(w);
+    if (recipe && recipeContrast(recipe) !== w.volume.contrast) recipe = null;
     history.save(state());
     refresh();
     persist();
@@ -433,13 +463,13 @@ export function volumePage(root: HTMLElement, t: Translator) {
     refresh();
   };
   get("vUndo").onclick = () => {
-    ({ w, reference, acoustic } = history.undo());
+    ({ w, reference, acoustic, recipe } = history.undo());
     saved = reference ? survey(reference.volume) : undefined;
     refresh();
     persist();
   };
   get("vRedo").onclick = () => {
-    ({ w, reference, acoustic } = history.redo());
+    ({ w, reference, acoustic, recipe } = history.redo());
     saved = reference ? survey(reference.volume) : undefined;
     refresh();
     persist();
@@ -447,6 +477,7 @@ export function volumePage(root: HTMLElement, t: Translator) {
   get("vReset").onclick = () => {
     w = { volume: { ...initialVolume }, basin: { ...base } };
     acoustic = { ...velocities };
+    recipe = null;
     pin(null);
     commit();
   };
@@ -470,6 +501,7 @@ export function volumePage(root: HTMLElement, t: Translator) {
   get("equivalent").onclick = () => pair(false);
   get("quietPair").onclick = () => pair(true);
   function pair(quiet: boolean) {
+    recipe = null;
     w.basin.station = 495;
     w.volume = {
       ...initialVolume,
@@ -602,7 +634,7 @@ export function volumePage(root: HTMLElement, t: Translator) {
       new Blob(
         [
           JSON.stringify(
-            { format: worldFormat, ...w, reference, acoustic },
+            { format: worldFormat, ...w, reference, acoustic, recipe },
             null,
             2,
           ),
@@ -632,11 +664,15 @@ export function volumePage(root: HTMLElement, t: Translator) {
         : data.reference == null
           ? null
           : parseWorld(data.reference);
+      const newRecipe = legacy
+        ? null
+        : parseRecipe(data.recipe, next.volume.contrast);
       if (!root.contains(input)) return;
       acoustic =
         legacy || data.acoustic === undefined
           ? { ...velocities }
           : parseAcoustic(data.acoustic);
+      recipe = newRecipe;
       w = next;
       pin(ref);
       commit();
@@ -648,5 +684,11 @@ export function volumePage(root: HTMLElement, t: Translator) {
       );
     }
   };
-  refresh();
+  const densityChange = takeDensity();
+  if (densityChange === undefined) refresh();
+  else {
+    recipe = densityChange;
+    w.volume.contrast = recipeContrast(recipe);
+    commit();
+  }
 }

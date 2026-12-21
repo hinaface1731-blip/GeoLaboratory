@@ -335,7 +335,7 @@ export function studio(
         JSON.stringify(
           {
             format: "geolab-ves/1",
-            version: "1.3.0",
+            version: "1.4.0",
             state: s,
             runs: runs.map((r) => ({
               start: r.scores[0].model,

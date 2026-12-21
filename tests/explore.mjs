@@ -115,10 +115,20 @@ for (let i = 0; i < 6; i++) {
     C: "graphite",
     "SiO₂": "quartz",
     "CaCO₃": "calcite",
+    "Mg₃Si₄O₁₀(OH)₂": "talc",
+    "CaSO₄·2H₂O": "gypsum",
+    NaCl: "halite",
+    "CaF₂": "fluorite",
+    "KAlSi₃O₈": "orthoclase",
+    "NaAlSi₃O₈": "albite",
+    "Al₂SiO₄(F,OH)₂": "topaz",
+    "Be₃Al₂Si₆O₁₈": "beryl",
+    ZnS: "sphalerite",
+    "CuFeS₂": "chalcopyrite",
+    "Cu₂CO₃(OH)₂": "malachite",
+    "Cu₃(CO₃)₂(OH)₂": "azurite",
   }[formula];
-  await p.click(
-    '[data-answer-key="' + (correct === "pyrite" ? "quartz" : "pyrite") + '"]',
-  );
+  await p.click('[data-answer-key]:not([data-answer-key="' + correct + '"])');
   assert.match(await p.innerText(".identify [role=status]"), /Try again/);
   await p.click('[data-answer-key="' + correct + '"]');
   await p.click("#nextRock");

@@ -1,4 +1,4 @@
-# GeoLab · Astra 1.3
+# GeoLab · Astra 1.4
 Учебная версия RU/EN. 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
 
 Bilingual teaching release. 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
@@ -58,7 +58,7 @@ Independent reference fixtures can be regenerated with Python and SciPy 1.17.0 u
 ## 0.4 · Электрическое поле, чувствительность и минералы
 - /#field — перемещайте зонд в разрезе мышью, касанием или ползунками. Move the probe by pointer, touch or sliders.
 - /#ves — выберите точку кривой и откройте чувствительность. Select a curve sample and expand parameter sensitivity.
-- /#atlas — шесть образцов с лицензиями, увеличение, сравнение и упражнения. Six mineral specimens with photo credits, zoom, comparison and a quiz.
+- /#atlas — 18 образцов с лицензиями, увеличение, сравнение и упражнения. Six mineral specimens with photo credits, zoom, comparison and a quiz.
 
 Rebuild the optional sensitivity benchmarks with SciPy 1.17.0 using `python -B tests/sensitivity_reference.py`. The script also regenerates the VES fixtures. Photos retain CC BY-SA 3.0. See THIRD_PARTY_NOTICES.
 
@@ -88,3 +88,9 @@ Run `npm run pages` followed by `npm run test:pages`. Publish only the contents 
 Start with the virtual circuit at #lab0. At #specimen select a photograph and reveal the interpretation. Record plug measurements and export CSV before leaving. At #array swap M and N, then exchange pairs. At #study-fault or #study-dip compare the changing diagram, equation and plot. The images run offline. External references require network access.
 
 Run `npm run pages` before `npm run test:access` for the axe-core audit. Results cover a sample of screens and WCAG checks. Manual accessibility evaluation is still needed. See [assets](docs/ASSET_REGISTER.md), [examples](docs/COURSE.md) and [QA rubric](docs/QA_REPORT.md).
+
+## 1.4 · Минералогия / Mineralogy
+
+Откройте «Обучение» → «Минералогия» или `#atlas-lab`. Введите FeS2 и сравните результаты по твёрдости. В «Составе породы» замените магнетит галитом. Проследите, как меняется знак Δg. Кнопка применения переносит округлённый контраст плотности в текущий полигон. Для отмены используйте ↶ на полигоне. После применения рецепт сохраняется в JSON. Введите контраст вручную, чтобы отвязать состав. Подробный разбор есть в docs/COURSE.md.
+
+Open Learn → Mineralogy or `#atlas-lab`. Search 18 specimens by name or formula, compare scratch ranges, inspect paired thin-section photographs and predict gravity from solid volume fractions and water-filled porosity. Apply transfers only the rounded density contrast to the saved survey. Undo is available there. Applied recipes persist in the active model and its JSON until the contrast is edited manually. Try examples/magnetite-mix.json and examples/hematite-mix.json. Image sources and licences are recorded in docs/ASSET_REGISTER.md.
