@@ -201,3 +201,7 @@ PHREEQC 3.7.3 comparison values were computed independently with the USGS
 phreeqc.dat database and IPhreeqc via phreeqpy 0.6.0. No database or solver
 binary is bundled. Source for constants and versioned reference database
 https://raw.githubusercontent.com/usgs-coupled/phreeqc3/v3.7.3/database/phreeqc.dat
+
+Granite photograph, fig. 1.4.2, Steven Earle (2019), Physical Geology, 2nd edition.
+https://opentextbc.ca/physicalgeology2ed/chapter/1-4-minerals-and-rocks/
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · original PNG, unchanged.
