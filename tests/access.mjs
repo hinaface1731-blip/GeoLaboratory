@@ -20,6 +20,8 @@ try {
     "atlas-lab",
     "atlas-crystal-fluorite",
     "atlas-mix",
+    "atlas-water",
+    "atlas-thin",
     "home",
     "volume",
     "earth",

@@ -51,3 +51,20 @@ Resized to 1800 pixels wide, metadata removed and recompressed. This image remai
 
 ## 1.5 · Контуры и печать
 2026-12-21. Исходные JPEG из реестров 0.4 и 1.4 сохранены без изменений. Для 18 снимков Rob Lavinsky, iRocks.com вручную заданы контуры видимой части в mineralDisplay.ts. В интерфейсе применяются CSS-маски, при печати используются те же координаты в SVG. Изображения с масками распространяются на условиях CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ с указанием авторства, изменений и ссылками на исходники. Коммерческое использование допускается согласно условиям лицензии. Упрощённые края не подходят для морфометрии. Модели многогранников построены в crystal.ts по заданным плоскостям. Сторонние 3D-ресурсы не используются.
+
+## 1.6 · Petrographic microscopy · 2026-12-21
+Four paired micrographs by kallerna, Siilinjärvi, Finland.
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Wikimedia Commons 1280 px thumbnails. GeoLab displays individual halves,
+with removable grid, markers or ruler. These views retain CC BY-SA 4.0.
+Commercial reuse is permitted under the licence. The R301 photograph
+is listed under 1.4 and retains the same terms.
+- public/minerals/sm-501M3_carbonate.jpg · https://commons.wikimedia.org/wiki/File:Thin_section_microscopy_Siilinj%C3%A4rvi_501M3_carbonate.jpg
+- public/minerals/sm-H10_phlogopite.jpg · https://commons.wikimedia.org/wiki/File:Thin_section_microscopy_Siilinj%C3%A4rvi_H10_phlogopite.jpg
+- public/minerals/sm-H2_mica-rutile.jpg · https://commons.wikimedia.org/wiki/File:Thin_section_microscopy_Siilinj%C3%A4rvi_H2_mica-rutile.jpg
+- public/minerals/sm-R625_47.40_amphiboles.jpg · https://commons.wikimedia.org/wiki/File:Thin_section_microscopy_Siilinj%C3%A4rvi_R625_47.40_amphiboles.jpg
+
+PHREEQC 3.7.3 comparison values were computed independently with the USGS
+phreeqc.dat database and IPhreeqc via phreeqpy 0.6.0. No database or solver
+binary is bundled. Source for constants and versioned reference database
+https://raw.githubusercontent.com/usgs-coupled/phreeqc3/v3.7.3/database/phreeqc.dat

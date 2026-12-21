@@ -160,7 +160,7 @@ export function specimenPage(root: HTMLElement, t: Translate) {
  <label>${t("Доля слоёв 100 Ом·м", "Fraction at 100 Ω·m")}<output id="part"></output><input id="layerFraction" type="range" min="0" max="100" value="50"></label>
  <div id="layerRead" aria-live="polite"></div><p>ρ∥ = 1 / (f / ρ₁ + (1 − f) / ρ₂)<br>ρ⊥ = fρ₁ + (1 − f)ρ₂<br>λ = √(ρ⊥ / ρ∥)</p></div></div>
  <p>${t("При равной мощности слоёв вдоль напластования получаем 160 Ом·м, поперёк — 250 Ом·м. Уберите один тип слоёв. Почему коэффициент анизотропии стал равен единице?", "For equal thicknesses the parallel value is 160 Ω·m and the normal value is 250 Ω·m. Remove one rock type. Why does the anisotropy coefficient become one?")}</p>
- <div class="earthHead"><a href="#earth">${t("Изменить состав воды на полигоне", "Adjust basin water chemistry")} →</a><a href="#array">${t("Перейти к электродам", "Explore electrodes")} →</a></div>
+ <div class="earthHead"><a href="#atlas-water">${t("Кальцит и вода","Calcite and water")} →</a><a href="#earth">${t("Изменить состав воды на полигоне", "Adjust basin water chemistry")} →</a><a href="#array">${t("Перейти к электродам", "Explore electrodes")} →</a></div>
  </article>`;
   const get = <T extends HTMLElement = HTMLInputElement>(id: string) =>
     root.querySelector<T>("#" + id)!;

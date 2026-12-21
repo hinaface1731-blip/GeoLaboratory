@@ -1,3 +1,5 @@
+import { waterPage } from "./carbonateView";
+import { thinPage } from "./thinView";
 import { families } from "./crystal";
 import { displayMask } from "./mineralDisplay";
 import { additions, properties } from "./mineralData";
@@ -202,6 +204,8 @@ export function gallery(t: Translate) {
 }
 export function atlas(root: HTMLElement, t: Translate, key: string) {
   const items = collection(t);
+  if (key === "thin") return thinPage(root, t);
+  if (key === "water") return waterPage(root, t);
   if (key === "lab" || key === "mix" || key.startsWith("crystal-"))
     return mineralLab(root, t, items, key);
   const current = items.find((s) => s.key === key) ?? items[0];
@@ -247,6 +251,7 @@ export function atlas(root: HTMLElement, t: Translate, key: string) {
  <div class="specText"><small>${current.group}</small><h2>${current.name} <span>${current.formula}</span></h2><p>${current.observe}</p>
  <dl>${[1, 2, 4, 5, 6, 7].map((i) => `<div><dt>${facts[i]}</dt><dd>${values(current)[i]}</dd></div>`).join("")}</dl>
  ${Object.hasOwn(families, current.key) ? `<a class="openCrystal" href="#atlas-crystal-${current.key}">${t("Вращать модель спайности", "Rotate cleavage model")} →</a>` : ""}
+ ${current.key === "calcite" ? `<a class="openCrystal" href="#atlas-water">${t("Растворение кальцита", "Calcite dissolution")} →</a>` : ""}
  <h3>${t("Как распознать", "Identification")}</h3><p>${current.clue}</p>
  <h3>${t("В горной породе", "In a rock")}</h3><p>${current.note}</p>
  <div class="credits">${factsheet(current)} · <a href="https://gpg.geosci.xyz/content/${propertyPage}.html">GeoSci ↗</a></div></div></section>

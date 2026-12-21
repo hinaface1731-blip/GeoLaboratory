@@ -1,4 +1,4 @@
-# GeoLab · Astra 1.5
+# GeoLab · Astra 1.6
 Учебная версия RU/EN. 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
 
 Bilingual teaching release. 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
@@ -102,3 +102,13 @@ Open Learn → Mineralogy or `#atlas-lab`. Search 18 specimens by name or formul
 Open #atlas-crystal-fluorite to compare ideal cubic cleavage forms. Drag or use both sliders, then choose planes A and B. Open the specimen photograph for light, dark and original views. Use Original for details near the silhouette. Petrographic slides and field photographs retain their context.
 
 After `npm run pages`, run `npm run plates` for two printable A4 PDFs in dist/plates. Each has 18 specimen records linked to the full photograph and the corresponding mineral data sheet, plus three exercises. The offline ZIP includes both PDFs. The site branch only carries the app and notices.
+
+## 1.6 · Шлифы и вода / Thin sections and water
+
+Откройте «Обучение» → «Петрография» (#atlas-thin). Для пяти шлифов доступны парные микрофотографии. В XPL запишите попадания по 20 точкам. В PPL переместите концы измерителя мышью, касанием или стрелками. Скачайте разметку и длину в отдельных CSV. Разметка хранится в браузере для каждого шлифа. Положение линейки временное.
+
+В разделе «Геохимия» (#atlas-water) сравните растворение кальцита в равновесии с газом при разном давлении CO₂. Измените состав воды, сопоставьте результаты с PHREEQC, перенесите допустимый вариант в #earth. Изменяются два параметра общего песчаника. Перенос заменяет прежнюю степень растворения. На экране полигона можно сразу вернуть предыдущий состав. До изменений скачайте JSON для долгосрочного хранения.
+
+Open Learn → Petrography (#atlas-thin) for five paired fields, a 20-point grid, a calibrated ruler and CSV exports. Marks persist per section on this browser. Ruler positions are temporary. Learn → Geochemistry (#atlas-water) compares ideal and Davies calcite equilibria against PHREEQC. Applying a solution replaces the survey sandstone’s salinity and reaction extent. Immediate undo is available in #earth. The field photographs and the synthetic borehole are independent examples.
+
+Run `npm run pages` before `npm run workbook` and `npm run plates`. The PDFs are written to dist/plates. The browser build needs no Python chemistry package. The optional external validation in benchmarks/carbonate.py requires phreeqpy 0.6.0 and the linked USGS database. Details in docs/SCIENTIFIC_VALIDATION.md.

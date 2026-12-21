@@ -184,3 +184,20 @@ The 18 Rob Lavinsky / iRocks.com photographs listed above are stored unchanged.
 Silhouette masks hide the photographic backgrounds in the interface. Masked views
 are distributed under CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
 The full photographs are available in the atlas viewer under Original.
+
+## 1.6 · Petrographic microscopy · 2026-12-21
+Four paired micrographs by kallerna, Siilinjärvi, Finland.
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Wikimedia Commons 1280 px thumbnails. GeoLab displays individual halves,
+with removable grid, markers or ruler. These views retain CC BY-SA 4.0.
+Commercial reuse is permitted under the licence. The R301 photograph
+is listed under 1.4 and retains the same terms.
+- public/minerals/sm-501M3_carbonate.jpg · https://commons.wikimedia.org/wiki/File:Thin_section_microscopy_Siilinj%C3%A4rvi_501M3_carbonate.jpg
+- public/minerals/sm-H10_phlogopite.jpg · https://commons.wikimedia.org/wiki/File:Thin_section_microscopy_Siilinj%C3%A4rvi_H10_phlogopite.jpg
+- public/minerals/sm-H2_mica-rutile.jpg · https://commons.wikimedia.org/wiki/File:Thin_section_microscopy_Siilinj%C3%A4rvi_H2_mica-rutile.jpg
+- public/minerals/sm-R625_47.40_amphiboles.jpg · https://commons.wikimedia.org/wiki/File:Thin_section_microscopy_Siilinj%C3%A4rvi_R625_47.40_amphiboles.jpg
+
+PHREEQC 3.7.3 comparison values were computed independently with the USGS
+phreeqc.dat database and IPhreeqc via phreeqpy 0.6.0. No database or solver
+binary is bundled. Source for constants and versioned reference database
+https://raw.githubusercontent.com/usgs-coupled/phreeqc3/v3.7.3/database/phreeqc.dat

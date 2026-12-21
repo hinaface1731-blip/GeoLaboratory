@@ -1,0 +1,318 @@
+.petro h2 {
+  font:
+    500 clamp(23px, 2.1vw, 32px)/1.22 "IBM Plex Serif",
+    serif;
+  overflow-wrap: anywhere;
+}
+.petro .atlasHead a,
+.petro a,
+.petroActions a {
+  color: var(--sea);
+  font-weight: 500;
+}
+.petro .atlasHead {
+  margin-bottom: 20px;
+}
+.petro p {
+  margin: 14px 0;
+  max-width: 83ch;
+}
+.microLead {
+  font-size: 19px;
+  color: #42534f;
+}
+.petroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 48px);
+  margin: 28px 0;
+}
+.petroActions:not([hidden]),
+.coLegend,
+.coCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.petroActions {
+  margin: 12px 0;
+}
+.petroActions a {
+  margin-right: 16px;
+}
+.petro button[aria-pressed="true"],
+#pcChoices button:first-child:not(:disabled) {
+  background: var(--sea);
+  color: white;
+}
+.petro button:disabled {
+  background: #e2e5df;
+  color: #52605b;
+  cursor: default;
+}
+.petro button:hover:not(:disabled) {
+  border-color: var(--sea);
+}
+.pcPanel,
+.coControls {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: clamp(18px, 2vw, 32px);
+  align-self: start;
+}
+.slideDeck {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.slideDeck button {
+  display: block;
+  min-width: 0;
+  padding: 0 0 10px;
+  overflow: hidden;
+  font-size: clamp(14px, 1.15vw, 17px);
+  overflow-wrap: anywhere;
+}
+.slideDeck span {
+  display: block;
+  height: 86px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.slideDeck img {
+  display: block;
+  width: 200%;
+  height: 100%;
+  object-fit: cover;
+}
+#pcScope {
+  position: relative;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #1a322f;
+}
+#pcImage {
+  display: block;
+  width: 200%;
+  max-width: none;
+}
+.plane #pcImage {
+  transform: translateX(-50%);
+}
+#pcMarks {
+  position: absolute;
+  inset: 0;
+}
+#pcMarks span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #10241f;
+  color: white;
+  font: 600 16px/1 "IBM Plex Sans";
+  border: 1.5px solid white;
+  box-shadow: 0 0 0 1px #1126;
+}
+#pcMarks .current {
+  font-size: 25px;
+  height: 35px;
+  width: 35px;
+  border: 3px solid #fff;
+  background: #15151540;
+  box-shadow: 0 0 0 3px #a73413;
+  text-shadow: 0 1px 3px #000;
+}
+#pcMarks .pending {
+  background: #142d2999;
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 1px #162922;
+}
+#pcMarks .target {
+  background: #086148;
+}
+#pcMarks .uncertain {
+  background: #993919;
+}
+#pcProgress {
+  border-top: 1px solid #b5c6bf;
+  padding-top: 16px;
+  color: var(--sea);
+  font-weight: 600;
+}
+#pcResult b {
+  font:
+    500 24px "IBM Plex Mono",
+    monospace;
+}
+#pcScale {
+  font-size: 14px;
+  color: #456159;
+}
+.coControls label {
+  display: block;
+  margin-top: 22px;
+}
+.coControls output {
+  float: right;
+  font-weight: 600;
+}
+.coControls input[type="range"] {
+  width: 100%;
+  margin: 12px 0 4px;
+  accent-color: var(--sea);
+}
+.coControls input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--sea);
+  vertical-align: middle;
+  margin: 0 8px 2px 0;
+}
+.coControls .coCheck {
+  margin-bottom: 22px;
+}
+.coValues {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #173f37;
+  color: #f5fff9;
+  border-radius: 12px;
+}
+.coValues div {
+  padding: 18px;
+  font-size: 15px;
+}
+.coValues strong {
+  display: block;
+  font:
+    500 clamp(23px, 2vw, 32px) "IBM Plex Mono",
+    monospace;
+}
+.coLegend {
+  justify-content: center;
+  font-size: 14px;
+}
+.coLegend span:first-child {
+  color: var(--sea);
+}
+.coLegend span:nth-child(2) {
+  color: var(--rust);
+}
+#coPlot svg {
+  width: 100%;
+  display: block;
+  font: 16px "IBM Plex Sans";
+  fill: var(--ink);
+  margin: 14px 0;
+}
+.coBasin {
+  margin: 30px 0;
+}
+#coReceipt:not([hidden]) {
+  background: #ebf3ee;
+  padding: 12px 18px;
+  justify-content: space-between;
+}
+@media (max-width: 900px) {
+  .petroGrid {
+    grid-template-columns: 100%;
+  }
+  .slideDeck {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .coValues {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 590px) {
+  .slideDeck {
+    gap: 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .slideDeck button {
+    font-size: 13px;
+    padding: 0 0 4px;
+  }
+  .slideDeck span {
+    height: 45px;
+    margin-bottom: 4px;
+  }
+  .slideDeck button:last-child {
+    grid-column: span 2;
+  }
+  .petro .petroActions button {
+    font-size: 14px;
+    padding: 9px 7px;
+  }
+  .petroActions {
+    gap: 6px;
+  }
+  .petroGrid {
+    margin: 14px 0;
+  }
+  .coValues div {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .coLegend {
+    justify-content: start;
+  }
+  .microLead {
+    font-size: 16px;
+  }
+  #pcMarks .current {
+    width: 28px;
+    height: 28px;
+  }
+  .petro .atlasHead h1 {
+    font-size: 32px;
+  }
+  .petro .atlasHead {
+    margin-bottom: 12px;
+  }
+}
+#pcRuler {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+#pcRuler button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid white;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  box-shadow: 0 0 0 2px #122822;
+  cursor: grab;
+  color: #162721;
+  background: white;
+}
+#pcRuler button[aria-pressed="true"] {
+  background: #ae4021;
+  color: white;
+}
+#pcRuler button:focus-visible {
+  outline: 3px solid #ffd45a;
+  outline-offset: 3px;
+}
+#pcLength {
+  font:
+    500 19px "IBM Plex Mono",
+    monospace;
+  color: var(--sea);
+}
+#coPlot {
+  cursor: crosshair;
+  touch-action: pan-y;
+}

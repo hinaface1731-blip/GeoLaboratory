@@ -1,3 +1,4 @@
+import { takeReaction } from "./carbonate";
 import { stopTraverse, drawTraverse } from "./profileWidget";
 import {
   base,
@@ -171,7 +172,11 @@ function plot(
 }
 
 export function earth(root: HTMLElement, t: T) {
-  let b = read(),
+  const previous = read(),
+    applied = takeReaction();
+  let b = applied
+      ? { ...previous, brine: applied.brine, reaction: applied.reaction }
+      : previous,
     snapshot: Basin | null = pinned(),
     stage = 3;
   let g = gravity(b),
@@ -223,6 +228,7 @@ export function earth(root: HTMLElement, t: T) {
   const group = (keys: Parameter[]) => keys.map(field).join("");
   root.innerHTML = `<section class="wrap earth"><div class="earthHead"><div><small><i></i>${t("Синтетический полигон", "Synthetic field site")}</small><h1>${t("Осадочный бассейн", "Sedimentary basin")}</h1></div>
  <div class="earthActions"><a href="#volume">${t("3D и карты", "3D and maps")} →</a><button id="pin">${t("Зафиксировать модель", "Pin model")}</button><button id="resetEarth">${t("Сбросить", "Reset")}</button></div></div>
+ <div id="coReceipt" class="petroActions" hidden><span></span><button id="undoChem">${t("Вернуть состав воды", "Restore water composition")}</button></div>
  <div id="pinned"></div>
  <div class="earthGrid"><section class="mapPanel"><div class="stages">${steps.map((n, i) => `<button data-stage="${i}">${i + 1} · ${n}</button>`).join("")}</div>
  <p id="stageNote"></p><div id="basinScene"></div>
@@ -231,7 +237,7 @@ export function earth(root: HTMLElement, t: T) {
  <div id="log"></div></section>
  <div class="earthControls"><h3>${t("Стратиграфия и тектоника", "Stratigraphy and tectonics")}</h3>
  ${group(["thickness", "fold", "offset", "erosion"])}
- <h3>${t("Порода и вода", "Rock and water")}</h3>
+ <h3>${t("Порода и вода", "Rock and water")}</h3><a class="openCrystal" href="#atlas-water">${t("Равновесие кальцита", "Calcite equilibrium")} →</a>
  ${group(["cement", "brine", "reaction", "gradient"])}
  <section class="mixLab"><h3>${t("Можно ли скрыть цемент?", "Can water mask cement?")}</h3>
  <p>${t("Зафиксируйте модель и увеличьте долю цемента. Подберите смесь, которая приблизит сопротивление песчаника к эталону. Что покажет гравиметр?", "Pin a model and increase cement content. Find a mix that brings sandstone resistivity close to the reference. What will gravity show?")}</p>
@@ -250,6 +256,11 @@ export function earth(root: HTMLElement, t: T) {
   let linked = false;
   function redraw() {
     stopTraverse();
+    if (
+      applied &&
+      (applied.brine !== b.brine || applied.reaction !== b.reaction)
+    )
+      get("#coReceipt").hidden = true;
     try {
       localStorage.setItem(fileType, JSON.stringify(b));
       localStorage.setItem(fileType + "-reference", JSON.stringify(snapshot));
@@ -627,6 +638,21 @@ export function earth(root: HTMLElement, t: T) {
       "text/csv",
     );
   };
+  if (applied) {
+    get("#coReceipt").hidden = false;
+    get("#coReceipt span").textContent =
+      t("Применён расчёт кальцита", "Calcite model applied") +
+      " · " +
+      b.reaction / 10 +
+      " " +
+      fields.reaction[1];
+    get("#undoChem").onclick = () => {
+      b.reaction = previous.reaction;
+      b.brine = previous.brine;
+      get("#coReceipt").hidden = true;
+      refresh();
+    };
+  }
   redraw();
 }
 

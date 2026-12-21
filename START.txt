@@ -1,4 +1,4 @@
-GeoLab Astra 1.5
+GeoLab Astra 1.6
 
 Распакуйте архив в отдельную папку. В терминале из этой папки выполните python3 serve.py
 В Windows можно использовать py serve.py
@@ -41,3 +41,10 @@ http://127.0.0.1:8765/#atlas-crystal-fluorite
 Перетаскивайте модель или меняйте углы ползунками. В атласе нажмите на снимок, чтобы вернуть исходный фон.
 Drag the solid or use the rotation sliders. Enlarge a specimen and choose Original to restore the background.
 PDF для печати / Printable PDF · GeoLab-ru.pdf, GeoLab-en.pdf
+
+1.6 · Шлифы и вода / Thin sections and water
+http://127.0.0.1:8765/#atlas-thin
+http://127.0.0.1:8765/#atlas-water
+На шлифе выберите XPL для подсчёта и PPL для измерения. В опыте с кальцитом сравните «Воздух» и «Почва». Изменения перейдут на полигон после нажатия «Применить».
+Use XPL for counting and PPL to measure distances. Compare Air and Soil in the calcite experiment. Select Apply to update the survey.
+Тетради / Workbooks · Workbook-ru.pdf, Workbook-en.pdf
