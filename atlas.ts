@@ -1,3 +1,4 @@
+import { rocksView } from "./rocksView";
 import { waterPage } from "./carbonateView";
 import { thinPage } from "./thinView";
 import { families } from "./crystal";
@@ -204,6 +205,7 @@ export function gallery(t: Translate) {
 }
 export function atlas(root: HTMLElement, t: Translate, key: string) {
   const items = collection(t);
+  if (key === "rocks") return rocksView(root, t);
   if (key === "thin") return thinPage(root, t);
   if (key === "water") return waterPage(root, t);
   if (key === "lab" || key === "mix" || key.startsWith("crystal-"))
@@ -244,7 +246,7 @@ export function atlas(root: HTMLElement, t: Translate, key: string) {
   const factsheet = (s: Specimen) =>
     `<a href="https://www.handbookofmineralogy.org/pdfs/${s.key}.pdf">Handbook of Mineralogy · ${s.name} ↗</a>`;
   root.innerHTML = `<article class="wrap atlas">
- <div class="atlasHead"><div><small><i></i>${t("Минералогия", "Mineralogy")}</small><h1>${t("Атлас минералов", "Mineral atlas")}</h1></div><div class="atlasActions"><a class="toMinerals" href="#atlas-lab">${t("Практикум и каталог", "Lab and catalogue")} →</a><a href="#specimen">${t("Песчаник под лупой", "Explore sandstone")} →</a><button id="identify">${t("Проверить себя", "Test yourself")}</button><button id="contrast">${t("Сравнить образцы", "Compare specimens")} ⇄</button></div></div>
+ <div class="atlasHead"><div><small><i></i>${t("Минералогия", "Mineralogy")}</small><h1>${t("Атлас минералов", "Mineral atlas")}</h1></div><div class="atlasActions"><a class="toMinerals" href="#atlas-rocks">${t("Породы","Rocks")} · QAPF →</a><a class="toMinerals" href="#atlas-lab">${t("Практикум и каталог", "Lab and catalogue")} →</a><a href="#specimen">${t("Песчаник под лупой", "Explore sandstone")} →</a><button id="identify">${t("Проверить себя", "Test yourself")}</button><button id="contrast">${t("Сравнить образцы", "Compare specimens")} ⇄</button></div></div>
  <div class="mineralTabs">${items.map((s) => `<a href="#atlas-${s.key}" ${s === current ? 'aria-current="page"' : ""}>${s.name}</a>`).join("")}</div>
  <section class="specimen">
  <figure><button class="photo" aria-label="${t("Увеличить", "Enlarge")} · ${current.name}">${picture(current)}<span>＋</span></button><figcaption><b>${current.place}</b><span>${current.size} ${cm}</span></figcaption><div class="credits">${credit(current)} · ${t("Контур для показа. Оригинал доступен при увеличении.", "Display mask. Open the viewer for the original.")}</div></figure>

@@ -38,3 +38,7 @@
 - Фотографии песчаника, песка и косой слоистости — постраничная проверка лицензий и атрибуция в ASSET_REGISTER.md.
 - [Archie, 1942. The Electrical Resistivity Log as an Aid in Determining Some Reservoir Characteristics](https://doi.org/10.2118/942054-G) — библиографическая ссылка на эмпирическую модель. В опыте используются заданные коэффициенты.
 - [axe-core](https://github.com/dequelabs/axe-core) — автоматизированная проверка части правил WCAG. Воспроизведение приведено в QA_REPORT.md.
+
+## QAPF · 1.7
+
+Gillespie M. R., Styles M. T. (1999). [BGS Rock Classification Scheme, Volume 1. Classification of igneous rocks](https://nora.nerc.ac.uk/id/eprint/3223/1/RR99006.pdf). British Geological Survey, Research Report RR 99–06, §§3.1, 5.1.3, figs. 11–12. Группы минералов, доли, поля, корневые названия и условие разделения по An. В приложении на точной границе перечислены все соседние поля.

@@ -1,4 +1,4 @@
-# GeoLab · Astra 1.6
+# GeoLab · Astra 1.7
 Учебная версия RU/EN. 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
 
 Bilingual teaching release. 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
@@ -112,3 +112,18 @@ After `npm run pages`, run `npm run plates` for two printable A4 PDFs in dist/pl
 Open Learn → Petrography (#atlas-thin) for five paired fields, a 20-point grid, a calibrated ruler and CSV exports. Marks persist per section on this browser. Ruler positions are temporary. Learn → Geochemistry (#atlas-water) compares ideal and Davies calcite equilibria against PHREEQC. Applying a solution replaces the survey sandstone’s salinity and reaction extent. Immediate undo is available in #earth. The field photographs and the synthetic borehole are independent examples.
 
 Run `npm run pages` before `npm run workbook` and `npm run plates`. The PDFs are written to dist/plates. The browser build needs no Python chemistry package. The optional external validation in benchmarks/carbonate.py requires phreeqpy 0.6.0 and the linked USGS database. Details in docs/SCIENTIFIC_VALIDATION.md.
+
+## 1.7 · Магматические породы / Igneous rocks
+
+[Практикум](docs/QAPF.md) открывается по маршруту `#atlas-rocks`. В нём можно разобрать состав крупнозернистой интрузивной породы, проверить неоднозначность и выгрузить CSV. Дополнительная работа к блоку 3. Счётчик 48 основных занятий не меняется.
+
+Open `#atlas-rocks` to classify ordinary coarse-grained plutonic rocks by point counts. Inspect all 27 fields, allocate ambiguous feldspars, change mean An and export CSV. Includes a simplified binary plagioclase formula. Volcanic rocks, special rock groups and bulk oxide analyses are outside the scope. Run `node tests/qap.mjs`, then `npm run pages` and `node tests/rocks.mjs` with Chromium installed.
+
+Сборка комплекта для студента из корня проекта в среде с Python 3 и Chromium по пути /usr/bin/chromium
+
+```sh
+npm run pages && npm run plates && npm run workbook && npm run qapbook
+python3 bundle.py
+```
+
+Архив создаётся рядом с каталогом проекта. Повторный запуск заменяет архив той же версии. После npm run pages пересоберите PDF, поскольку Vite очищает dist.

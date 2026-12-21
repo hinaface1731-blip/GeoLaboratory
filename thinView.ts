@@ -106,7 +106,7 @@ export function thinPage(root: HTMLElement, t: T) {
 <p id="pcResult"></p><div class="petroActions"><button id="pcUndo">↶ ${t("Отменить", "Undo")}</button><button id="pcReset">${t("Заново", "Restart")}</button><button id="pcCsv">↓ CSV</button></div>
 <p class="credits" id="pcSave"></p></section></div>
 <details class="atlasNotes"><summary>${t("Как читать результат?", "How do I read the result?")}</summary><p id="pcNote"></p><p>${t("Точки расположены в центрах 20 равных ячеек XPL. В режиме PPL сверяйте форму и цвет. Из-за небольшого сдвига кадров сетка доступна только в XPL. Кольцо указывает текущую точку. Нижняя граница учитывает только попадания, верхняя включает все неясные и ещё не просмотренные точки. Это диапазон возможных итогов на данной сетке. Для оценки состава породы нужны представительные поля и повторные измерения.", "The points lie at the centres of 20 equal XPL cells. Use PPL to check shape and colour. The grid is XPL-only because the frames may be slightly offset. The ring marks the current point. The lower bound counts hits alone. The upper bound includes all unclear and unread points. These are possible results on this grid. Rock composition requires representative fields and repeated counts.")}</p></details>
-<a href="#atlas-water">${t("Карбонатный цемент и вода", "Carbonate cement and water")} →</a></article>`;
+<a href="#atlas-rocks">${t("Породы","Rocks")} · QAPF →</a> <a href="#atlas-water">${t("Карбонатный цемент и вода", "Carbonate cement and water")} →</a></article>`;
   const get = (id: string) =>
     root.querySelector<HTMLButtonElement>("#pc" + id)!;
   const slides = root.querySelectorAll<HTMLButtonElement>("[data-slide]"),

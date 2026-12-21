@@ -68,3 +68,7 @@ PHREEQC 3.7.3 comparison values were computed independently with the USGS
 phreeqc.dat database and IPhreeqc via phreeqpy 0.6.0. No database or solver
 binary is bundled. Source for constants and versioned reference database
 https://raw.githubusercontent.com/usgs-coupled/phreeqc3/v3.7.3/database/phreeqc.dat
+
+## 1.7
+
+Схема QAP/FAP в rocksView.ts построена программно по координатам полей в qap.ts. Геометрия основана на классификации из BGS RR 99–06, рис. 11–12. Скан, оформление и сторонние графические файлы не включены. Все составы примеров синтетические.

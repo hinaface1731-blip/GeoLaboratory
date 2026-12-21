@@ -1,0 +1,176 @@
+.rocks {
+  overflow-wrap: anywhere;
+}
+.rocks a,
+.rocks summary {
+  color: var(--sea);
+  font-weight: 500;
+  cursor: pointer;
+}
+.rocks h2 {
+  font:
+    500 25px/1.2 "IBM Plex Serif",
+    serif;
+  margin: 0 0 16px;
+}
+.rocks p,
+.rocks details {
+  margin: 14px 0;
+}
+.rockOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0;
+}
+.rocks button {
+  border: 1px solid #80988c;
+  border-radius: 22px;
+  padding: 10px 16px;
+  color: var(--sea);
+  font:
+    500 15px "IBM Plex Sans",
+    sans-serif;
+  background: transparent;
+  cursor: pointer;
+}
+.rocks button[aria-pressed="true"],
+.rocks button:hover,
+#rockCSV {
+  background: var(--sea);
+  color: white;
+}
+.rocks button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.rockDesk,
+.rockNotes {
+  display: grid;
+  grid-template-columns: minmax(245px, 1fr) minmax(0, 1.9fr) minmax(230px, 1fr);
+  gap: clamp(16px, 2vw, 36px);
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+}
+.rockDesk label,
+.rockDesk dl div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding: 5px 0;
+  font-size: 15px;
+}
+.rockDesk b,
+.rockDesk input,
+.rockDesk dd,
+.rockDesk svg {
+  font:
+    500 15px "IBM Plex Mono",
+    monospace;
+}
+.rockDesk label b {
+  color: var(--sea);
+  min-width: 24px;
+}
+.rockDesk input {
+  min-width: 0;
+  width: 85px;
+  margin-left: auto;
+  padding: 7px 3px;
+  text-align: right;
+  background: #fff;
+  border: 1px solid #84968d;
+  border-radius: 5px;
+  color: var(--ink);
+}
+.rockDesk p,
+.rockDesk small,
+.rockDesk figcaption {
+  font-size: 15px;
+  color: #42534f;
+}
+.rockDesk figure {
+  margin: 0;
+  text-align: center;
+  align-self: center;
+  background: #fffcf5;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 15px 3px;
+}
+.rockDesk svg {
+  width: 100%;
+  text-anchor: middle;
+  font-size: 17px;
+}
+.rockDesk dl {
+  margin: 20px 0;
+}
+.rockDesk dd {
+  margin-left: auto;
+  text-align: right;
+}
+.rockDesk dt {
+  flex-shrink: 0;
+}
+.rockName {
+  font:
+    500 clamp(20px, 1.6vw, 27px)/1.35 "IBM Plex Serif",
+    serif;
+  color: var(--sea);
+  margin-bottom: 10px;
+}
+.rockName b {
+  color: var(--rust);
+}
+.rockNotes {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 980px) {
+  .rockDesk {
+    grid-template-columns: 1fr 1.6fr;
+  }
+  .rockDesk section:last-child {
+    grid-column: 1/-1;
+  }
+  .rockDesk dl {
+    max-width: 480px;
+  }
+}
+@media (max-width: 680px) {
+  .rockDesk,
+  .rockNotes {
+    grid-template-columns: 100%;
+    gap: 24px;
+  }
+  .rockOptions button {
+    font-size: 14px;
+    padding: 8px 11px;
+  }
+  .rockDesk figure {
+    margin: 0 -8px;
+  }
+  .rockDesk svg {
+    font-size: 20px;
+  }
+  .rockDesk input {
+    font-size: 16px;
+  }
+}
+.rockSelect {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 22px;
+}
+.rockSelect select {
+  font: inherit;
+  max-width: 100%;
+  border: 1px solid #80988c;
+  border-radius: 6px;
+  padding: 8px;
+  color: var(--ink);
+  background: white;
+}

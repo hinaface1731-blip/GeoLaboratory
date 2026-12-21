@@ -1,4 +1,4 @@
-GeoLab Astra 1.6
+GeoLab Astra 1.7
 
 Распакуйте архив в отдельную папку. В терминале из этой папки выполните python3 serve.py
 В Windows можно использовать py serve.py
@@ -48,3 +48,6 @@ http://127.0.0.1:8765/#atlas-water
 На шлифе выберите XPL для подсчёта и PPL для измерения. В опыте с кальцитом сравните «Воздух» и «Почва». Изменения перейдут на полигон после нажатия «Применить».
 Use XPL for counting and PPL to measure distances. Compare Air and Soil in the calcite experiment. Select Apply to update the survey.
 Тетради / Workbooks · Workbook-ru.pdf, Workbook-en.pdf
+
+Практикум по магматическим породам находится по адресу http://127.0.0.1:8765/#atlas-rocks
+Задания и контрольные расчёты приведены в docs/QAPF.md.

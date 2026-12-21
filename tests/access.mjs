@@ -22,6 +22,7 @@ try {
     "atlas-mix",
     "atlas-water",
     "atlas-thin",
+    "atlas-rocks",
     "home",
     "volume",
     "earth",
