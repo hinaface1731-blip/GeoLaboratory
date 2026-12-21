@@ -1,4 +1,4 @@
-GeoLab Astra 1.0
+GeoLab Astra 1.1
 
 Распакуйте архив в отдельную папку. В терминале из этой папки выполните python3 serve.py
 В Windows можно использовать py serve.py
@@ -13,3 +13,11 @@ Open http://127.0.0.1:8765/#learn and use the language switch in the header.
 Stop the local server with Ctrl+C. External reading links require internet access.
 Worked examples are in examples. See docs/OBSERVATIONS.md for CSV specifications.
 Teaching models only. Export reports and notes before clearing browser data.
+
+3D, поля, поток и трассы / 3D, fields, flow and traces
+http://127.0.0.1:8765/#volume
+↑ JSON → examples/equal-mass.json
+
+ВЭЗ / VES
+http://127.0.0.1:8765/#ves
+Открыть проект / Open project → examples/ves-prior.json

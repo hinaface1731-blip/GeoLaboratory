@@ -95,3 +95,28 @@ for (const sample of references) {
   });
 }
 console.log("Max absolute sensitivity difference", sensitivityError);
+const start = [80, 50, 200, 25, 50],
+  fixed = [80, 15, 200, 25, 50];
+const survey3 = noisy(surveys[2].W, 0.03, 42);
+const inversion = (lambda, prior) =>
+  Array.from(invert(start, "W", survey3, 0.03, lambda, prior));
+assert.deepEqual(inversion(0, start), inversion(0, fixed));
+const withPrior = inversion(100, fixed),
+  linked = inversion(100, start);
+near(withPrior[0].penalty, 100 * Math.log(50 / 15) ** 2, 1e-10);
+assert.equal(linked[0].penalty, 0);
+assert.equal(withPrior[0].misfit, linked[0].misfit);
+assert.ok(withPrior.at(-1).model[1] < linked.at(-1).model[1]);
+for (const [i, s] of withPrior.entries()) {
+  if (i) assert.ok(s.objective < withPrior[i - 1].objective);
+  near(
+    s.penalty,
+    100 * s.model.reduce((sum, x, j) => sum + Math.log(x / fixed[j]) ** 2, 0),
+    1e-10,
+  );
+}
+console.log(
+  "Prior effect on rho2",
+  linked.at(-1).model[1],
+  withPrior.at(-1).model[1],
+);

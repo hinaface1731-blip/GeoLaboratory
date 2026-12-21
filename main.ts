@@ -1,3 +1,4 @@
+import { volumePage } from "./volume";
 import { notebook } from "./notebook";
 import { stopTraverse } from "./profileWidget";
 import { assessment, library } from "./assessment";
@@ -220,7 +221,7 @@ function home(next: number) {
  <div class="resume"><div><small>${t("Науки о Земле", "Earth sciences")} · ${path.count} / ${path.total}</small><h2>${path.name}</h2><p>${t("Расчётное занятие", "Calculation")} · ${path.input} → ${path.output}</p>
  <div class="progress">${t("Электроразведка", "Electrical methods")} · ${done.size} ${t("из 6", "of 6")} <progress value="${done.size}" max="6"></progress></div></div>
  ${terrain()}<a class="primary" href="${path.link}">${path.count ? t("Продолжить", "Continue") : t("Начать курс", "Start course")}${icon("arrow-right")}</a></div>
- <div class="homeLinks"><a href="#learn${idx}">${icon("book-open")} ${t("Электроразведка", "Electrical methods")}</a><a href="#mission-water">${icon("activity")} ${t("Полевые задачи", "Field missions")}</a><a href="#earth">${icon("layers")} ${t("Полигон", "Basin")}</a><a href="#exam-1">${t("Итоговая работа", "Final assessment")} →</a><a href="#library">${t("Библиотека", "Library")} →</a></div>
+ <div class="homeLinks"><a href="#volume">${icon("layers")} ${t("3D-полигон", "3D basin")}</a><a href="#learn${idx}">${icon("book-open")} ${t("Электроразведка", "Electrical methods")}</a><a href="#mission-water">${icon("activity")} ${t("Полевые задачи", "Field missions")}</a><a href="#earth">${icon("layers")} ${t("Полигон", "Basin")}</a><a href="#exam-1">${t("Итоговая работа", "Final assessment")} →</a><a href="#library">${t("Библиотека", "Library")} →</a></div>
  <div class="quick"><div><small><i></i>${t("Быстрый опыт · ВЭЗ", "Quick experiment · VES")}</small><h2>${t("Сколько метров до границы?", "How deep is the interface?")}</h2><p>${t("Сдвиньте границу между слоями. Как изменится кажущееся сопротивление, если верхний проводящий слой станет толще?", "Move the interface. How does apparent resistivity change as the conductive top layer thickens?")}</p>
  <label>${t("Толщина слоя", "Thickness")} h <output id="thickness"></output><input type="range" id="depth" min="10" max="180" step="5" value="100"></label>
  <a href="#lab2" id="transfer">${t("Открыть кривую ВЭЗ", "Open VES curve")} ${icon("arrow-right")}</a></div>
@@ -271,7 +272,9 @@ function render() {
         ? "lab"
         : route.startsWith("atlas")
           ? "atlas"
-          : route;
+          : route === "volume"
+            ? "earth"
+            : route;
   const sections = ["home", "learn", "lab", "atlas", "about", "earth"];
   const title =
     route === "field"
@@ -353,6 +356,11 @@ function render() {
   if (route === "field") {
     main.innerHTML = '<div id="fieldPlate"></div>';
     fieldPlate($("#fieldPlate"), t);
+    icons();
+    return;
+  }
+  if (route === "volume") {
+    volumePage(main, t);
     icons();
     return;
   }

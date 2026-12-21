@@ -106,6 +106,28 @@ await p.evaluate(() => {
   document.querySelector("#run").click();
 });
 assert.equal(await p.isEnabled("#array"), true);
+await p.click("#fixPrior");
+await p.fill('[data-field="1"]', "30");
+await p.locator('[data-field="1"]').press("Tab");
+await p.click("#run");
+await p.waitForFunction(() =>
+  document.querySelector("#status").textContent.includes("Готово"),
+);
+assert.match(await p.innerText("#results"), /Априорная 1/);
+const [pinned] = await Promise.all([
+  p.waitForEvent("download"),
+  p.click("#saveProject"),
+]);
+await p.click("#clear");
+await p.setInputFiles("#openFile", {
+  name: "fixed.json",
+  mimeType: "application/json",
+  buffer: await (
+    await import("node:fs/promises")
+  ).readFile(await pinned.path()),
+});
+await p.waitForSelector("#fixPrior[aria-pressed=true]");
+assert.match(await p.innerText("#results"), /Априорная 1/);
 await p.click("#lang");
 assert.match(await p.innerText("#blind"), /Blind/);
 await p.goto(standalone + "#ves");

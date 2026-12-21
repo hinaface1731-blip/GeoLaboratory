@@ -1,4 +1,4 @@
-# GeoLab · Astra 1.0
+# GeoLab · Astra 1.1
 Учебная версия RU/EN. 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
 
 Bilingual teaching release. 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
@@ -14,6 +14,8 @@ With the offline bundle, run `python3 serve.py` or `py serve.py` on Windows and 
 | #study-scale · #study-svd | Масштаб и разрешение / Map scale and resolution |
 | #exam-42 · #library | Итоговая работа и источники / Assessment and sources |
 | #earth | Связанный разрез и профиль ЭРТ / Basin and ERT traverse |
+| #volume | 3D, поля, скважина, поток и трассы / 3D, fields, well, flow and traces |
+| #ves | Сравнение априорных моделей / Prior sensitivity |
 | #ert · #tem · #seismic | Синтез, импорт, инверсия / Simulation, import and inversion |
 | #mission-water · #mission-ore · #mission-void | Полевые задачи / Field missions |
 | #demo0 | Режим показа / Presentation |
@@ -64,3 +66,9 @@ Rebuild the optional sensitivity benchmarks with SciPy 1.17.0 using `python -B t
 Откройте «Полигон» (#earth). Выберите скважину на профиле. Зафиксируйте модель, измените цементацию, затем подберите смесь воды. Сравните Δg, ВЭЗ и МТ. Кнопка «Открыть JSON» загружает examples/basin-cement.json или examples/basin-equivalence.json вместе с эталоном. Ход опыта приведён в docs/DEMO_SCRIPT.md. Допущения и численные тесты описаны в docs/SCIENTIFIC_VALIDATION.md.
 
 Open Basin (#earth), pin a reference, vary calcite cement and match the fluid mix. Compare 2D gravity with local 1D Wenner and MT predictions. Load examples/basin-equivalence.json for a worked comparison. The VES editor receives an independent copy. The basin accepts synthetic model files only.
+
+## Новые практикумы / New experiments
+
+Откройте `#volume` и загрузите `examples/equal-mass.json` кнопкой ↑ JSON. Две сферы дают одинаковый гравитационный профиль. Сравните магнитный отклик и длину пересечения. В `#ves` откройте `examples/ves-prior.json` для двух инверсий с одинаковым стартом. [Инструкции](docs/COURSE.md) и [снимок экрана](docs/screens/volume1440.webp).
+
+Open `#volume` and import `examples/equal-mass.json` with ↑ JSON. The spheres have equal gravity responses. Compare magnetic anomalies and well intercepts. In `#ves` open `examples/ves-prior.json` to compare two fits from the same start. Electrical solvers only use the central section without the deep source.

@@ -222,7 +222,7 @@ export function earth(root: HTMLElement, t: T) {
     `<label>${fields[k][0]} <output id="out-${k}"></output><input type="range" data-param="${k}" min="${bounds[k][0]}" max="${bounds[k][1]}" step="${bounds[k][2]}" value="${b[k]}"></label>`;
   const group = (keys: Parameter[]) => keys.map(field).join("");
   root.innerHTML = `<section class="wrap earth"><div class="earthHead"><div><small><i></i>${t("Синтетический полигон", "Synthetic field site")}</small><h1>${t("Осадочный бассейн", "Sedimentary basin")}</h1></div>
- <div class="earthActions"><button id="pin">${t("Зафиксировать модель", "Pin model")}</button><button id="resetEarth">${t("Сбросить", "Reset")}</button></div></div>
+ <div class="earthActions"><a href="#volume">${t("3D и карты", "3D and maps")} →</a><button id="pin">${t("Зафиксировать модель", "Pin model")}</button><button id="resetEarth">${t("Сбросить", "Reset")}</button></div></div>
  <div id="pinned"></div>
  <div class="earthGrid"><section class="mapPanel"><div class="stages">${steps.map((n, i) => `<button data-stage="${i}">${i + 1} · ${n}</button>`).join("")}</div>
  <p id="stageNote"></p><div id="basinScene"></div>

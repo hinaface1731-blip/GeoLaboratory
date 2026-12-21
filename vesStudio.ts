@@ -15,6 +15,7 @@ import { surveys } from "./surveys";
 import "./studio.css";
 
 type State = {
+  prior?: Model;
   array: ArrayType;
   blind: boolean;
   model: Model;
@@ -24,7 +25,7 @@ type State = {
   lambda: number;
 };
 type Score = ReturnType<typeof evaluate>;
-type Run = { scores: Score[]; reason: string; lambda: number };
+type Run = { prior: Model; scores: Score[]; reason: string; lambda: number };
 const initial = (): State => ({
   array: "W",
   blind: false,
@@ -43,6 +44,7 @@ function parseState(raw: string): State {
   if (
     v &&
     valid(v.model) &&
+    (v.prior === undefined || valid(v.prior)) &&
     ["W", "S"].includes(v.array) &&
     typeof v.blind === "boolean" &&
     [0, 1, 2].includes(v.task) &&
@@ -53,7 +55,7 @@ function parseState(raw: string): State {
     v.seed <= 9999
   ) {
     const { model, array, blind, task, noise, lambda, seed } = v;
-    return { model, array, blind, task, noise, lambda, seed };
+    return { model, array, blind, task, noise, lambda, seed, prior: v.prior };
   }
   throw RangeError("VES schema");
 }
@@ -88,7 +90,11 @@ function restore(text: string) {
   );
   const history: Run[] = [];
   for (const run of obj.runs) {
-    if (!valid(run?.start) || ![0, 1, 10, 100].includes(run.lambda))
+    if (
+      !valid(run?.start) ||
+      (run.prior !== undefined && !valid(run.prior)) ||
+      ![0, 1, 10, 100].includes(run.lambda)
+    )
       throw RangeError("run");
     const solver = invert(
       run.start,
@@ -96,12 +102,18 @@ function restore(text: string) {
       obs,
       state.noise / 100,
       run.lambda,
+      run.prior,
     );
     const scores: Score[] = [];
     for (;;) {
       const result = solver.next();
       if (result.done) {
-        history.push({ scores, reason: result.value, lambda: run.lambda });
+        history.push({
+          prior: run.prior ?? run.start,
+          scores,
+          reason: result.value,
+          lambda: run.lambda,
+        });
         break;
       }
       scores.push(result.value);
@@ -296,6 +308,7 @@ export function studio(
  <div id="column"></div>
  ${[0, 3, 1, 4, 2].map((i) => `<label class="parameter"><span>${names[i]} · ${i < 3 ? unit : metre}</span><input type="number" required data-field="${i}" min="5" max="${limits[i]}" step="any" value="${model[i]}"><input data-slider="${i}" aria-label="${names[i]} · ${i < 3 ? unit : metre}" type="range" min="5" max="${limits[i]}" value="${model[i]}"></label>`).join("")}
  <div id="invalid" role="alert"></div>
+ ${blind ? `<div class="priorControl"><button id="fixPrior" aria-pressed="${!!s.prior}">${s.prior ? t("Привязать к старту", "Follow start") : t("Зафиксировать априорную модель", "Pin prior model")}</button><p>${s.prior ? t("Априорная модель", "Prior") + " · " + s.prior.slice(0, 3).join(" / ") + " " + unit + " · " + s.prior.slice(3).join(" / ") + " " + metre : t("Априорная модель меняется вместе со стартовой.", "Prior follows the starting model.")}</p></div>` : ""}
  ${blind ? `<button class="primary" id="run">${t("Запустить инверсию", "Run inversion")}</button><button id="reveal">${revealed ? t("Скрыть ответ", "Hide truth") : t("Показать ответ", "Reveal truth")}</button>` : ""}
  </div><div class="plotPane" id="responsePane" tabindex="-1"><div class="topline"><h3>${t("Кажущееся сопротивление", "Apparent resistivity")}</h3><button id="export">↓ CSV</button></div>
  <div id="plot"></div><div role="status" id="status"></div></div></div>
@@ -304,7 +317,7 @@ export function studio(
  <details class="notes"><summary>${t("Как читать эксперимент", "Reading the experiment")}</summary>
  <p>${t("ρ — удельное сопротивление. h — мощность, то есть толщина слоя. Глубина растёт вниз. Третий слой бесконечен. Сравните ρ₂ с соседями. H — минимум, K — максимум, A — рост, Q — спад по глубине.", "ρ denotes resistivity, h layer thickness. Depth increases downwards. Layer 3 is infinite. Compare ρ₂ with its neighbours. H has a minimum, K a maximum, A increases and Q decreases with depth.")}</p>
  <p>${t("Точечные электроды A–M–N–B на поверхности плоских изотропных слоёв. Для Веннера все шаги равны a. Для Шлюмберже MN/AB = 0,1. Разнос не задаёт глубину границы. Цифровой фильтр J₀ Ки (2012), учебный расчёт.", "Point electrodes A–M–N–B over horizontal isotropic layers. Wenner uses equal spacing a. Schlumberger uses MN/AB = 0.1. Spacing is not interface depth. Educational calculation with the Key (2012) J₀ filter.")}</p>
- <p>${t("Синтетические наблюдения получены интегрированием в SciPy с гауссовым шумом в ln ρ. ε = ln(расчёт / наблюдение) / σ. Полоса показывает ±1. RMS = √⟨ε²⟩. Минимизируем Σ ε² + λ Σ ln²(модель / старт). Увеличение λ удерживает модель ближе к старту. Выбор старта влияет и на априорную модель. Низкая ошибка не гарантирует верное строение.", "Synthetic observations from SciPy quadrature with Gaussian noise in ln ρ. ε = ln(predicted / observed) / σ. Shaded band is ±1. RMS = √⟨ε²⟩. We minimize Σ ε² + λ Σ ln²(model / start). Larger λ favours the starting model, which also serves as prior. Low error does not guarantee correct structure.")}</p>
+ <p>${t("Синтетические наблюдения получены интегрированием в SciPy с гауссовым шумом в ln ρ. ε = ln(расчёт / наблюдение) / σ. Полоса показывает ±1. RMS = √⟨ε²⟩. Минимизируем Σ ε² + λ Σ ln²(модель / априорная модель). Зафиксируйте текущее предположение, затем измените старт. При λ = 0 штраф исчезает. Низкая ошибка не гарантирует верное строение.", "Synthetic observations from SciPy quadrature with Gaussian noise in ln ρ. ε = ln(predicted / observed) / σ. Shaded band is ±1. RMS = √⟨ε²⟩. We minimize Σ ε² + λ Σ ln²(model / prior). Pin your assumption, then edit the start. At λ = 0 the penalty vanishes. Low error does not guarantee correct structure.")}</p>
  <p>${t("Попробуйте задачу 3. Меняйте λ и старт, сравнивайте отношение h₂/ρ₂. Два последних решения хранятся до смены данных или перезагрузки.", "Try survey 3. Change λ and the start, compare h₂/ρ₂. The last two fits are kept until a data change or reload.")}</p><a href="https://doi.org/10.1190/geo2011-0237.1">Key (2012) ↗</a></details>
  </section>`;
     root.querySelectorAll<HTMLButtonElement>("[data-jump]").forEach(
@@ -322,10 +335,11 @@ export function studio(
         JSON.stringify(
           {
             format: "geolab-ves/1",
-            version: "0.4.0",
+            version: "1.1.0",
             state: s,
             runs: runs.map((r) => ({
               start: r.scores[0].model,
+              prior: r.prior,
               lambda: r.lambda,
             })),
           },
@@ -353,6 +367,7 @@ export function studio(
         current =
           last &&
           last.lambda === s.lambda &&
+          last.prior.every((v, i) => v === (s.prior ?? s.model)[i]) &&
           last.scores[0].model.every((v, i) => v === s.model[i])
             ? last.scores.at(-1)
             : undefined;
@@ -374,6 +389,7 @@ export function studio(
       if (blind) {
         s.model = (site?.model ?? presets.H).slice();
         s.blind = false;
+        s.prior = undefined;
         change(true);
       }
     };
@@ -448,6 +464,12 @@ export function studio(
           change(name !== "lambda");
         };
       }
+      get("#fixPrior").onclick = () => {
+        if (root.querySelector("input:invalid")) return;
+        s.prior = s.prior ? undefined : s.model.slice();
+        current = undefined;
+        change();
+      };
       get("#reveal").onclick = () => {
         revealed = !revealed;
         draw();
@@ -472,7 +494,7 @@ export function studio(
     const obs = blind ? data() : [],
       sigma = noise / 100;
     const start = blind
-      ? evaluate(model, array, obs, sigma, model, lambda)
+      ? evaluate(model, array, obs, sigma, s.prior ?? model, lambda)
       : undefined;
     const active = current ?? start;
     const pred = active?.pred ?? curve(model, array);
@@ -647,7 +669,7 @@ export function studio(
           blind ? sigma : "",
           blind ? lambda : "",
           ...(active?.model ?? model),
-          ...model,
+          ...(s.prior ?? model),
         ]),
       ]
         .map((row) => row.join(","))
@@ -667,6 +689,14 @@ export function studio(
           r.lambda,
           r.scores[0].rms,
         ]);
+        if (r.prior.some((v, j) => v !== r.scores[0].model[j]))
+          compare.push([
+            t("Априорная", "Prior") + " " + (i + 1),
+            ...r.prior,
+            r.prior[4] / r.prior[1],
+            r.lambda,
+            "—",
+          ]);
         compare.push([
           t("Решение", "Fit") + " " + (i + 1),
           ...z.model,
@@ -720,7 +750,14 @@ export function studio(
   }
   function run() {
     busy = true;
-    const gen = invert(s.model, s.array, data(), s.noise / 100, s.lambda);
+    const gen = invert(
+      s.model,
+      s.array,
+      data(),
+      s.noise / 100,
+      s.lambda,
+      s.prior,
+    );
     const scores: Score[] = [];
     root
       .querySelectorAll<HTMLInputElement>("button:not(#run),input,select")
@@ -739,7 +776,12 @@ export function studio(
       if (res.done) {
         runs = [
           ...runs.slice(-1),
-          { scores, reason: res.value, lambda: s.lambda },
+          {
+            prior: (s.prior ?? s.model).slice(),
+            scores,
+            reason: res.value,
+            lambda: s.lambda,
+          },
         ];
         busy = false;
         cancel = () => {};

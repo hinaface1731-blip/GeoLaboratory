@@ -1,0 +1,274 @@
+.volume .earthHead a {
+  color: var(--sea);
+}
+.vLayout,
+.vMaps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 22px;
+  align-items: start;
+}
+.vPlate,
+.vTools,
+.vMaps article {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.vPlate {
+  background: radial-gradient(ellipse at 38% 30%, #fcfcf6, #e7ece3);
+}
+.volume canvas {
+  width: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+#block {
+  cursor: grab;
+}
+#block:active {
+  cursor: grabbing;
+}
+.vToolbar,
+.vKey,
+.vTabs,
+.vPair,
+.vMaps h3,
+.vCam {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vToolbar,
+.vKey,
+.vCam {
+  padding: 10px 18px;
+  font-size: 15px;
+}
+.vKey {
+  justify-content: center;
+  gap: 8px 18px;
+}
+.vKey i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+.vCam,
+.vPair {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #fff;
+  border-top: 1px solid var(--line);
+  padding: 14px;
+  gap: 16px;
+}
+.vCam label {
+  min-width: 0;
+}
+.volume input {
+  accent-color: var(--sea);
+}
+.volume input[type="range"] {
+  width: 100%;
+  margin: 0;
+  height: 24px;
+  display: block;
+}
+.volume select,
+.volume input[type="number"] {
+  font: inherit;
+  border: 1px solid #c8d5ce;
+  color: var(--ink);
+  border-radius: 5px;
+  background: white;
+  padding: 5px;
+  max-width: 100%;
+}
+.volume input:invalid {
+  border-color: var(--rust);
+}
+.vTools {
+  padding: 16px;
+  font-size: 15px;
+}
+.vPair {
+  grid-template-columns: 1fr 1fr;
+  border: 0;
+  padding: 0;
+}
+.vParam {
+  display: grid;
+  grid-template-columns: auto 78px;
+  align-items: center;
+  gap: 3px 6px;
+  margin-bottom: 8px;
+}
+.vParam[hidden],
+.volume [hidden] {
+  display: none;
+}
+.vParam input[type="range"] {
+  grid-column: 1/-1;
+}
+.vPair .vParam {
+  display: block;
+  min-width: 0;
+}
+.vPair input {
+  width: 100%;
+}
+.vTabs {
+  margin: 6px 0 16px;
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+}
+.vTabs button {
+  border: 0;
+  border-radius: 0;
+  padding: 6px;
+  font-weight: 500;
+}
+.vTabs [aria-pressed="true"] {
+  color: var(--sea);
+  box-shadow: inset 0 -3px var(--sea);
+}
+#shape {
+  width: 100%;
+  margin-bottom: 14px;
+}
+#waterSummary,
+#comparison,
+#vStatus {
+  color: var(--sea);
+}
+.vFiles {
+  margin: 20px 0 36px;
+}
+.vMaps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0;
+}
+.vMaps article {
+  padding: 16px;
+}
+.vMaps button {
+  margin-top: 10px;
+}
+.vMaps output,
+#coords {
+  font:
+    500 15px "IBM Plex Mono",
+    monospace;
+}
+.volume summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.volume details {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 24px;
+}
+@media (max-width: 980px) {
+  .vLayout {
+    grid-template-columns: 100%;
+  }
+  .vTools > div[id^="tab"]:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+  }
+  #shape {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 740px) {
+  .vMaps {
+    grid-template-columns: 100%;
+  }
+  .vCam {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vMaps article,
+  .vToolbar,
+  .vTools {
+    padding: 10px;
+  }
+  .vTools > div[id^="tab"]:not([hidden]) {
+    display: block;
+  }
+  .vTabs button {
+    padding: 4px;
+  }
+  .vKey {
+    font-size: 13px;
+  }
+  .volume .vFiles button {
+    flex: auto;
+  }
+  .volume .earthHead button {
+    padding: 8px;
+  }
+  .vMaps canvas {
+    width: 106%;
+    margin-left: -3%;
+  }
+}
+.acousticControls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+  font-size: 14px;
+  align-items: end;
+}
+.acousticControls input {
+  display: block;
+  width: 100%;
+}
+#acousticLine {
+  min-width: 775px;
+  touch-action: auto;
+  cursor: auto;
+  margin: 14px 0;
+}
+.priorControl {
+  margin: 12px 0;
+}
+.priorControl p {
+  font-size: 14px;
+  color: #42574d;
+}
+.priorControl button[aria-pressed="true"] {
+  border-color: var(--sea);
+  color: var(--sea);
+  background: #edf5ee;
+}
+#hydrograph {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 26px;
+  padding: 20px;
+  background: #f4f6ef;
+  border-radius: 10px;
+}
+#hydrograph svg {
+  width: 100%;
+}
+.volume #quietPair {
+  margin: 8px 0;
+}
+@media (max-width: 800px) {
+  #hydrograph {
+    grid-template-columns: 100%;
+    padding: 12px;
+    gap: 12px;
+  }
+}

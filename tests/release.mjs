@@ -11,7 +11,7 @@ const p = await b.newPage({
 p.setDefaultTimeout(15000);
 const errors = [];
 p.on("pageerror", (e) => errors.push(e.message));
-const url = "http://127.0.0.1:8765/";
+const url = process.env.GEOLAB_RELEASE_URL ?? "http://127.0.0.1:8765/";
 await p.goto(url + "#learn");
 await p.waitForSelector("#findUnit");
 console.log(
@@ -33,6 +33,7 @@ for (const lang of ["ru", "en"]) {
     "exam-33": "#markExam",
     library: ".readingList",
     earth: "#atFault",
+    volume: "#acousticLine",
     "mission-ore": "#acquire",
     ert: "#readings svg",
     lab: ".syllabus",

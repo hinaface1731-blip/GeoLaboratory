@@ -126,10 +126,12 @@ export function* invert(
   data: number[],
   sigma: number,
   lambda: number,
+  prior: Model = start,
 ) {
+  prior = prior.slice();
   start = start.slice();
   data = data.slice();
-  const score = (m: Model) => evaluate(m, array, data, sigma, start, lambda);
+  const score = (m: Model) => evaluate(m, array, data, sigma, prior, lambda);
   let state = score(start),
     damping = 1;
   yield state;
@@ -148,7 +150,7 @@ export function* invert(
       const delta = solve(
         jac.map((col, i) => [
           ...jac.map((c, j) => dot(col, c) + (i === j ? lambda + damping : 0)),
-          -dot(col, residual) - lambda * Math.log(model[i] / start[i]),
+          -dot(col, residual) - lambda * Math.log(model[i] / prior[i]),
         ]),
       );
       const scale = Math.max(1, ...delta.map((x) => Math.abs(x) / 0.8));

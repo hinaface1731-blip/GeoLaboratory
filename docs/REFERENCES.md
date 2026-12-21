@@ -27,3 +27,9 @@
 - [Geostatistics Lessons, J. Deutsch, 2015](https://geostatisticslessons.com/lessons/variogramparameters) — пары, лаги, направления. [H. Markvoort and C. Deutsch, 2024](https://geostatisticslessons.com/lessons/krigingweights) — веса и избыточность. Задача для двух точек выведена для линейной вариограммы.
 - [Penn State GEOG 160](https://courses.ems.psu.edu/geog160/) — картография и привязка. [NIST/SEMATECH](https://www.itl.nist.gov/div898/handbook/) — статистическая справочная литература.
 - [pyGIMLi](https://www.pygimli.org/) 1.6.1, pygimli.physics.ert.simulate — независимые эталоны для блока и разлома. [Geoana](https://geoana.simpeg.xyz/) 0.9.0, geoana.em.tdem.simple_functions.vertical_magnetic_flux_time_deriv_horizontal_loop — аналитический контроль TEM. В рабочем приложении нет зависимости от этих Python-пакетов. Скрипты и численные эталоны в tests.
+
+## 1.1
+- [Geoana 0.9.0](https://pypi.org/project/geoana/0.9.0/) — сверка сферы по гравитационному полю и магнитному потенциалу. Диагностика различий между функциями приведена в SCIENTIFIC_VALIDATION.md.
+- [Geophysics for Practicing Geoscientists, Waves at interfaces](https://gpg.geosci.xyz/content/seismic/waves_at_interfaces.html) — коэффициент отражения в нормальном падении.
+- [Bruges, wavelets.py](https://github.com/agilescientific/bruges/blob/main/bruges/filters/wavelets.py) — сверена нормировка импульса Рикера. Код сторонних решателей не включён в приложение.
+- Wyllie M. R. J., Gregory A. R., Gardner L. W. (1956). Elastic wave velocities in heterogeneous and porous media. https://doi.org/10.1190/1.1438217 — библиографическая ссылка на модель усреднения времени пробега.

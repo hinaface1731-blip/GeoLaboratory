@@ -1,0 +1,77 @@
+{
+  "format": "geolab-world/1",
+  "basin": {
+    "station": 495,
+    "thickness": 64,
+    "fold": 11,
+    "offset": 32,
+    "erosion": 17,
+    "cement": 7,
+    "brine": 25,
+    "reaction": 10,
+    "gradient": 4
+  },
+  "volume": {
+    "line": 200,
+    "seal": 100,
+    "relief": 58,
+    "plunge": 12,
+    "east": 495,
+    "north": 200,
+    "depth": 270,
+    "radius": 75,
+    "contrast": 400,
+    "susceptibility": 52,
+    "field": 50000,
+    "inclination": 61,
+    "declination": 12,
+    "remanence": 65,
+    "remDip": -25,
+    "remAzimuth": -80,
+    "altitude": 10,
+    "separation": 10,
+    "shape": "sphere"
+  },
+  "reference": {
+    "basin": {
+      "station": 495,
+      "thickness": 64,
+      "fold": 11,
+      "offset": 32,
+      "erosion": 17,
+      "cement": 7,
+      "brine": 25,
+      "reaction": 10,
+      "gradient": 4
+    },
+    "volume": {
+      "line": 200,
+      "seal": 100,
+      "relief": 58,
+      "plunge": 12,
+      "east": 495,
+      "north": 200,
+      "depth": 270,
+      "radius": 50,
+      "contrast": 1350,
+      "susceptibility": 52,
+      "field": 50000,
+      "inclination": 61,
+      "declination": 12,
+      "remanence": 65,
+      "remDip": -25,
+      "remAzimuth": -80,
+      "altitude": 10,
+      "separation": 10,
+      "shape": "sphere"
+    }
+  },
+  "acoustic": {
+    "frequency": 35,
+    "cover": 1850,
+    "matrix": 5800,
+    "fluid": 1500,
+    "granite": 5500,
+    "source": 6250
+  }
+}
