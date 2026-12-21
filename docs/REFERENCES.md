@@ -33,3 +33,8 @@
 - [Geophysics for Practicing Geoscientists, Waves at interfaces](https://gpg.geosci.xyz/content/seismic/waves_at_interfaces.html) — коэффициент отражения в нормальном падении.
 - [Bruges, wavelets.py](https://github.com/agilescientific/bruges/blob/main/bruges/filters/wavelets.py) — сверена нормировка импульса Рикера. Код сторонних решателей не включён в приложение.
 - Wyllie M. R. J., Gregory A. R., Gardner L. W. (1956). Elastic wave velocities in heterogeneous and porous media. https://doi.org/10.1190/1.1438217 — библиографическая ссылка на модель усреднения времени пробега.
+
+## 1.3
+- Фотографии песчаника, песка и косой слоистости — постраничная проверка лицензий и атрибуция в ASSET_REGISTER.md.
+- [Archie, 1942. The Electrical Resistivity Log as an Aid in Determining Some Reservoir Characteristics](https://doi.org/10.2118/942054-G) — библиографическая ссылка на эмпирическую модель. В опыте используются заданные коэффициенты.
+- [axe-core](https://github.com/dequelabs/axe-core) — автоматизированная проверка части правил WCAG. Воспроизведение приведено в QA_REPORT.md.

@@ -60,3 +60,17 @@
 
 ### Does the array resolve the deep cylinder?
 Load examples/deep-cylinder.json in #volume. Predict the anomaly sign and peak location. Compare both grids at a = 200 m. Set source resistivity to 850 Ω·m and explain why the magnetic anomaly survives. Repeat at 2000 Ω·m. Restore 50 Ω·m, change brine fraction and repeat. Compare the observed effect to the approximate 1.41 percentage point uncertainty of a ratio near unity for two independent measurements with 1% relative error. Discuss correlated errors and uncertain background.
+
+## Практикум 1.3 • От обнажения до электродов
+
+1. Откройте #specimen. Без разметки найдите место, где заканчивается тёмный слоёк. Проверьте наблюдение кнопкой «Показать разбор». Сформулируйте отдельно наблюдение и гипотезу о размыве. Снимки зёрен, среза и обнажения относятся к разным объектам.
+2. Запишите три опыта при U = 24 В, ρ = 100 Ом·м. Используйте пары L и S в сантиметрах и квадратных сантиметрах (10, 20), (20, 20), (20, 40). Получатся 4.8, 2.4 и 4.8 мА. Объясните, почему одинаковый ток не доказывает одинаковую форму образца. Сохраните CSV до ухода со страницы. Журнал существует только пока открыт опыт.
+3. Перейдите к песчанику полигона. Измените насыщение со 100 до 50 %. Предскажите ток до перемещения ползунка. Затем на полигоне измените долю рассола и повторите измерение при той же геометрии. Какие условия нужны для переноса вывода на реальный керн?
+4. В модели слоистой пачки сравните измерения при долях 0, 50 и 100 %. Объясните предел λ = 1. Приведите пример, когда измерение только в одном направлении вводит в заблуждение.
+5. В #array сравните Веннера, Шлюмберже и дипольную установку. Для исходного примера K = 20π м. При обмене M и N K и ΔU отрицательны. При обмене парами AB и MN ΔU/I сохраняется. Сведите два электрода в одну точку и объясните невозможность расчёта.
+6. В #study-dip и #study-fault задайте 60°. Истинная мощность в первом опыте 30 м. Вертикальная составляющая смещения во втором равна 86.60 м. В отчёте объясните, почему в одном случае используется косинус, а в другом синус.
+
+Самопроверка по 2 балла за каждый из пяти пунктов — наблюдение отдельно от интерпретации, корректные единицы, воспроизводимый CSV, контрольный предельный случай и аргументированная граница применимости. Всего 10 баллов.
+
+### Field to lab
+Use #specimen to separate an observation from an interpretation of scour. Record L and S pairs (10,20), (20,20) and (20,40) at 24 V and 100 Ω·m. Export the log before leaving the page. Halve saturation at fixed pore chemistry, then compare both directions in the laminate at equal fractions. Use #array to reverse potential electrodes and then swap pairs. Explain why apparent resistivity stays fixed. Compare #study-dip and #study-fault at 60°. Allow two points each for observation, units, reproducibility, a limiting case and scope of interpretation.

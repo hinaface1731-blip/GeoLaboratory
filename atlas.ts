@@ -219,7 +219,7 @@ export function atlas(root: HTMLElement, t: Translate, key: string) {
   const factsheet = (s: Specimen) =>
     `<a href="https://www.handbookofmineralogy.org/pdfs/${s.key}.pdf">Handbook of Mineralogy · ${s.name} ↗</a>`;
   root.innerHTML = `<article class="wrap atlas">
- <div class="atlasHead"><div><small><i></i>${t("Минералогия", "Mineralogy")}</small><h1>${t("Атлас минералов", "Mineral atlas")}</h1></div><div class="atlasActions"><button id="identify">${t("Проверить себя", "Test yourself")}</button><button id="contrast">${t("Сравнить образцы", "Compare specimens")} ⇄</button></div></div>
+ <div class="atlasHead"><div><small><i></i>${t("Минералогия", "Mineralogy")}</small><h1>${t("Атлас минералов", "Mineral atlas")}</h1></div><div class="atlasActions"><a href="#specimen">${t("Песчаник под лупой","Explore sandstone")} →</a><button id="identify">${t("Проверить себя", "Test yourself")}</button><button id="contrast">${t("Сравнить образцы", "Compare specimens")} ⇄</button></div></div>
  <div class="mineralTabs">${items.map((s) => `<a href="#atlas-${s.key}" ${s === current ? 'aria-current="page"' : ""}>${s.name}</a>`).join("")}</div>
  <section class="specimen">
  <figure><button class="photo" aria-label="${t("Увеличить", "Enlarge")} · ${current.name}">${picture(current)}<span>＋</span></button><figcaption><b>${current.place}</b><span>${current.size} ${cm}</span></figcaption><div class="credits">${credit(current)}</div></figure>

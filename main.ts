@@ -1,3 +1,5 @@
+import { arrayPage } from "./arrayView";
+import { specimenPage, circuit } from "./specimenView";
 import { stopDeep } from "./deepPanel";
 import { volumePage } from "./volume";
 import { notebook } from "./notebook";
@@ -270,7 +272,16 @@ function render() {
         route.startsWith("mission-") ||
         route.startsWith("study-")
       ? "learn"
-      : ["field", "ves", "ves-basin", "ert", "tem", "seismic"].includes(route)
+      : [
+            "array",
+            "specimen",
+            "field",
+            "ves",
+            "ves-basin",
+            "ert",
+            "tem",
+            "seismic",
+          ].includes(route)
         ? "lab"
         : route.startsWith("atlas")
           ? "atlas"
@@ -289,7 +300,7 @@ function render() {
             t("Науки о Земле", "Earth science"));
   document.title = title + " · GeoLab";
   $("header").innerHTML =
-    `<div class="wrap bar"><a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#194d44" d="M1 10L18 2L35 10L18 18ZM1 15L18 23L35 15V20L18 28L1 20Z"/><path fill="#b95735" d="M1 24L18 32L35 24V28L18 36L1 28Z"/></svg>GeoLab</a><nav>${sections.map((v, i) => `<a ${active === v ? 'aria-current="page" class="active"' : ""} href="#${v}">${tabs[i]}</a>`).join("")}</nav><button id="lang" aria-label="${t("Переключить на английский", "Switch to Russian")}">${icon("globe")}${en ? "EN" : "RU"}</button><a class="mode" href="${demo ? "#home" : "#demo0"}">${icon("monitor")}${demo ? t("Выход", "Exit") : t("Демо", "Demo")}</a></div>`;
+    `<div class="wrap bar"><a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#194d44" d="M1 10L18 2L35 10L18 18ZM1 15L18 23L35 15V20L18 28L1 20Z"/><path fill="#b95735" d="M1 24L18 32L35 24V28L18 36L1 28Z"/></svg>GeoLab</a><nav>${sections.map((v, i) => `<a ${active === v ? 'aria-current="page" class="active"' : ""} href="#${v}">${tabs[i]}</a>`).join("")}</nav><button id="lang" aria-label="${t("RU · Переключить на английский", "EN · Switch to Russian")}">${icon("globe")}${en ? "EN" : "RU"}</button><a class="mode" href="${demo ? "#home" : "#demo0"}">${icon("monitor")}${demo ? t("Выход", "Exit") : t("Демо", "Demo")}</a></div>`;
   if (demo && document.fullscreenEnabled) {
     const full = document.createElement("button");
     full.id = "fullDemo";
@@ -353,6 +364,16 @@ function render() {
   if (route === "atlas" || route.startsWith("atlas-")) {
     atlas(main, t, route.slice(6));
     icons();
+    return;
+  }
+  if (route === "array") {
+    arrayPage(main, t);
+    document.title = t("Четыре электрода", "Four electrodes") + " · GeoLab";
+    return;
+  }
+  if (route === "specimen") {
+    specimenPage(main, t);
+    document.title = t("Керн", "Core plug") + " · GeoLab";
     return;
   }
   if (route === "field") {
@@ -510,6 +531,7 @@ function compute(v: number[]) {
     Array.from({ length: n }, (_, i) => fn(i));
   if (step === 0) {
     const { i, p } = ohm(a, b);
+    $("#wiring").innerHTML = circuit(a, b, t);
     result = `I = ${fmt(i)} ${amp} · P = ${fmt(p)} ${t("Вт", "W")}`;
     cols = ["U · " + volt, "I · " + amp];
     rows = series(5, (i) => [(a * i) / 4, (a * i) / 4 / b]);
@@ -605,7 +627,7 @@ function lesson(kind: string) {
     if (Number.isInteger(h) && h >= 10 && h <= 180) vals = [20, h, 300];
     sessionStorage.removeItem("vesPreview");
   }
-  main.innerHTML = `<section class="wrap work"><a href="#${lab ? "lab" : "learn"}">${icon("arrow-left")} ${lab ? t("Лаборатории", "Labs") : t("Программа курса", "Course outline")}</a><h2>${step + 1} / 6 · ${name}</h2><p>${desc}</p>${step === 1 ? `<a class="moreVES" href="#field">${t("Исследовать поле зондом", "Explore with a probe")} →</a>` : ""}${step === 2 ? `<a class="moreVES" href="#ves">${t("Перейти к трём слоям и инверсии", "Open three-layer inversion")} →</a>` : ""}<div class="bench"><aside>${miniature(step)}<h3>${formula}</h3>${step === 4 && lab ? `<button id="layers">${three ? t("Вернуться к двум слоям", "Use two layers") : t("Добавить третий слой", "Try three layers")}</button><p class="muted">${three ? t("Три слоя · нижний бесконечен", "Three layers · infinite basement") : t("Два слоя · нижний бесконечен", "Two layers · infinite basement")}</p>` : ""}${params.map(([label, min, max], i) => `<label>${label}<output>${vals[i]}</output><input type="range" min="${min}" max="${max}" value="${vals[i]}"></label>`).join("")}${step === 5 ? `<button id="band">${wide ? t("Убрать", "Remove") : t("Добавить", "Add")} 100–10 000 ${t("Гц", "Hz")}</button><button id="truth">${reveal ? t("Скрыть", "Hide") : t("Показать", "Show")} ${t("модель", "model")}</button>` : ""}<div class="actions"><button id="reset">${icon("rotate-ccw")}${t("Сброс", "Reset")}</button><button id="csv">${icon("download")} CSV</button></div></aside><div id="output"></div></div><div class="quiz"><h3>${q}</h3>${[t("Увеличится", "Increase"), t("Уменьшится", "Decrease"), t("Не изменится", "Stay constant")].map((s, i) => `<button data-answer="${i}">${s}</button>`).join("")}<p role="status"></p><details><summary>${t("Объяснение и ограничения", "Explanation and limits")}</summary><p>${explain}</p><a href="#about">${t("Источники", "References")} ↗</a></details></div><a class="primary" href="#${step === 5 ? "home" : kind + (step + 1)}">${step === 5 ? t("На главную", "Home") : t("Далее", "Next")}${icon("arrow-right")}</a></section>`;
+  main.innerHTML = `<section class="wrap work"><a href="#${lab ? "lab" : "learn"}">${icon("arrow-left")} ${lab ? t("Лаборатории", "Labs") : t("Программа курса", "Course outline")}</a><h2>${step + 1} / 6 · ${name}</h2><p>${desc}</p>${step === 0 && !demo ? `<a class="moreVES" href="#specimen">${t("От обнажения до керна · опыт с породой", "From outcrop to core · rock experiment")} →</a>` : ""}${step === 1 ? `<a class="moreVES" href="#array">${t("Расставить электроды", "Place electrodes")} →</a> <a class="moreVES" href="#field">${t("Исследовать поле зондом", "Explore with a probe")} →</a>` : ""}${step === 2 ? `<a class="moreVES" href="#ves">${t("Перейти к трём слоям и инверсии", "Open three-layer inversion")} →</a>` : ""}<div class="bench"><aside>${step === 0 ? '<div id="wiring"></div>' : miniature(step)}<h3>${formula}</h3>${step === 4 && lab ? `<button id="layers">${three ? t("Вернуться к двум слоям", "Use two layers") : t("Добавить третий слой", "Try three layers")}</button><p class="muted">${three ? t("Три слоя · нижний бесконечен", "Three layers · infinite basement") : t("Два слоя · нижний бесконечен", "Two layers · infinite basement")}</p>` : ""}${params.map(([label, min, max], i) => `<label>${label}<output>${vals[i]}</output><input type="range" min="${min}" max="${max}" value="${vals[i]}"></label>`).join("")}${step === 5 ? `<button id="band">${wide ? t("Убрать", "Remove") : t("Добавить", "Add")} 100–10 000 ${t("Гц", "Hz")}</button><button id="truth">${reveal ? t("Скрыть", "Hide") : t("Показать", "Show")} ${t("модель", "model")}</button>` : ""}<div class="actions"><button id="reset">${icon("rotate-ccw")}${t("Сброс", "Reset")}</button><button id="csv">${icon("download")} CSV</button></div></aside><div id="output"></div></div><div class="quiz"><h3>${q}</h3>${[t("Увеличится", "Increase"), t("Уменьшится", "Decrease"), t("Не изменится", "Stay constant")].map((s, i) => `<button data-answer="${i}">${s}</button>`).join("")}<p role="status"></p><details><summary>${t("Объяснение и ограничения", "Explanation and limits")}</summary><p>${explain}</p><a href="#about">${t("Источники", "References")} ↗</a></details></div><a class="primary" href="#${step === 5 ? "home" : kind + (step + 1)}">${step === 5 ? t("На главную", "Home") : t("Далее", "Next")}${icon("arrow-right")}</a></section>`;
   if (step === 4 && lab)
     $("#layers").onclick = () => {
       localStorage.mtLayers = three ? "2" : "3";

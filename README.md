@@ -1,4 +1,4 @@
-# GeoLab · Astra 1.2
+# GeoLab · Astra 1.3
 Учебная версия RU/EN. 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
 
 Bilingual teaching release. 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
@@ -80,3 +80,11 @@ Load examples/deep-cylinder.json in #volume, then select Compute ERT. The 600 m 
 
 ### GitHub Pages
 Run `npm run pages` followed by `npm run test:pages`. Publish only the contents of dist/pages. Branch gh-pages contains index.html, licenses.txt and .nojekyll. Select Settings → Pages → Deploy from a branch → gh-pages → / (root). Check plan eligibility for a private repository. Keep source visibility unchanged. Browser data is local to the origin and will not automatically transfer between localhost and GitHub Pages.
+
+## 1.3 · Иллюстрированный практикум / Illustrated practical
+
+В #lab0 соберите показания виртуальной цепи. В #specimen переключайте снимки обнажения, песка и среза. Нажмите «Показать разбор» и проверьте свои наблюдения. Измерьте сопротивление модельного керна, сохраните CSV до перехода на другую страницу. В #array поменяйте местами M и N и сравните с обменом AB и MN. Перемещайте ползунок в #study-fault или #study-dip, чтобы сопоставить геометрию, формулу и график. Ссылки на внешние источники требуют сети, иллюстрации работают локально.
+
+Start with the virtual circuit at #lab0. At #specimen select a photograph and reveal the interpretation. Record plug measurements and export CSV before leaving. At #array swap M and N, then exchange pairs. At #study-fault or #study-dip compare the changing diagram, equation and plot. The images run offline. External references require network access.
+
+Run `npm run pages` before `npm run test:access` for the axe-core audit. Results cover a sample of screens and WCAG checks. Manual accessibility evaluation is still needed. See [assets](docs/ASSET_REGISTER.md), [examples](docs/COURSE.md) and [QA rubric](docs/QA_REPORT.md).

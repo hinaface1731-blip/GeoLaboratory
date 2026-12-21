@@ -276,3 +276,24 @@
     overflow-wrap: anywhere;
   }
 }
+.studySketch {
+  margin: 0 0 16px;
+}
+.studySketch svg {
+  display: block;
+  width: 100%;
+  max-width: 470px;
+  margin: auto;
+  background: #faf8ef;
+  border-radius: 6px;
+  overflow: hidden;
+  font:
+    500 17px "IBM Plex Sans",
+    sans-serif;
+}
+.studySketch figcaption {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #415950;
+  margin: 10px 0;
+}

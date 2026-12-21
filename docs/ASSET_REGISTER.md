@@ -15,3 +15,15 @@
 - [public/minerals/Magnetite-118736.jpg](https://commons.wikimedia.org/wiki/File:Magnetite-118736.jpg)
 - [public/minerals/Pyrite-200582.jpg](https://commons.wikimedia.org/wiki/File:Pyrite-200582.jpg)
 - [public/minerals/Quartz-221141.jpg](https://commons.wikimedia.org/wiki/File:Quartz-221141.jpg)
+
+## 1.3 · Песчаник
+
+Проверка 2026-12-21 по системной дате среды. На каждой странице Commons прочитаны сведения об авторе и основания свободного использования. Все файлы включены локально. Подписи и учебные линии накладываются отдельно. Образцы сняты в разных местах, их связь в уроке иллюстративная. Фотографии не служат источником численных свойств породы.
+
+|Путь и источник|Автор|Статус и коммерческое использование|Обработка|
+|---|---|---|---|
+|[public/sandstone/outcrop.jpg](https://commons.wikimedia.org/wiki/File:Logan_Formation_Cross_Bedding_Scour.jpg)|Mark A. Wilson, Wilson44691, 28.04.2007|PD-self, автор передал работу в общественное достояние, коммерческое использование разрешено|Версия шириной 1280 px с сервера миниатюр Commons без дополнительного изменения|
+|[public/sandstone/grains.jpg](https://commons.wikimedia.org/wiki/File:CoralPinkSandDunesSand.JPG)|Mark A. Wilson, Wilson44691, 24.07.2008|PD-self, коммерческое использование разрешено|Оригинал 1500 × 1125, сохранена масштабная линейка|
+|[public/sandstone/slab.jpg](https://commons.wikimedia.org/wiki/File:USDA_Mineral_Sandstone_93c3955.jpg)|Ken Hammond, USDA, 93cs3955|PD-USGov-USDA, работа федерального ведомства в общественном достоянии США, коммерческое использование в США разрешено|Оригинал 640 × 436, без эмблемы или заявления об одобрении ведомством|
+
+Программные схемы studySketch.ts, specimenView.ts, arrayView.ts разработаны для GeoLab. Графика отрисовывается из текущих параметров. Уведомления для встроенных фотографий есть в THIRD_PARTY_NOTICES, заголовок источника на странице образца ведёт на Commons. axe-core 4.14.1 (MPL-2.0) применяется только при тестировании, в браузерную сборку не входит.

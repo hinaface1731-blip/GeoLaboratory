@@ -1,3 +1,4 @@
+import { sketch } from "./studySketch";
 import {
   topics,
   chapters,
@@ -125,7 +126,7 @@ export function catalogue(
  <div class="studyMeter">${r.count + done} / ${topics.length + 6} ${t("занятий", "lessons")} <progress value="${r.count + done}" max="${topics.length + 6}"></progress></div>
  <a href="${r.link}" class="primary">${pending.length ? t("Повторить", "Review") : r.count ? t("Продолжить", "Continue") : t("Начать", "Start")} · ${r.name} →</a></div>${terrain}</div></section>
  <section class="wrap courseList"><div class="heading"><h2>${t("Карта курса", "Course map")}</h2><input type="search" id="findUnit" aria-label="${t("Поиск занятий", "Search lessons")}" placeholder="${t("Тема или термин", "Topic or term")}"></div>
- <div class="courseTools"><button id="review">${t("К повторению", "Due for review")} · ${pending.length}</button><a href="#learn0">${t("Электроразведка", "Electrical methods")} →</a><a href="#mission-water">${t("Полевые задачи", "Field missions")} →</a><a href="#exam-1">${t("Итоговая работа", "Final assessment")} →</a><a href="#library">${t("Библиотека", "Library")} →</a><button id="transcript">↓ ${t("Результаты", "Results")} CSV</button></div>
+ <div class="courseTools"><a href="#specimen">${t("Песчаник под лупой", "Explore sandstone")} →</a><button id="review">${t("К повторению", "Due for review")} · ${pending.length}</button><a href="#learn0">${t("Электроразведка", "Electrical methods")} →</a><a href="#mission-water">${t("Полевые задачи", "Field missions")} →</a><a href="#exam-1">${t("Итоговая работа", "Final assessment")} →</a><a href="#library">${t("Библиотека", "Library")} →</a><button id="transcript">↓ ${t("Результаты", "Results")} CSV</button></div>
  <p class="subtle">${t("Выбирайте любой раздел. Повторение назначается через 1, 3, 7 и затем каждые 14 дней. Прогресс хранится в этом браузере.", "Choose any chapter. Reviews are due after 1, 3, 7 and then every 14 days. Progress stays in this browser.")}</p>
  ${chapters.map((c, i) => `<section class="chapter"><div><small>${num(i + 1)} · ${t("Раздел", "Chapter")}</small><h3>${tr(c)}</h3><span>${block(i).filter((d) => h[d.id]?.passed).length} / 6</span><a class="chapterLink" href="#chapter-${i + 1}">${t("Разбор и записи", "Case study and notes")} →</a></div><div>${list(i)}</div></section>`).join("")}
  <section id="electrical"><div class="heading"><h2>${t("Электроразведка", "Electrical methods")}</h2><div class="progress">${done} ${t("из 6 пройдено", "of 6 completed")}</div></div>${classic}</section>
@@ -248,7 +249,11 @@ export function study(main: HTMLElement, t: T, slug: string) {
     dipole: ["mission-ore", t("Рудная линза", "Ore target")],
     sphere: ["mission-void", t("Карстовая полость", "Karst cavity")],
     bayes: ["mission-water", t("Вода в песчанике", "Aquifer")],
-    archie: ["earth", t("Петрофизика", "Petrophysics")],
+    archie: ["specimen", t("Опыты с керном", "Plug experiments")],
+    beds: ["specimen", t("Слоистость", "Bedding")],
+    pores: ["specimen", t("Поровое пространство", "Pore space")],
+    erosion: ["specimen", t("Следы размыва", "Scour marks")],
+    grains: ["atlas-magnetite", t("Магнетит", "Magnetite")],
     darcy: ["earth", t("Гидрогеология", "Hydrogeology")],
     salt: ["earth", t("Смешение растворов", "Fluid mixing")],
     joint: ["mission-water", t("Гипотезы", "Hypotheses")],
@@ -290,7 +295,7 @@ export function study(main: HTMLElement, t: T, slug: string) {
  </section>
  <section class="studyPlot"><div class="plotLegend"><span>○ ${t("Пример", "Example")}</span><span>● ${t("Замер", "Reading")}</span></div><div id="studyCurve"></div>
  <div class="measure"><span>${tr(d.y)}</span><b id="studyRead"></b></div>
- <label>${tr(d.x)} <output id="studyValue"></output><input type="range" id="sweep" min="${d.lo}" max="${d.hi}" value="${ex.example}"></label>
+ <div id="studyScene"></div><label>${tr(d.x)} <output id="studyValue"></output><input type="range" id="sweep" min="${d.lo}" max="${d.hi}" value="${ex.example}"></label>
  <div class="studyActions"><button id="studyReset">${t("К примеру", "Reset")}</button><button id="studyExport">↓ CSV</button></div></section></div>
  <section class="studyGrid testArea"><div><small>03 · ${t("Самопроверка", "Self-check")}</small><h2>${independent} · ${seed}</h2>
  <p>${t("Рассчитайте самостоятельно", "Calculate independently")} · ${tr(d.x)} = <b>${ex.task}</b></p>
@@ -308,6 +313,7 @@ export function study(main: HTMLElement, t: T, slug: string) {
     const x = slider.valueAsNumber;
     get("studyRead").textContent = f(d.calc(x));
     get("studyValue").textContent = String(x);
+    get("studyScene").innerHTML = sketch(d.id, x, d.calc(x), t);
     get("studyCurve").innerHTML = curve(d, x, ex.example, t);
   }
   slider.oninput = draw;

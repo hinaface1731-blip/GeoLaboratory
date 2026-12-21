@@ -1,4 +1,4 @@
-GeoLab Astra 1.2
+GeoLab Astra 1.3
 
 Распакуйте архив в отдельную папку. В терминале из этой папки выполните python3 serve.py
 В Windows можно использовать py serve.py
@@ -25,3 +25,8 @@ http://127.0.0.1:8765/#ves
 1.2 · Глубинный профиль / Deep ERT
 http://127.0.0.1:8765/#volume
 ↑ JSON → examples/deep-cylinder.json → Рассчитать ЭРТ / Compute ERT
+
+1.3 · От обнажения до керна / From outcrop to core
+http://127.0.0.1:8765/#specimen
+http://127.0.0.1:8765/#array
+http://127.0.0.1:8765/#study-fault

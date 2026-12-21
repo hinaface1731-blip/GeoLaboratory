@@ -1,20 +1,21 @@
 {
   "name": "geolab",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "",
   "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "node tests/core.mjs && node tests/ves.mjs && node tests/basin.mjs && node tests/curriculum.mjs && node tests/expeditions.mjs && node tests/forward.mjs && node tests/observations.mjs && node tests/traverse.mjs && node tests/spatial.mjs && node tests/acoustic.mjs && node tests/deep.mjs",
+    "test": "node tests/core.mjs && node tests/ves.mjs && node tests/basin.mjs && node tests/curriculum.mjs && node tests/expeditions.mjs && node tests/forward.mjs && node tests/observations.mjs && node tests/traverse.mjs && node tests/spatial.mjs && node tests/acoustic.mjs && node tests/deep.mjs && node tests/specimen.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "lint": "eslint *.ts",
-    "e2e": "node tests/notebook.mjs && node tests/assessment.mjs && node tests/course.mjs && node tests/missions.mjs && node tests/advanced.mjs && node tests/earth.mjs && node tests/explore.mjs && node tests/studio.mjs && node tests/ui.mjs && node tests/volume.mjs && node tests/projects.mjs",
+    "e2e": "node tests/notebook.mjs && node tests/assessment.mjs && node tests/course.mjs && node tests/missions.mjs && node tests/advanced.mjs && node tests/earth.mjs && node tests/explore.mjs && node tests/studio.mjs && node tests/ui.mjs && node tests/volume.mjs && node tests/projects.mjs && node tests/illustrations.mjs && node tests/sketches.mjs",
     "test:launcher": "node tests/launcher.mjs",
     "pages": "npm run build && python3 offline.py && python3 pages.py",
-    "test:pages": "node tests/pages.mjs"
+    "test:pages": "node tests/pages.mjs",
+    "test:access": "node tests/access.mjs"
   },
   "keywords": [],
   "author": "",
@@ -33,6 +34,7 @@
     "vite": "^8.4.4"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "prettier": "^3.10.3"
   }
 }
