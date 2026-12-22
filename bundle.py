@@ -1,4 +1,4 @@
-"""Build the student distribution after pages, plates, workbook, qapbook and foundations."""
+"""Build the student distribution after pages, plates, workbook, qapbook, foundations and historybook."""
 import json
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -24,12 +24,13 @@ for pattern in (
             files[path.relative_to(root).as_posix()] = path
 
 for lang in ("ru", "en"):
-    for prefix in ("GeoLab", "Workbook", "GeoLab-QAPF", "Foundations"):
+    for prefix in ("GeoLab", "Workbook", "GeoLab-QAPF", "Foundations", "History"):
         name = f"{prefix}-{lang}.pdf"
         files[name] = root / "dist" / "plates" / name
-preview = root / "dist" / "GeoLab-motion-ru.mp4"
-if preview.is_file():
-    files[preview.name] = preview
+for video in ("GeoLab-motion-ru.mp4", "GeoLab-history-ru.mp4"):
+    preview = root / "dist" / video
+    if preview.is_file():
+        files[preview.name] = preview
 for path in files.values():
     if not path.is_file() or not path.stat().st_size:
         raise FileNotFoundError(path)

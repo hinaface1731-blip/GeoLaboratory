@@ -1,4 +1,4 @@
-# GeoLab · Astra 1.9
+# GeoLab · Astra 1.10
 Учебная версия RU/EN. 24 вводных опыта, 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
 
 Bilingual teaching release. 24 introductory experiments, 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
@@ -13,6 +13,7 @@ With the offline bundle, run `python3 serve.py` or `py serve.py` on Windows and 
 | #learn · #chapter-1 … #chapter-8 | Карта, разборы, конспект / Map, cases and notes |
 | #study-scale · #study-svd | Масштаб и разрешение / Map scale and resolution |
 | #exam-42 · #library | Итоговая работа и источники / Assessment and sources |
+| #history | Складка, разлом, размыв и скважины / Folding, faulting, erosion and wells |
 | #earth | Связанный разрез и профиль ЭРТ / Basin and ERT traverse |
 | #volume | 3D, поля, скважина, поток и трассы / 3D, fields, well, flow and traces |
 | #ves | Сравнение априорных моделей / Prior sensitivity |
@@ -148,3 +149,11 @@ node tests/coursePreview.mjs
 ```
 
 The optional PDF check requires pdftotext from Poppler. The 32-second Russian preview requires FFmpeg with librsvg and libx264. Its output is dist/GeoLab-motion-ru.mp4. Neither tool is needed to study. The release includes the original diagrams and textbook references. Local study copies of external books stay outside the Git repository.
+
+## 1.10 · История разреза / Basin history
+
+Откройте «Главная» → «История разреза» или `#history`. Переключите порядок деформаций и сравните подошву. Проверьте долю размытого пласта в скважинах E 275 и E 500. Изменения геометрии и положения скважины применяются к общему полигону. Если хотите вернуться к прежней модели, нажмите «Вернуть исходные значения» до выхода со страницы. [Практикум](docs/HISTORY.md) и History-ru.pdf содержат расчёт на стандартном примере.
+
+Open Home → Basin history or `#history`. Compare both deformation sequences and drill at E 275 and E 500. Edits affect the shared basin. Use Restore initial values before leaving the page to roll back. History-en.pdf contains the default two-well worksheet and solution. The animation uses relative stages and cannot date the hiatus.
+
+After `npm run pages`, run `node tests/history.mjs`, `node tests/historyUI.mjs` and `npm run historybook`. The two printouts require Chromium and pdftotext. Optional `node tests/historyPreview.mjs` renders the 20 s Russian clip with FFmpeg (librsvg and libx264). Run the print and video scripts after the last Vite build, which replaces dist.

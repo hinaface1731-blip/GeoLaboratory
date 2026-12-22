@@ -1,0 +1,400 @@
+.hist {
+  padding-top: 26px;
+}
+.hist h1 {
+  margin-bottom: 0;
+}
+.hist .earthActions a,
+.hist details a {
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hist .earthActions {
+  gap: 20px;
+}
+.histBoard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 302px;
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+}
+.histView,
+.histSettings {
+  padding: 22px 26px;
+}
+.histSettings {
+  background: var(--paper);
+}
+.histSettings h3 {
+  margin-bottom: 18px;
+}
+.histSettings label {
+  display: block;
+  margin: 10px 0 1px;
+}
+.histSettings output {
+  font-size: 14px;
+}
+.histSettings input {
+  margin: 0 0 9px;
+}
+.histSettings button {
+  width: 100%;
+  justify-content: center;
+  margin: 10px 0 0;
+}
+.histSettings p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+.histHeader,
+.histLegend,
+.histTime,
+.histStops,
+.histChoice,
+#histQuestions section > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.histHeader {
+  justify-content: space-between;
+}
+.histHeader span {
+  font-size: 14px;
+  color: #425a54;
+}
+.histHeader h2 {
+  margin: 0;
+  font: 500 clamp(20px, 2vw, 27px) "IBM Plex Sans";
+}
+.histPlot svg {
+  width: 100%;
+  display: block;
+  cursor: crosshair;
+  font: 19px "IBM Plex Mono";
+  fill: #28463f;
+  margin: 6px 0;
+}
+.histLegend {
+  gap: 6px 20px;
+  justify-content: center;
+  font-size: 14px;
+}
+.histLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.histLegend span:before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: #365853;
+}
+.histLegend span:nth-child(2):before {
+  background: #9ac9bb;
+}
+.histLegend span:nth-child(3):before {
+  background: #d7b180;
+}
+.histLegend span:last-child:before {
+  height: 3px;
+  background: #933718;
+}
+.histTime {
+  flex-wrap: nowrap;
+  margin: 18px 0 10px;
+  gap: 20px;
+}
+.histTime input {
+  min-width: 0;
+}
+.hist #histPlay,
+.hist [aria-pressed="true"] {
+  background: var(--sea);
+  color: white;
+  border-color: var(--sea);
+}
+.hist #histPlay {
+  min-width: 112px;
+  justify-content: center;
+}
+.hist #histPlay:hover,
+.hist [aria-pressed="true"]:hover {
+  background: #163b35;
+}
+.histStops {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+.histStops button {
+  padding: 8px 4px;
+  justify-content: center;
+  font-size: 14px;
+}
+.hist #histNote {
+  margin: 14px 0 0;
+  min-height: 3.1em;
+}
+.histStats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: #193e37;
+  color: #d9ede5;
+  border-radius: 0 0 14px 14px;
+  padding: 20px 0;
+  row-gap: 20px;
+}
+.histStats > div {
+  padding: 0 20px;
+  font-size: 14px;
+  border-left: 1px solid #45655e;
+}
+.histStats > div:first-child {
+  border: 0;
+}
+.histStats b {
+  display: block;
+  font: 500 19px "IBM Plex Mono";
+  color: white;
+  margin-top: 3px;
+}
+.histStats > div:last-child b {
+  color: #ffd3ac;
+}
+.histPair,
+#histQuestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin: 36px 0;
+}
+.histPair section + section {
+  padding-left: 32px;
+  border-left: 1px solid var(--line);
+}
+#histBudget strong {
+  color: var(--rust);
+  font: 500 23px "IBM Plex Mono";
+}
+#histLocal {
+  margin-top: 12px;
+  color: var(--rust);
+  font: 500 19px "IBM Plex Mono";
+}
+#histLocal > div,
+#histBudget > div {
+  border-radius: 4px;
+  background: #87c4b2;
+  overflow: hidden;
+  height: 14px;
+  margin: 12px 0;
+}
+#histLocal i,
+#histBudget i {
+  display: block;
+  height: 100%;
+  background: #a34427;
+}
+.histToday {
+  background: #edf4ee;
+  border-radius: 12px;
+  padding: 20px 28px;
+  margin-bottom: 38px;
+}
+.histToday h2 {
+  margin: 0;
+}
+#histQuestions {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 20px 0;
+}
+#histQuestions section {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#histQuestions h3 {
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+#histQuestions p:empty {
+  margin: 0;
+}
+.hist details {
+  margin-top: 20px;
+}
+.hist summary {
+  cursor: pointer;
+  color: var(--sea);
+  font-weight: 600;
+}
+@media (max-width: 1120px) {
+  .histBoard {
+    grid-template-columns: minmax(0, 1fr) 268px;
+  }
+  .histView,
+  .histSettings {
+    padding: 18px;
+  }
+  .histStops {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .histStats > div {
+    padding: 0 12px;
+  }
+  .histStats b {
+    font-size: 16px;
+  }
+}
+@media (max-width: 900px) {
+  .histBoard {
+    grid-template-columns: 1fr;
+  }
+  .histStats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .histPair,
+  #histQuestions {
+    grid-template-columns: 1fr;
+  }
+  .histPair section + section {
+    border: 0;
+    padding: 0;
+  }
+  .histSettings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 20px;
+  }
+  .histSettings h3 {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .histSettings input,
+  .histSettings label {
+    margin: 6px 0;
+  }
+}
+@media (max-width: 570px) {
+  .histSettings {
+    display: block;
+  }
+  .histHeader span {
+    font-size: 13px;
+  }
+  .histView {
+    padding: 15px 10px;
+  }
+  .histPlot svg {
+    font-size: 26px;
+  }
+  .histStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .histStats b {
+    font-size: 16px;
+  }
+  .histLegend {
+    font-size: 13px;
+    gap: 5px 12px;
+  }
+  .hist .earthActions {
+    gap: 12px;
+  }
+  .histStops button {
+    font-size: 13px;
+  }
+  .histToday {
+    padding: 18px;
+  }
+  .hist button {
+    padding: 9px;
+  }
+  .histStops button {
+    padding: 8px 2px;
+  }
+  .hist h1 {
+    font-size: 32px;
+  }
+}
+.histScale,
+.histCaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #425a54;
+  margin-bottom: 12px;
+}
+.histScale span {
+  flex: 1;
+}
+.histScale button {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 6px 12px;
+}
+.histPlot {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-color: #77988b #edf3ee;
+}
+.histPlot.enlarged svg {
+  min-width: 720px;
+  width: 175%;
+  font-size: 18px;
+}
+.histCaption {
+  margin: 18px 0 0;
+}
+.histCaption span:before {
+  content: "";
+  display: inline-block;
+  width: 19px;
+  border-top: 3px solid #205f53;
+  margin: 0 6px 3px 0;
+}
+.histCaption span:last-child:before {
+  border-top: 3px dashed #ae4020;
+}
+#histOverlay svg {
+  width: 100%;
+  display: block;
+  font: 15px "IBM Plex Mono";
+  fill: var(--ink);
+}
+.histBoard,
+.histView,
+.histPair > section {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .histBoard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 570px) {
+  .histScale {
+    font-size: 13px;
+  }
+  .histHeader {
+    margin-bottom: 6px;
+  }
+  .histCaption {
+    font-size: 13px;
+  }
+  #histOverlay svg {
+    font-size: 19px;
+  }
+}

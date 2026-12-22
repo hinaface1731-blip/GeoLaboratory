@@ -36,14 +36,14 @@ function read() {
     return { ...base };
   }
 }
-function download(name: string, contents: string, type: string) {
+export function download(name: string, contents: string, type: string) {
   const link = document.createElement("a");
   link.download = name;
   link.href = URL.createObjectURL(new Blob([contents], { type }));
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
-const patterns = `<defs>
+export const patterns = `<defs>
 <pattern id="gravel" width="31" height="13" patternUnits="userSpaceOnUse"><rect width="31" height="13" fill="#d7b180"/><g stroke="#846343" stroke-width=".8" fill="#efcfa2"><ellipse cx="5" cy="4" rx="4" ry="1.9"/><ellipse cx="19" cy="9" rx="6" ry="2.4"/><path d="M24 2h5M1 10h7"/></g></pattern>
 <pattern id="sand" width="15" height="11" patternUnits="userSpaceOnUse"><rect width="15" height="11" fill="#9ac9bb"/><path d="M1 3h2m6 4h1m-6 2h1m6-8h1" stroke="#397a70" stroke-width="1.5"/></pattern>
 <pattern id="granite" width="34" height="24" patternUnits="userSpaceOnUse"><rect width="34" height="24" fill="#365853"/><path d="M5 3v9M1 7h8m9 8v7m-4-4h8M28 2l4 6m-5 1 6-5M8 18h2m16 1h3" stroke="#72948a" stroke-width="1.25"/></pattern>
@@ -227,7 +227,7 @@ export function earth(root: HTMLElement, t: T) {
     `<label>${fields[k][0]} <output id="out-${k}"></output><input type="range" data-param="${k}" min="${bounds[k][0]}" max="${bounds[k][1]}" step="${bounds[k][2]}" value="${b[k]}"></label>`;
   const group = (keys: Parameter[]) => keys.map(field).join("");
   root.innerHTML = `<section class="wrap earth"><div class="earthHead"><div><small><i></i>${t("Синтетический полигон", "Synthetic field site")}</small><h1>${t("Осадочный бассейн", "Sedimentary basin")}</h1></div>
- <div class="earthActions"><a href="#volume">${t("3D и карты", "3D and maps")} →</a><button id="pin">${t("Зафиксировать модель", "Pin model")}</button><button id="resetEarth">${t("Сбросить", "Reset")}</button></div></div>
+ <div class="earthActions"><a href="#history">${t("История разреза", "Basin history")} →</a><a href="#volume">${t("3D и карты", "3D and maps")} →</a><button id="pin">${t("Зафиксировать модель", "Pin model")}</button><button id="resetEarth">${t("Сбросить", "Reset")}</button></div></div>
  <div id="coReceipt" class="petroActions" hidden><span></span><button id="undoChem">${t("Вернуть состав воды", "Restore water composition")}</button></div>
  <div id="pinned"></div>
  <div class="earthGrid"><section class="mapPanel"><div class="stages">${steps.map((n, i) => `<button data-stage="${i}">${i + 1} · ${n}</button>`).join("")}</div>

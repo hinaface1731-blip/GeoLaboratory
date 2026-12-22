@@ -265,7 +265,7 @@ export function study(main: HTMLElement, t: T, slug: string) {
     activities[id] ??
     [
       ["earth", t("Профиль полигона", "Basin profile")],
-      ["earth", t("История разреза", "Basin history")],
+      ["history", t("История разреза", "Basin history")],
       ["atlas", t("Атлас минералов", "Mineral atlas")],
       ["seismic", t("Сейсморазведка", "Seismic survey")],
       ["learn0", t("Электроразведка", "Electrical methods")],

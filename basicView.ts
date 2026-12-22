@@ -45,6 +45,7 @@ export function playSweep(
   input: HTMLInputElement,
   draw: () => void,
   t: T,
+  durationMs = 9000,
 ) {
   let frame = 0;
   function stop() {
@@ -73,7 +74,7 @@ export function playSweep(
       }
       const x = Math.min(
         hi,
-        Math.round(start + ((hi - lo) * Math.max(0, now - begin)) / 9000),
+        Math.round(start + ((hi - lo) * Math.max(0, now - begin)) / durationMs),
       );
       if (x !== input.valueAsNumber) {
         input.valueAsNumber = x;
@@ -131,6 +132,7 @@ export function basicPage(main: HTMLElement, t: T, slug: string) {
  <section class="basicQuiz"><div class="basicRow"><small> ${t("Проверьте себя", "Check yourself")}</small><span id="basicScore"></span></div>
  <h2>${l(u.question)}</h2><div class="basicOptions">${[0, 1].map((i) => `<button data-choice="${i}">${l(i === correct ? u.yes : u.no)}</button>`).join("")}</div>
  <p role="status" id="basicFeedback"></p></section>
+ ${["beds","erosion","dip"].includes(u.id)?`<p><a href="#history">${t("Опыт на полигоне · восстановить историю разреза","Basin experiment · restore the section")} →</a></p>`:""}
  <div class="basicRow basicNext"><a href="#study-${u.id}">${t("Решить задачу", "Solve a problem")} · ${l(d.title)} →</a><a class="primary" href="${next ? target(next.id) : "#study-scale"}">${next ? l(next.title) : t("К расчётному курсу", "Start calculations")} →</a></div>
  <footer><p>${p ? `<a href="${target(p.id)}">← ${l(p.title)}</a>` : t("Подготовка · арифметика и доли", "Prerequisites · arithmetic and fractions")}</p><p>${t("Сверка", "Review")} · 2026-12-21 · <a href="${u.url}">${u.source}</a></p><button id="basicExport">↓ ${t("Результаты", "Results")} CSV</button></footer></article>`;
   const get = (id: string) => main.querySelector<HTMLElement>("#" + id)!;

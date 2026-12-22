@@ -1,9 +1,10 @@
-GeoLab Astra 1.9
+GeoLab Astra 1.10
 
 Распакуйте архив в отдельную папку. В терминале из этой папки выполните python3 serve.py
 В Windows можно использовать py serve.py
 Откройте http://127.0.0.1:8765/#learn
 Выберите «Начать с основ» или сразу откройте http://127.0.0.1:8765/#basic-scale
+Для практикума «История разреза» откройте http://127.0.0.1:8765/#history и History-ru.pdf. Ролик GeoLab-history-ru.mp4 показывает пять событий.
 Для печати используйте Foundations-ru.pdf. План из шести встреч и разборы находятся в docs/FOUNDATIONS.md.
 Для выхода нажмите Ctrl+C в терминале. Интернет для занятий не нужен.
 Путеводитель находится в docs/COURSE.md. Примеры и данные в examples.
@@ -12,6 +13,7 @@ GeoLab Astra 1.9
 
 Extract the archive. Run python3 serve.py (Windows: py serve.py) in this folder.
 Open http://127.0.0.1:8765/#learn and use the language switch in the header.
+Open http://127.0.0.1:8765/#history and History-en.pdf for the two-well exercise.
 Stop the local server with Ctrl+C. External reading links require internet access.
 Worked examples are in examples. See docs/OBSERVATIONS.md for CSV specifications.
 Teaching models only. Export reports and notes before clearing browser data.

@@ -54,3 +54,9 @@ GeoLab pairs browser-based geophysical forward models with prediction tasks and 
 2. Перейдите к опыту 07. При 60° вертикальный интервал 60 м соответствует истинной мощности 30 м. Проверьте ответ. Покажите ссылку на задачу и переход обратно.
 3. В опыте 23 установите шаг записи 20 мс. Сравните синусоиды 40 и 10 Гц с одинаковыми отсчётами. Вернитесь к 5 мс. Объясните, почему более частая дискретизация помогает различить сигналы.
 4. Вернитесь к карте курса и покажите прогресс. Для работы без браузера доступны Foundations-ru.pdf и короткий ролик GeoLab-motion-ru.mp4 в архиве выпуска.
+
+## 1.10 · Дополнительный показ за 90 секунд
+
+Откройте #history на исходной модели, нажмите «Запустить». Попросите следить за красным прослоем. После размыва сравните E 275 и E 500. В первом случае потеряно 41 % пласта, во втором 0 %. Затем покажите на графике разную глубину подошвы после первой деформации и нажмите «К финалу». Обе линии совпали. Предложите искать промежуточный слой. Для показа без браузера есть GeoLab-history-ru.mp4 и History-ru.pdf.
+
+Follow the red bed. At one well erosion removed 41 percent of the original thickness, while the other preserved the entire layer. Now swap folding and faulting. Their intermediate shapes differ. The final sections match because the two vertical shifts add. A bed deposited between the events could tell us which movement came first.

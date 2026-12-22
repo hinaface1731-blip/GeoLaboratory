@@ -27,6 +27,7 @@ try {
     "atlas-rocks",
     "home",
     "volume",
+    "history",
     "earth",
     "ves",
     "field",

@@ -80,3 +80,7 @@ public/minerals/granite.png · [Steven Earle, Physical Geology, 2nd edition, Fig
 ## 1.9
 
 earthMotion.ts содержит 24 программные схемы. Снимки курса в docs/screens/v19 получены в Chromium. Тетради Foundations-ru.pdf и Foundations-en.pdf используют те же схемы. tests/coursePreview.mjs строит 640 кадров из моделей спрединга, распада, наклона пласта и гравитации. Ролик 1280 × 720, 20 кадров/с, без звука. Использованы системные шрифты DejaVu, изображения и сканы из книг в ролик не входят.
+
+## 1.10
+
+Схемы #history строятся в historyView.ts по расчётам history.ts, с общими SVG-текстурами earth.ts. Из этих же векторных разрезов формируются History-ru.pdf, History-en.pdf и GeoLab-history-ru.mp4. Сценарий ролика tests/historyPreview.mjs, текст набран DejaVu Sans и Serif. Аудио отсутствует. Снимки screens/v110 получены из локальной сборки. Иллюстрации учебников не копировались.
