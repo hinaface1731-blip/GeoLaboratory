@@ -78,7 +78,7 @@ await p.click("#lang");
 await p.click("#markExam");
 assert.match(await p.innerText("#score"), /Score · 14/);
 await shot("examEN", [320, 1440]);
-await p.goto(standalone + "#demo0");
+await p.goto(standalone + "#demo0", {timeout: 30000});
 await p.waitForSelector(".graph");
 await p.context().setOffline(true);
 await shot("conference", [1920, 3840]);

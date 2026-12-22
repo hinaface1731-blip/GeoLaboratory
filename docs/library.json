@@ -94,5 +94,35 @@
     "url": "https://books.gw-project.org/hydrogeologic-properties-of-earth-materials-and-principles-of-groundwater-flow/chapter/density-of-common-minerals-rock-types-and-soils/",
     "sha256": "f633ad07f77d6743d809104aaf9d2de65b99ffd4e6e14d643cd262741bdc4b04",
     "bytes": 108992
+  },
+  {
+    "name": "university-physics-volume-1.pdf",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/university-physics-volume-1_-_WEB.pdf",
+    "sha256": "93652b69c43197d10dc83438b813b5f7515e61e7ea4336da8636ff902cb4aba8",
+    "bytes": 81497906
+  },
+  {
+    "name": "chemistry-2e.pdf",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/chemistry-2e_-_WEB.pdf",
+    "sha256": "fd89db1b8a1fee06b8ad3e8982f4f4b34bde4e93654a4ce28b724f8c0efe98d6",
+    "bytes": 217794376
+  },
+  {
+    "name": "college-algebra-2e.pdf",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/college-algebra-2e_-_WEB.pdf",
+    "sha256": "381c7d1f2ce21d6786a9e4624d33cdedf3c3be468c011321b25c865786999802",
+    "bytes": 84220165
+  },
+  {
+    "name": "GeoLabManual.pdf",
+    "url": "https://pressbooks.bccampus.ca/geolmanual/open/download?type=pdf",
+    "sha256": "3cec9af3be067cba2abd218c222a490a34c6c98b8bcf9a87470b3dce6e7c1602",
+    "bytes": 53140820
+  },
+  {
+    "name": "Ocean.pdf",
+    "url": "https://rwu.pressbooks.pub/webboceanography/open/download?type=pdf",
+    "sha256": "79b1ce9c977d75506b789ddecd164e600fd7189721a1a4a9c770ebed25244020",
+    "bytes": 70490239
   }
 ]

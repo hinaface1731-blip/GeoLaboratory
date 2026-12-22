@@ -1,3 +1,4 @@
+import {basicMap,basicsLink,playSweep,prerequisite} from "./basicView";
 import { sketch } from "./studySketch";
 import {
   topics,
@@ -123,9 +124,9 @@ export function catalogue(
       .join("");
   main.innerHTML = `<div class="academy"><section class="hero"><div class="wrap intro"><div class="copy"><small><i></i>${t("Программа обучения", "Learning path")}</small>
  <h1>${t("Науки о Земле", "Earth sciences")}</h1><p>${t("Постройте профиль, восстановите историю пород и проверьте, какие измерения помогут выбрать между двумя моделями.", "Map a profile, reconstruct rock history and test which measurements distinguish two models.")}</p>
- <div class="studyMeter">${r.count + done} / ${topics.length + 6} ${t("занятий", "lessons")} <progress value="${r.count + done}" max="${topics.length + 6}"></progress></div>
- <a href="${r.link}" class="primary">${pending.length ? t("Повторить", "Review") : r.count ? t("Продолжить", "Continue") : t("Начать", "Start")} · ${r.name} →</a></div>${terrain}</div></section>
- <section class="wrap courseList"><div class="heading"><h2>${t("Карта курса", "Course map")}</h2><input type="search" id="findUnit" aria-label="${t("Поиск занятий", "Search lessons")}" placeholder="${t("Тема или термин", "Topic or term")}"></div>
+ <div class="studyMeter">${r.count + done} / ${topics.length + 6} ${t("расчётов и лабораторных", "calculations and labs")} <progress value="${r.count + done}" max="${topics.length + 6}"></progress></div>
+ <a href="${r.link}" class="primary">${pending.length ? t("Повторить", "Review") : r.count ? t("Продолжить", "Continue") : t("К расчётам", "Calculate")} · ${r.name} →</a>${basicsLink(t)}</div>${terrain}</div></section>
+ <div class="wrap">${basicMap(t)}</div><section class="wrap courseList"><div class="heading"><h2>${t("Карта курса", "Course map")}</h2><input type="search" id="findUnit" aria-label="${t("Поиск занятий", "Search lessons")}" placeholder="${t("Тема или термин", "Topic or term")}"></div>
  <div class="courseTools"><a href="#atlas-rocks">${t("Породы","Rocks")} · QAPF →</a><a href="#atlas-thin">${t("Петрография","Petrography")} →</a><a href="#atlas-water">${t("Геохимия","Geochemistry")} →</a><a href="#atlas-lab">${t("Минералогия","Mineralogy")} →</a><a href="#specimen">${t("Песчаник под лупой", "Explore sandstone")} →</a><button id="review">${t("К повторению", "Due for review")} · ${pending.length}</button><a href="#learn0">${t("Электроразведка", "Electrical methods")} →</a><a href="#mission-water">${t("Полевые задачи", "Field missions")} →</a><a href="#exam-1">${t("Итоговая работа", "Final assessment")} →</a><a href="#library">${t("Библиотека", "Library")} →</a><button id="transcript">↓ ${t("Результаты", "Results")} CSV</button></div>
  <p class="subtle">${t("Выбирайте любой раздел. Повторение назначается через 1, 3, 7 и затем каждые 14 дней. Прогресс хранится в этом браузере.", "Choose any chapter. Reviews are due after 1, 3, 7 and then every 14 days. Progress stays in this browser.")}</p>
  ${chapters.map((c, i) => `<section class="chapter"><div><small>${num(i + 1)} · ${t("Раздел", "Chapter")}</small><h3>${tr(c)}</h3><span>${block(i).filter((d) => h[d.id]?.passed).length} / 6</span><a class="chapterLink" href="#chapter-${i + 1}">${t("Разбор и записи", "Case study and notes")} →</a></div><div>${list(i)}</div></section>`).join("")}
@@ -135,6 +136,7 @@ export function catalogue(
  </section></div>`;
   const search = main.querySelector<HTMLInputElement>("#findUnit")!;
   const review = main.querySelector<HTMLButtonElement>("#review")!;
+  main.querySelector<HTMLButtonElement>("#jumpToProblems")!.onclick=()=>search.focus();
   let onlyDue = false;
   function filter() {
     const value = search.value.trim().toLowerCase();
@@ -283,7 +285,7 @@ export function study(main: HTMLElement, t: T, slug: string) {
   main.innerHTML = `<article class="wrap study">
  <div class="studyTrail"><a href="#learn">← ${t("Карта курса", "Course map")}</a><a href="#chapter-${c + 1}">${tr(chapters[c])} · ${num(i + 1)} / ${topics.length} →</a></div>
  <small><i></i>${level} · ${8 + c * 2} ${t("мин", "min")}</small><h1>${title}</h1>
- <p class="leadStudy">${tr(d.intro)}</p>
+ <p class="leadStudy">${tr(d.intro)}</p><div>${prerequisite(id,c,t)}</div>
  ${prev ? `<a class="prior" href="${route(prev.id)}">${t("Перед занятием", "Before this lesson")} · ${tr(prev.title)} →</a>` : ""}
  <div class="studyGrid"><section><small>01 · ${t("Прогноз", "Prediction")}</small>
  <h2>${t("Что произойдёт?", "What will happen?")}</h2>
@@ -296,7 +298,7 @@ export function study(main: HTMLElement, t: T, slug: string) {
  <section class="studyPlot"><div class="plotLegend"><span>○ ${t("Пример", "Example")}</span><span>● ${t("Замер", "Reading")}</span></div><div id="studyCurve"></div>
  <div class="measure"><span>${tr(d.y)}</span><b id="studyRead"></b></div>
  <div id="studyScene"></div><label>${tr(d.x)} <output id="studyValue"></output><input type="range" id="sweep" min="${d.lo}" max="${d.hi}" value="${ex.example}"></label>
- <div class="studyActions"><button id="studyReset">${t("К примеру", "Reset")}</button><button id="studyExport">↓ CSV</button></div></section></div>
+ <div class="studyActions"><button id="studyPlay"></button><button id="studyReset">${t("К примеру", "Reset")}</button><button id="studyExport">↓ CSV</button></div></section></div>
  <section class="studyGrid testArea"><div><small>03 · ${t("Самопроверка", "Self-check")}</small><h2>${independent} · ${seed}</h2>
  <p>${t("Рассчитайте самостоятельно", "Calculate independently")} · ${tr(d.x)} = <b>${ex.task}</b></p>
  <form id="grade"><label for="numeric">${tr(d.y)} · ±0,5 %</label><div class="studyActions"><input required id="numeric" autocomplete="off" inputmode="decimal" maxlength="48" aria-describedby="feedback"><button class="primary">${t("Проверить", "Check")}</button></div></form>
@@ -316,9 +318,11 @@ export function study(main: HTMLElement, t: T, slug: string) {
     get("studyScene").innerHTML = sketch(d.id, x, d.calc(x), t);
     get("studyCurve").innerHTML = curve(d, x, ex.example, t);
   }
+  const stop=playSweep(get("studyPlay"),slider,draw,t);
   slider.oninput = draw;
   draw();
   get("studyReset").onclick = () => {
+    stop();
     slider.value = String(ex.example);
     draw();
   };

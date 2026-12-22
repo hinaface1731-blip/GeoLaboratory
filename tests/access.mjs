@@ -13,6 +13,8 @@ try {
     "specimen",
     "lab1",
     "array",
+    "basic-plates",
+    "basic-fourier",
     "study-dip",
     "study-pores",
     "learn",

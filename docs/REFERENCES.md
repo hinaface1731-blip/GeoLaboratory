@@ -46,3 +46,7 @@ Gillespie M. R., Styles M. T. (1999). [BGS Rock Classification Scheme, Volume 1.
 ## 1.8
 
 [Открытые учебники и проверенные фрагменты](READING.md) · [Реестр файлов издателей](library.json). Локальные копии и извлечённые тексты остаются вне Git.
+
+## 1.9
+
+[Пять дополнительных учебников и разделы для сверки](READING.md) · [План занятий](FOUNDATIONS.md). Для неопределённости измерений и объединения оценок применены [NIST, интервал для среднего](https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm) и [NIST, взвешенный метод наименьших квадратов](https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd143.htm). Для дискретизации — [MIT OpenCourseWare, Signals and Systems, lecture 16](https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-16-sampling/).

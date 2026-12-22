@@ -1,7 +1,7 @@
-# GeoLab · Astra 1.8
-Учебная версия RU/EN. 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
+# GeoLab · Astra 1.9
+Учебная версия RU/EN. 24 вводных опыта, 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
 
-Bilingual teaching release. 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
+Bilingual teaching release. 24 introductory experiments, 48 quantitative lessons, six electrical experiments, eight case studies, three field missions and a final assessment. Coverage within each field is selective. Educational use only. See [scope and limitations](docs/IMPLEMENTATION_MATRIX.md).
 
 ## Быстрый запуск / Quick start
 В автономном комплекте запустите `python3 serve.py` (Windows — `py serve.py`) и откройте http://127.0.0.1:8765/#learn. Сервер отдаёт только GeoLab.html. Облачный профиль не нужен. Выгрузите результаты, заметки и отчёты до очистки хранилища браузера.
@@ -122,7 +122,7 @@ Open `#atlas-rocks` to classify ordinary coarse-grained plutonic rocks by point 
 Сборка комплекта для студента из корня проекта в среде с Python 3 и Chromium по пути /usr/bin/chromium
 
 ```sh
-npm run pages && npm run plates && npm run workbook && npm run qapbook
+npm run pages && npm run plates && npm run workbook && npm run qapbook && npm run foundations
 python3 bundle.py
 ```
 
@@ -133,3 +133,18 @@ python3 bundle.py
 В #atlas-rocks исходные доли минералов вместе с пористостью и плотностью флюида задают контраст тела для #volume. [Объяснения и контрольные задания](docs/READING.md) связаны с открытыми учебниками. Для проверки локальной библиотеки используйте python3 library.py. Отдельная загрузка полных учебников для пользователей приложения не требуется.
 
 Use #atlas-rocks to propagate point counts into grain density, dry and saturated bulk density and a 3D gravity scenario. Review the assumed group densities before applying. Only density contrast changes. The model stores counts, allocation, densities and porosity in project JSON. Run node tests/modal.mjs and, after npm run pages, node tests/modalUI.mjs.
+
+## 1.9 · Земля в движении / Earth in motion
+
+«Обучение» → «Начать с основ» или `#basic-scale`. [Учебный маршрут](docs/FOUNDATIONS.md) связывает 24 опыта с самостоятельными задачами. Выберите запуск, паузу или ручное изменение ползунка. Счётчик вводных тем хранится отдельно от 48 расчётов и шести лабораторных работ. В двух 32-страничных тетрадях используются задачи варианта 19. Адрес под каждой задачей открывает соответствующий вариант после добавления к URL приложения.
+
+Go to Learn → Start with the basics. Explore 24 animated diagrams, make a prediction, check the reasoning and follow the calculation link. Use Foundations-en.pdf to work through variant 19. The two progress reports count conceptual checks and graded work separately.
+
+```sh
+npm run pages
+npm run foundations
+node tests/checkPrint.mjs
+node tests/coursePreview.mjs
+```
+
+The optional PDF check requires pdftotext from Poppler. The 32-second Russian preview requires FFmpeg with librsvg and libx264. Its output is dist/GeoLab-motion-ru.mp4. Neither tool is needed to study. The release includes the original diagrams and textbook references. Local study copies of external books stay outside the Git repository.

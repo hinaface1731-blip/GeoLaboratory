@@ -1,0 +1,277 @@
+.basicLab,
+.startMap {
+  padding: 36px 0 52px;
+  overflow-wrap: anywhere;
+}
+.basicRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.basicEntry,
+.basicLab a:not(.primary),
+.basicLab summary,
+.basicList a {
+  color: var(--sea);
+  font-weight: 500;
+  cursor: pointer;
+}
+.basicEntry:hover,
+.basicList a:hover,
+.basicLab a:hover {
+  text-decoration: underline;
+}
+.copy .basicEntry {
+  display: flex;
+  margin-top: 18px;
+  width: fit-content;
+}
+.basicEntry span {
+  background: var(--sea);
+  color: white;
+  border-radius: 50%;
+  font-size: 13px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+.basicList {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 24px;
+  column-gap: 20px;
+}
+.basicList a {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+  align-items: baseline;
+}
+.basicList span {
+  font:
+    500 14px "IBM Plex Mono",
+    monospace;
+  color: var(--rust);
+}
+.startMap {
+  border-bottom: 1px solid var(--line);
+}
+.startMap h2,
+.basicLab h1 {
+  font-size: clamp(34px, 4vw, 54px);
+}
+.basicTrail {
+  margin-bottom: 30px;
+}
+.basicTrail label {
+  max-width: 100%;
+}
+.basicTrail select {
+  font: inherit;
+  border: 1px solid #80988c;
+  border-radius: 6px;
+  color: var(--ink);
+  background: white;
+  max-width: 100%;
+  padding: 8px;
+}
+.basicGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(24px, 4vw, 60px);
+  padding: 12px 0 32px;
+  align-items: start;
+}
+.basicLab p {
+  line-height: 1.55;
+  font-size: 18px;
+}
+.basicLab .basicLead {
+  font-size: clamp(19px, 1.5vw, 22px);
+}
+.basicLab h2 {
+  font-size: clamp(24px, 2.1vw, 30px);
+  letter-spacing: -0.025em;
+}
+.basicLab details {
+  padding: 16px 0;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.basicLab details p,
+.basicLab code,
+.basicLab footer p {
+  display: block;
+  font-size: 16px;
+  margin: 12px 0;
+}
+.basicLab code {
+  background: var(--paper);
+  padding: 14px;
+}
+.motionBox {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 18px 22px 22px;
+  border-radius: 18px;
+}
+.motionBox svg {
+  background: #edf3ed;
+  display: block;
+  width: 100%;
+  font:
+    500 20px "IBM Plex Mono",
+    monospace;
+  margin: 14px 0;
+  border-radius: 10px;
+}
+.motionBox strong,
+.motionBox output {
+  font:
+    500 23px "IBM Plex Mono",
+    monospace;
+  color: var(--sea);
+}
+.motionBox output {
+  color: var(--rust);
+}
+.motionBox input {
+  width: 100%;
+  accent-color: var(--sea);
+  margin: 2px 0 14px;
+  height: 28px;
+  cursor: pointer;
+}
+.motionBox .basicRow:last-child span {
+  color: #405e56;
+  font-size: 14px;
+}
+.basicLab button,
+.study #studyPlay {
+  border-color: #879e91;
+}
+#basicPlay,
+.basicOptions button[aria-pressed="true"] {
+  background: var(--sea);
+  color: white;
+}
+.basicOptions button.miss[aria-pressed="true"] {
+  background: var(--rust);
+}
+.basicOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.basicOptions button {
+  text-align: left;
+}
+.basicQuiz {
+  border-block: 1px solid var(--line);
+  padding: 26px 0;
+}
+#basicFeedback:not(:empty) {
+  margin-top: 18px;
+  max-width: 78ch;
+}
+.basicNext {
+  padding: 28px 0;
+}
+.basicNext .primary {
+  white-space: normal;
+}
+.basicLab footer {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+@media (max-width: 950px) {
+  .basicList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 750px) {
+  .basicGrid {
+    grid-template-columns: 100%;
+    gap: 8px;
+  }
+  .motionBox {
+    padding: 12px;
+    margin: 0 -6px;
+  }
+  .basicLab h1 {
+    margin-top: 10px;
+  }
+  .basicLab button {
+    padding: 10px 12px;
+  }
+  .basicLab {
+    padding-top: 18px;
+  }
+  .basicTrail select {
+    display: block;
+    margin-top: 6px;
+  }
+  .basicTrail {
+    margin-bottom: 18px;
+  }
+  .basicLab p {
+    font-size: 17px;
+  }
+  .motionBox svg {
+    font-size: 21px;
+  }
+}
+@media (max-width: 540px) {
+  .basicList {
+    grid-template-columns: 100%;
+  }
+  .basicList a {
+    padding: 10px 0;
+  }
+  .basicOptions button {
+    width: 100%;
+  }
+}
+.basicList span {
+  flex: none;
+  white-space: nowrap;
+  min-width: 2ch;
+}
+.basicEntry span {
+  font-size: 0;
+}
+.basicEntry span::before {
+  content: "";
+  border-left: 10px solid white;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  margin-left: 2px;
+}
+#basicPlay::before,
+#studyPlay::before {
+  content: "";
+  border-left: 10px solid currentColor;
+  border-block: 6px solid transparent;
+}
+#basicPlay[aria-pressed="true"]::before,
+#studyPlay[aria-pressed="true"]::before {
+  border: 0;
+  border-inline: 3px solid currentColor;
+  height: 12px;
+  width: 4px;
+}
+.basicLab .motionBox button {
+  min-height: 44px;
+}
+.academy .copy .basicEntry {
+  font-size: 18px;
+}
+.basicMapHead {
+  font-size: 15px;
+  color: var(--sea);
+}
+.basicLab .motionBox input {
+  cursor: ew-resize;
+}

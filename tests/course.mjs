@@ -21,7 +21,7 @@ const open = async (route, selector) => {
 const size = async (width, name) => {
   await p.setViewportSize({ width, height: 900 });
   await p.evaluate(() => document.fonts.ready);
-  await p.screenshot({ path: "/tmp/" + name + width + ".png", fullPage: true });
+  await p.screenshot({ path: "/tmp/" + name + width + ".png", fullPage: true, timeout: 30000 });
   if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth))
     errors.push([width, name]);
 };

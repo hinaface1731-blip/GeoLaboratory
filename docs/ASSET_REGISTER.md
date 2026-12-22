@@ -76,3 +76,7 @@ https://raw.githubusercontent.com/usgs-coupled/phreeqc3/v3.7.3/database/phreeqc.
 ## 1.8
 
 public/minerals/granite.png · [Steven Earle, Physical Geology, 2nd edition, Fig. 1.4.2](https://opentextbc.ca/physicalgeology2ed/chapter/1-4-minerals-and-rocks/) · [PNG 985 × 1024](https://opentextbc.ca/physicalgeology2ed/wp-content/uploads/sites/298/2019/08/close-up-view-of-the-rock-granite-985x1024.png) · © Steven Earle · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Без изменения пикселей. Контекст, метки и миллиметровая шкала составляют часть учебного изображения. Атрибуция присутствует на странице и в THIRD_PARTY_NOTICES.
+
+## 1.9
+
+earthMotion.ts содержит 24 программные схемы. Снимки курса в docs/screens/v19 получены в Chromium. Тетради Foundations-ru.pdf и Foundations-en.pdf используют те же схемы. tests/coursePreview.mjs строит 640 кадров из моделей спрединга, распада, наклона пласта и гравитации. Ролик 1280 × 720, 20 кадров/с, без звука. Использованы системные шрифты DejaVu, изображения и сканы из книг в ролик не входят.
