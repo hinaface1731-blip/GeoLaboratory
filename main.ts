@@ -1,3 +1,5 @@
+import { vesLayers } from "./src/vesLayers";
+import { ertQC } from "./src/ertQC";
 import {conference,stopConference} from "./src/app/conference"
 import {projects} from "./src/projects"
 import {mountTeacher} from "./src/education/teacher"
@@ -252,7 +254,7 @@ function render() {
     t("Полигон", "Basin"),
     t("Экспедиция","Expedition"),
   ];
-  const active = route==="mt-inversion"?"lab":route.startsWith("mission-")?"expedition":match
+  const active = ["mt-inversion","ves-layers","ert-qc"].includes(route)?"lab":route.startsWith("mission-")?"expedition":match
     ? match[1]
     : route === "library" ||
         route.startsWith("chapter-") ||
@@ -324,6 +326,12 @@ function render() {
     render();
     $("#lang").focus({ preventScroll: true });
   };
+  if (route === "ves-layers" || route === "ert-qc") {
+    document.title = (route === "ves-layers" ? t("Разрез ВЭЗ", "VES section") : t("Контроль ЭРТ", "ERT quality control")) + " · GeoLab";
+    (route === "ves-layers" ? vesLayers : ertQC)(main, en);
+    icons();
+    return;
+  }
   if(route==="conference"){document.title=t("Демонстрация","Conference")+" · GeoLab";conference(main,t);icons();return}
   if(route==="projects"){document.title=t("Проекты","Projects")+" · GeoLab";projects(main,en);icons();return}
   if(route==="teacher"){document.title=t("Преподавателю","Teacher")+" · GeoLab";mountTeacher(main,en);icons();return}
@@ -433,6 +441,8 @@ function render() {
   main.innerHTML = `<section class="wrap syllabus"><div class="heading"><h2>${tabs[2]}</h2><input type="search" aria-label="${t("Поиск по темам", "Search topics")}" placeholder="${t("Поиск по темам", "Search topics")}"></div>
  <a class="row studioLink" href="#ves" data-search="ВЭЗ VES Веннер Wenner Шлюмберже Schlumberger инверсия inversion 1D"><span class="num">1D</span>${miniature(2)}<div><strong>${t("Многослойное ВЭЗ", "Layered VES")}</strong><div class="muted">${t("Три слоя, две установки и слепая инверсия", "Three layers, two arrays and blind inversion")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
  <a class="row" href="#mt-inversion" data-search="МТЗ АМТЗ MT AMT"><span class="num">1D</span>${miniature(4)}<div><strong>${t('Неоднозначность инверсии МТЗ','MT inversion ambiguity')}</strong><div class="muted">${t('Сравните решения по сопротивлению и фазе','Compare resistivity and phase solutions')}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
+ <a class="row" href="#ves-layers" data-search="ВЭЗ VES Schlumberger Шлюмберже"><span class="num">1D</span>${miniature(2)}<div><strong>${t("ВЭЗ · виден ли тонкий пласт?", "VES · can we see a thin bed?")}</strong><div class="muted">${t("От 1 до 12 слоёв, эквивалентность и чувствительность", "1 to 12 layers, equivalence and sensitivity")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
+ <a class="row" href="#ert-qc" data-search="ЭРТ ERT DC"><span class="num">QC</span>${miniature(1)}<div><strong>${t("ЭРТ · можно ли доверять измерению?", "ERT · can we trust the reading?")}</strong><div class="muted">${t("Взаимность, плохой контакт и выбросы", "Reciprocity, poor contact and outliers")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
  ${surveyLinks(t)}${list(true)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
   $("input").oninput = () => {
     const value = ($("input") as HTMLInputElement).value.toLowerCase().trim();

@@ -1,0 +1,137 @@
+.vesLayers.wrap {
+  width: min(94%, 1150px);
+  padding: 26px 0 74px;
+}
+.vesLayers h1 {
+  font-size: clamp(31px, 4vw, 54px);
+  margin: 14px 0;
+}
+.vesLayers p {
+  line-height: 1.5;
+  max-width: 85ch;
+  margin: 10px 0;
+}
+.vesLayers a,
+.vesLayers summary {
+  font-weight: 600;
+  color: #184d42;
+  cursor: pointer;
+}
+.vesLayers details {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.vlGrid {
+  margin: 25px 0;
+  display: grid;
+  grid-template-columns: minmax(290px, 32%) minmax(0, 1fr);
+  gap: 4%;
+  align-items: start;
+}
+.vlGrid > * {
+  min-width: 0;
+}
+.vlGrid > div:first-child {
+  background: #f0f4f0;
+  padding: 16px;
+}
+.vesLayers label {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+.vesLayers table {
+  table-layout: fixed;
+}
+.vesLayers th:first-child {
+  width: 44px;
+  text-align: left;
+}
+.vesLayers td,
+.vesLayers th {
+  padding: 4px;
+}
+.vesLayers select,
+.vesLayers input[type="number"] {
+  display: block;
+  width: 100%;
+  padding: 7px;
+  border: 1px solid #697e76;
+  border-radius: 5px;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+  font-size: 16px;
+}
+.vesLayers select {
+  margin-top: 4px;
+}
+.vesLayers input[type="number"] {
+  text-align: right;
+}
+.vlActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.vlActions button {
+  padding: 8px 11px;
+}
+#vlCSV {
+  margin-left: auto;
+}
+.vlSolid,
+.vlDash {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.vlSolid:before,
+.vlDash:before {
+  content: "";
+  width: 26px;
+  border-top: 4px solid #185a50;
+}
+.vlDash:before {
+  border-top: 3px dashed #aa3e18;
+}
+#vlPlot svg {
+  width: 100%;
+  display: block;
+  fill: var(--ink);
+  font-size: 17px;
+  cursor: crosshair;
+}
+#vlValues {
+  font:
+    15px/1.6 "IBM Plex Mono",
+    monospace;
+  background: #f0f4f0;
+  padding: 9px;
+}
+#vlRef {
+  font-size: 15px;
+}
+@media (max-width: 740px) {
+  .vlGrid {
+    display: block;
+  }
+  .vlGrid > div:first-child {
+    padding: 10px;
+    margin-bottom: 16px;
+  }
+  .vlActions {
+    gap: 6px;
+  }
+  .vlActions button {
+    font-size: 15px;
+    padding: 9px;
+  }
+  .vesLayers.wrap {
+    width: 92%;
+  }
+  #vlPlot svg {
+    font-size: 19px;
+  }
+}

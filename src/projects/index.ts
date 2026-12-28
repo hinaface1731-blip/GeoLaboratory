@@ -45,6 +45,14 @@ export function projects(root: HTMLElement, en: boolean) {
  <div class="projectTable"><table><thead><tr><th>${t("Порода", "Rock")}</th><th>${t("Интервал, м", "Interval, m")}</th><th>kg/m³</th><th>Ω·m</th></tr></thead>
  <tbody>${r.well.map((a) => `<tr><td>${[t("Покров", "Cover"), t("Песчаник", "Sandstone"), t("Гранит", "Granite"), t("Тело", "Body")][a.kind]}</td><td>${a.from.toFixed(1)}–${a.to.toFixed(1)}</td><td>${f(a.density)}</td><td>${f(a.rho)}</td></tr>`).join("")}</tbody></table></div>
  <a href="#volume">${t("Изменить модель", "Edit model")} →</a>
+ ${
+   p.layers && r.vesLayers
+     ? `<h2>${t("ВЭЗ · сравнение разрезов", "VES · section comparison")}</h2>
+ <p>${p.layers.array === "W" ? t("Веннер", "Wenner") : t("Шлюмберже", "Schlumberger")} · ρ (Ω·m) = ${p.layers.model.rho.join(", ")} · h (m) = ${p.layers.model.h.join(", ") || "∞"}</p>
+ <p>${t("Максимальное относительное отклонение от опоры", "Maximum relative deviation from reference")} · ${f(Math.max(...r.vesLayers.model_ohm_m.map((v, i) => Math.abs(v / r.vesLayers!.reference_ohm_m[i] - 1) * 100)))} % · 25 ${t("разносов", "spacings")}</p>`
+     : ""
+ }
+ ${r.ertQC ? `<h2>${t("ЭРТ · взаимность", "ERT · reciprocity")}</h2><p>${t("Повторить измерения при расхождении свыше 5 % или неопределённом отношении", "Repeat readings with disagreement above 5% or undefined ratio")} · ${r.ertQC.filter((v) => v.flag).length} / ${r.ertQC.length}</p>` : ""}
  <h2>${t("Инверсия МТЗ", "MT inversion")}</h2>
  ${
    r.mt
@@ -185,6 +193,7 @@ export function projects(root: HTMLElement, en: boolean) {
           ...p,
           world: next.world,
           reference: next.reference,
+          basinReference: next.basinReference,
           recipe: next.recipe,
           acoustic: next.acoustic,
           solution: p.mt.source === "basin" ? null : p.solution,

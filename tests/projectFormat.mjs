@@ -33,6 +33,23 @@ Object.defineProperty(globalThis, "localStorage", {
 const p = current();
 assert.deepEqual(p.world, { basin: base, volume: initialVolume });
 p.ore = freshOre(19);
+p.basinReference = { ...base, station: 400 };
+p.layers = {
+  model: { rho: [100], h: [] },
+  reference: { rho: [60], h: [] },
+  array: "S",
+};
+p.qc = {
+  settings: {
+    rho: 100,
+    array: "wenner",
+    poor: false,
+    noise: true,
+    spike: true,
+  },
+  selected: 4,
+  prediction: "R",
+};
 p.solution = { r: 12, h: 62 };
 p.journal.notes = "Версия №1";
 saveSnapshot(p);
@@ -41,10 +58,13 @@ p.world.basin.station = 495;
 restore(p);
 const loaded = readProject(JSON.parse(JSON.stringify(current())));
 assert.deepEqual(loaded.history, p.history);
+assert.deepEqual(loaded.basinReference, p.basinReference);
 assert.deepEqual(loaded.ore, p.ore);
 assert.deepEqual(loaded.journal, p.journal);
 assert.deepEqual(results(loaded), results(p));
 assert.equal(results(p).line.length, 81);
+assert.equal(results(loaded).ertQC.length, 22);
+assert.equal(results(loaded).vesLayers.model_ohm_m.length, 25);
 assert.equal(results(p).well[3].from, 200);
 for (const [k, val] of [
   ["format", "geolab-project/2"],
@@ -55,6 +75,8 @@ for (const [k, val] of [
   ["ore", {}],
   ["mt", { ...p.mt, seed: -1 }],
   ["world", null],
+  ["qc", { ...p.qc, selected: -1 }],
+  ["layers", { ...p.layers, model: { rho: [-2], h: [] } }],
 ]) {
   const snapshot = new Map(entries);
   assert.throws(() => restore({ ...p, [k]: val }));

@@ -1,3 +1,7 @@
+import { parseLayers, parseQC, layerKey, qcKey } from "./electrical.ts";
+import { acquire } from "../ertQC/model.ts";
+import { forward } from "../vesLayers/model.ts";
+import { spacings } from "../../sounding.ts";
 import {
   parseWorld,
   readWorld,
@@ -91,6 +95,12 @@ export function readProject(value: unknown) {
     saved: imported ? String(raw.saved) : new Date().toISOString(),
     world,
     reference,
+    basinReference:
+      imported && raw.basinReference !== undefined
+        ? raw.basinReference === null
+          ? null
+          : parseBasin(raw.basinReference)
+        : (reference?.basin ?? null),
     recipe: parseRecipe(raw.recipe, world.volume.contrast),
     acoustic:
       raw.acoustic === undefined && !imported
@@ -100,6 +110,8 @@ export function readProject(value: unknown) {
     history: imported ? checkHistory(raw.history as Snapshot[]) : [],
     ves:
       imported && raw.ves != null ? parseState(JSON.stringify(raw.ves)) : null,
+    layers: imported && raw.layers != null ? parseLayers(raw.layers) : null,
+    qc: imported && raw.qc != null ? parseQC(raw.qc) : null,
     mt: settings,
     ore,
     solution: fit,
@@ -121,6 +133,14 @@ export function results(p: Project) {
   const obs = solution ? sample(survey, mt) : [];
   return {
     line,
+    vesLayers: p.layers
+      ? {
+          spacing_m: spacings,
+          model_ohm_m: forward(p.layers.model, p.layers.array),
+          reference_ohm_m: forward(p.layers.reference, p.layers.array),
+        }
+      : null,
+    ertQC: p.qc?.prediction === "R" ? acquire(p.qc.settings) : null,
     well: borehole(world).intervals,
     mt: solution
       ? { obs, survey, fit: evaluate(solution, survey.top, obs, mt) }
@@ -170,11 +190,14 @@ export function current() {
     language: localStorage.lang === "en" ? "en" : "ru",
     saved: new Date().toISOString(),
     world,
+    basinReference: load(basin + "-reference", parseBasin, null),
     reference: load(worldFormat + "-reference", parseWorld, null),
     recipe: load(recipeKey, (v) => parseRecipe(v, world.volume.contrast), null),
     acoustic: load(acoustic, parseAcoustic, velocities),
     journal: load(journal, (v) => cleanJournal(v as Journal), blank()),
     history: load(archiveKey, (v) => checkHistory(v as Snapshot[]), []),
+    layers: load(layerKey, parseLayers, null),
+    qc: load(qcKey, parseQC, null),
     ves: load(ves, (v) => parseState(JSON.stringify(v)), null),
     mt,
     solution: cached,
@@ -204,10 +227,12 @@ export function restore(p: Project, onlyWorld = false) {
   if (!onlyWorld)
     Object.assign(writes, {
       [worldFormat + "-reference"]: reference,
-      [basin + "-reference"]: reference?.basin ?? null,
+      [basin + "-reference"]: next.basinReference,
       [acoustic]: next.acoustic,
       [journal]: next.journal,
       [archiveKey]: next.history,
+      [layerKey]: next.layers,
+      [qcKey]: next.qc,
       [ves]: next.ves,
       [storageKey]: mt,
       [oreKey]: next.ore,
