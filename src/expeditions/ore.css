@@ -1,0 +1,343 @@
+.ore {
+  --primary: #174c40;
+  --accent: #934321;
+  --ink: #192521;
+  --line: #cddcd4;
+  --muted: #465e56;
+  color: var(--ink);
+  padding-block: clamp(22px, 3vw, 42px);
+  max-width: 1280px;
+}
+.ore h1 {
+  font-size: clamp(29px, 3.8vw, 52px);
+  margin: 8px 0 0;
+}
+.ore h2 {
+  font-size: clamp(24px, 2.1vw, 30px);
+}
+.oreHeading,
+.oreTools,
+.oreLegend,
+.orePlan > div:not(.oreStations) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.oreBudget {
+  font-size: 15px;
+  color: var(--muted);
+}
+.oreBudget b {
+  font:
+    20px "IBM Plex Mono",
+    monospace;
+  color: var(--primary);
+  margin-left: 8px;
+}
+.ore ol {
+  padding: 0;
+  margin: 22px 0;
+  display: grid;
+  list-style: none;
+  grid-template-columns: repeat(4, 1fr);
+}
+.ore li {
+  border-top: 2px solid var(--line);
+  padding: 7px 0;
+  color: var(--muted);
+}
+.ore li[aria-current] {
+  color: var(--primary);
+  font-weight: 600;
+  border-top: 3px solid;
+  padding-top: 6px;
+}
+.oreGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+  gap: clamp(24px, 3vw, 52px);
+  align-items: start;
+  margin-bottom: 22px;
+  scroll-margin-top: 20px;
+}
+.oreGrid > div {
+  min-width: 0;
+}
+.oreGrid > div:first-child {
+  container-type: inline-size;
+}
+.oreLegend,
+.oreCaption,
+.orePlan p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.oreLegend {
+  justify-content: flex-start;
+  margin: 0 0 8px;
+  color: var(--primary);
+}
+.oreLegend span:nth-child(2) {
+  color: #80583b;
+}
+.oreLegend span:last-child:not(:nth-child(2)) {
+  color: var(--accent);
+}
+.ore svg {
+  display: block;
+  width: 100%;
+  margin-left: -5%;
+}
+.ore svg text {
+  font:
+    20px "IBM Plex Mono",
+    monospace;
+  fill: var(--ink);
+}
+@container (width < 560px) {
+  .ore svg text {
+    font-size: 26px;
+  }
+}
+@container (width < 400px) {
+  .ore svg text {
+    font-size: 34px;
+  }
+}
+.oreCaption {
+  text-align: center;
+}
+.orePlan {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.orePlan > div:first-child {
+  margin-top: 0 !important;
+}
+.orePlan > div:not(.oreStations) {
+  margin: 10px 0 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.orePlan span {
+  font-weight: 400;
+  color: var(--muted);
+}
+.oreStations {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.ore button,
+.ore select,
+.ore input,
+.ore textarea {
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid #82988e;
+  padding: 8px 12px;
+  min-height: 44px;
+}
+.ore button {
+  justify-content: center;
+}
+.ore button:hover {
+  background: #e8f1ec;
+}
+.ore button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.oreStations button {
+  font:
+    15px "IBM Plex Mono",
+    monospace;
+  padding: 4px 0;
+}
+.ore .oreMain,
+.ore button[aria-pressed="true"] {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.ore .oreMain:hover,
+.ore button[aria-pressed="true"]:hover {
+  background: #103b32;
+}
+.oreSheet {
+  padding: clamp(18px, 2vw, 32px);
+  background: #f0f4ef;
+  border-top: 3px solid var(--primary);
+  overflow-wrap: anywhere;
+}
+.oreSheet label,
+.oreTools label {
+  margin: 18px 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+.oreSheet select,
+.oreSheet textarea,
+.oreTools input {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 6px;
+}
+.oreSheet textarea {
+  resize: vertical;
+}
+.oreSheet button {
+  width: 100%;
+  margin-top: 8px;
+}
+.oreSheet a {
+  margin-top: 12px;
+}
+.oreFormula {
+  font:
+    18px "IBM Plex Mono",
+    monospace;
+  color: var(--primary);
+}
+.oreTable {
+  max-width: 100%;
+  overflow: auto;
+  margin: 20px 0 0;
+}
+.ore table {
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.ore table caption {
+  font:
+    500 19px "IBM Plex Sans",
+    sans-serif;
+  text-align: left;
+  padding: 6px 0;
+}
+.ore th {
+  background: #eef3ed;
+}
+.ore td:first-child,
+.ore th:first-child {
+  text-align: left;
+}
+.ore details {
+  overflow: visible;
+  max-height: none;
+  min-width: 0;
+}
+.ore dt {
+  font-weight: 600;
+  margin-top: 8px;
+}
+.ore dd {
+  margin: 0;
+  color: var(--muted);
+}
+.oreTools {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.oreTools details {
+  margin-right: auto;
+}
+.orePrint,
+.oreOverflow {
+  display: none;
+}
+@media (max-width: 860px) {
+  .oreGrid {
+    grid-template-columns: 100%;
+  }
+  .ore-plan .oreSheet {
+    display: contents;
+  }
+  .ore-plan .oreBrief,
+  .ore-plan .oreCosts {
+    background: #f0f4ef;
+    padding: 14px 18px;
+  }
+  .ore-plan .oreBrief {
+    grid-row: 1;
+    border-top: 3px solid var(--primary);
+  }
+  .ore-plan .oreBrief p:last-child {
+    margin-bottom: 0;
+  }
+  .ore-plan .oreCosts p {
+    margin-top: 0;
+  }
+  .ore-plan .oreCosts {
+    grid-row: 3;
+  }
+  .ore li {
+    font-size: 14px;
+  }
+  .oreStations button {
+    font-size: 13px;
+  }
+}
+@media screen and (max-width: 670px) {
+  .oreOverflow {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+  }
+}
+@media (max-width: 530px) {
+  .ore ol {
+    grid-template-columns: 1fr 1fr;
+    margin: 14px 0;
+  }
+  .oreStations {
+    gap: 3px;
+  }
+  .oreGrid {
+    gap: 12px;
+  }
+  .oreBudget b {
+    font-size: 16px;
+  }
+}
+@media print {
+  body:has(.ore) header,
+  .ore button,
+  .ore textarea,
+  .oreTools,
+  .ore a,
+  .ore ol,
+  .ore details {
+    display: none;
+  }
+  .orePrint {
+    display: block;
+    white-space: pre-wrap;
+  }
+  .ore.wrap {
+    width: 100%;
+    padding: 0;
+  }
+  .oreGrid {
+    display: block;
+  }
+  .ore svg {
+    max-width: 140mm;
+    margin: auto;
+  }
+  .ore table {
+    font-size: 10pt;
+  }
+  .oreSheet,
+  .ore svg,
+  .ore tr {
+    break-inside: avoid;
+  }
+}
