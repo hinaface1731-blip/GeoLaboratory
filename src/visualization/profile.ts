@@ -57,10 +57,22 @@ export function profile(
       a.map((v, i) => [x(i + start), y(v)].join(" ")).join(" ");
     const label = t("Разность", "Difference"),
       m = t("м", "m");
+    const source = reference
+      ? (diff
+          ? t("минус снимок", "minus snapshot")
+          : "┄ " + t("Снимок", "Snapshot")) +
+        " · N " +
+        reference.volume.line +
+        " " +
+        m +
+        (w.volume.line === reference.volume.line
+          ? ""
+          : t(" · разные линии", " · different lines"))
+      : "";
     get(".surveyFrame").innerHTML =
-      `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" role="img" aria-label="${unit}" font-family="sans-serif" font-size="16" fill="#192521"><rect width="760" height="270" fill="white"/>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" role="img" aria-label="${unit} · N ${w.volume.line} ${m} ${source}" font-family="sans-serif" font-size="16" fill="#192521"><rect width="760" height="270" fill="white"/>
   <text x="12" y="23">${diff ? label + " · " : ""}${unit} · N ${w.volume.line} ${m}</text>
-  ${other.length ? `<text x="735" y="23" text-anchor="end" fill="#974523">┄ ${t("Снимок", "Snapshot")} · N ${reference!.volume.line} ${m}</text>` : ""}
+  ${source ? `<text x="735" y="23" text-anchor="end" fill="#974523">${source}</text>` : ""}
   ${[0, 0.25, 0.5, 0.75, 1].map((f) => `<text x="${x(start + size * f)}" y="243" text-anchor="middle">${(start + size * f) * 10}</text>`).join("")}
   ${(min === max ? [0] : [0, 0.5, 1])
     .map((f) => {
@@ -81,6 +93,7 @@ export function profile(
         `<path d="M${xx} 39V220M96 ${yy}H738" stroke="#576d68" stroke-dasharray="3 4"/><circle cx="${xx}" cy="${yy}" r="5" fill="#984121" stroke="white"/>`;
       get(".surveyCursor").textContent =
         `E ${idx * 10} ${m} · ${diff ? label + " " : ""}${unit.split(" ")[0]} ${+delta(idx).toPrecision(6)}${other.length ? " / " + Number(ref![idx][k].toPrecision(6)) : ""} ${unit.split(" ").at(-1)}`;
+      range.setAttribute("aria-valuetext", get(".surveyCursor").textContent!);
     }
     cursor(idx);
     get(".surveyFrame").onpointermove = (e) => {

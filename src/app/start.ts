@@ -29,15 +29,18 @@ export function sectionMarkup(t: T, w: World) {
  <div id="geoGraph" hidden><svg viewBox="0 0 1024 134" role="img" aria-label="${t("Поле вдоль разреза, от 0 до 800 м", "Field along section, 0 to 800 m")}"><g id="geoCurve"></g><g id="geoMarker"></g></svg></div>
  <div id="geoScene">
  <canvas width="1536" height="1032" aria-hidden="true"></canvas>
- <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${t("Разрез с разломом на 400 м, песчаником и отдельным телом", "Section with fault at 400 m, sandstone and an isolated source")}">
+ <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${t("Геологический разрез", "Geological section")}">
  <g id="geoPin"></g>
  <g fill="#203e37" font-size="21" font-family="IBM Plex Mono,monospace">
  ${[0, 200, 400, 600, 800].map((x) => `<text x="${X + x}" y="${Y + tilt * x + stretch * 440 + 32}" text-anchor="middle">${x}${x === 800 ? t(" м", " m") : ""}</text>`).join("")}
+ <g font-size="22" text-anchor="end">
+ ${[0, 200, 400].map((z) => `<path d="M46 ${Y + stretch * z}h8" stroke="currentColor" stroke-width="2"/><text x="44" y="${Y + stretch * z + 7}" ${z ? 'textLength="41" lengthAdjust="spacingAndGlyphs"' : ""}>${z}</text>`).join("")}
+ </g>
  <path fill="#143f35" d="M898 98l62 -42 -30 38 1 -16Z"/><text x="965" y="55">N</text>
  </g></svg>
  <div id="geoTip" hidden></div></div>
  <div id="geoLegend"></div>
- <div class="geoScale">N ${w.volume.line} ${t("м · косая проекция · масштаб Z 0,88×", "m · oblique projection · Z scale 0.88×")}</div>
+ <div class="geoScale">N ${w.volume.line} ${t("м · косая проекция · Z от нулевого уровня, м · 0,88×", "m · oblique projection · Z below datum, m · 0.88×")}</div>
  </div>`;
 }
 export function wellMarkup(t: T, w: World) {
@@ -123,6 +126,21 @@ export function bindSection(t: T, w: World, save = true) {
   }
   function draw(show = true) {
     visible = show;
+    const description = [
+      t(
+        "Разрез · покров, песчаник, гранит",
+        "Section · cover, sandstone, granite",
+      ),
+      "N " + n + m,
+      w.basin.offset ? t("разлом на E 400 м", "fault at E 400 m") : "",
+      show && cutsBody
+        ? t("тело с центром на E ", "source centred at E ") + v.east + m
+        : "",
+    ];
+    $("#geoScene svg").setAttribute(
+      "aria-label",
+      description.filter(Boolean).join(" · "),
+    );
     const key = prop.value as Property;
     outcrop(canvas, w, key, show);
     $("#geoLegend").innerHTML = names

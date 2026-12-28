@@ -75,6 +75,14 @@ try {
   await p.check("#projectChart input[type=checkbox]");
   await p.click('[data-zoom="2"]');
   await p.locator("#projectChart input[type=range]").press("End");
+  assert.match(
+    await p.getAttribute("#projectChart input[type=range]", "aria-valuetext"),
+    /800/,
+  );
+  assert.match(
+    await p.locator(".surveyFrame svg").textContent(),
+    /минус снимок/,
+  );
   assert.match(await p.innerText(".surveyCursor"), /800/);
   for (const ext of ["svg", "png", "csv"]) await download("[data-" + ext + "]");
   const report = JSON.parse(await download("#jsonProject"));
