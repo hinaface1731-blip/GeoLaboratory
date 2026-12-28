@@ -9,6 +9,15 @@ const issues = [];
 try {
   const p = await browser.newPage();
   const routes = [
+    "",
+    "lab",
+    "projects",
+    "teacher",
+    "expedition",
+    "mt-inversion",
+    "conference",
+    "ves-layers",
+    "ert-qc",
     "lab0",
     "specimen",
     "lab1",

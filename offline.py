@@ -14,4 +14,7 @@ for photo in [root/'minerals/granite.png',*(root/'minerals').glob('*.jpg'),*(roo
 html=(root/'index.html').read_text().replace('/icon.svg',uri('icon.svg'))
 html=re.sub(r'<script .*?</script>',lambda m:'<script type="module">'+js+'</script>',html)
 html=re.sub(r'<link rel="stylesheet"[^>]*>',lambda m:'<style>'+css+'</style>',html)
-Path('GeoLab.html').write_text(html+'<!--'+Path('THIRD_PARTY_NOTICES').read_text().replace('--','—')+'-->')
+tmp = Path('GeoLab.html.tmp')
+tmp.write_text(html+'<!--'+Path('THIRD_PARTY_NOTICES').read_text().replace('--','—')+'-->')
+
+tmp.replace('GeoLab.html')
