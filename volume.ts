@@ -141,9 +141,14 @@ export function volumePage(root: HTMLElement, t: Translator) {
  <div class="earthActions"><button id="vUndo">↶ ${t("Отменить", "Undo")}</button><button id="vRedo">↷ ${t("Вернуть", "Redo")}</button><button id="vReset">${t("Сбросить всё", "Reset all")}</button></div></div>
  <div class="vLayout"><div class="vPlate">
  <div class="vToolbar"><label><input id="cut" type="checkbox" checked> ${t("Сечение", "Section")}</label><span id="coords"></span><button id="vHome">${t("Исходный вид", "Reset view")}</button></div>
+ <div class="vToolbar vViews">
+ <select id="vPreset" aria-label="${t("Вид камеры","Camera view")}">${[t("Свободный вид","Orbit"), t("Сверху","Top"), t("Спереди","Front"), t("Вдоль профиля","Along profile"), t("Изометрия","Isometric")].map((s,i)=>`<option value="${i}">${s}</option>`).join("")}</select>
+ <label>Z × <select id="vExaggeration"><option>1</option><option>1.5</option><option>2</option></select></label>
+ <label><input id="vShow" type="checkbox" checked> ${t("Тело","Body")}</label>
+ <label><input id="vLight" type="checkbox"> ${t("Лёгкий режим","Low detail")}</label></div>
  <canvas width="1800" height="1200" id="block" role="img" aria-label="${t("Геологический блок. Описание интервалов ниже.", "Geological block. Interval log below.")}"></canvas>
  <div class="vKey">${names.map((a, i) => '<span><i style="background:' + pigments[i] + '"></i>' + a + "</span>").join("")}</div>
- <div class="vCam">${lens.map((k, i) => `<label>${views[i]}<input id="${k}" type="range" min="${[-180, 5, 65, 0][i]}" max="${[180, 75, 180, 100][i]}"></label>`).join("")}</div>
+ <div class="vCam">${lens.map((k, i) => `<label>${views[i]}<input id="${k}" type="range" min="${[-180, 0, 65, 0][i]}" max="${[180, 90, 180, 100][i]}"></label>`).join("")}</div>
  </div><div class="vTools"><div class="vPair">${control("station")}${control("line")}</div>
  <div class="vTabs">${titles.map((a, i) => `<button data-vtab="${i}" aria-pressed="${!i}">${a}</button>`).join("")}</div>
  ${groups.map((keys, i) => `<div id="tab${i}" ${i ? "hidden" : ""}>${i === 0 ? `<select id="shape" aria-label="${t("Форма", "Shape")}"><option value="sphere">${t("Сфера", "Sphere")}</option><option value="cylinder">${t("Бесконечный цилиндр N–S", "Infinite N–S cylinder")}</option></select>` : ""}${keys.map(control).join("")}</div>`).join("")}
@@ -173,7 +178,20 @@ export function volumePage(root: HTMLElement, t: Translator) {
   const canvas = (id: string) => get<HTMLCanvasElement>(id);
   const shape = get<HTMLSelectElement>("shape"),
     status = get("vStatus");
-  const scene = () => drawBlock(canvas("block"), w, cam, m);
+  const scene = () => {
+    const el=canvas("block"), width=cam.light?900:1800
+    if(el.width!==width){el.width=width;el.height=width*2/3}
+    drawBlock(el,w,cam,m)
+  };
+  const preset=get<HTMLSelectElement>("vPreset")
+  preset.onchange=()=>{
+    const [yaw,pitch]=[[camera.yaw,camera.pitch],[0,90],[0,0],[-90,0],[-45,35.26439]][preset.selectedIndex]
+    Object.assign(cam,{yaw,pitch,zoom:100,cut:preset.selectedIndex===2})
+    refresh()
+  }
+  get("vExaggeration").onchange=()=>{cam.vertical=Number(get("vExaggeration").value);scene()}
+  get("vLight").onchange=()=>{cam.light=get("vLight").checked;scene()}
+  get("vShow").onchange=()=>{cam.showBody=get("vShow").checked;scene()}
   let cacheKey = JSON.stringify(w.volume),
     grid = survey(w.volume),
     saved = reference ? survey(reference.volume) : undefined;
@@ -466,6 +484,7 @@ export function volumePage(root: HTMLElement, t: Translator) {
   );
   for (const key of lens)
     get(key).oninput = () => {
+      preset.selectedIndex=0;
       cam[key] = get(key).valueAsNumber;
       scene();
     };
@@ -474,7 +493,11 @@ export function volumePage(root: HTMLElement, t: Translator) {
     scene();
   };
   get("vHome").onclick = () => {
+    preset.selectedIndex=0;
     Object.assign(cam, camera);
+    get("vLight").checked=false;
+    get("vShow").checked=true;
+    get("vExaggeration").value="1";
     refresh();
   };
   get("vUndo").onclick = () => {
@@ -558,11 +581,12 @@ export function volumePage(root: HTMLElement, t: Translator) {
     (e) => {
       const { yaw, pitch } = cam;
       return (a) => {
+        preset.selectedIndex=0;
         cam.yaw = Math.round(
           ((yaw + (a.clientX - e.clientX) * 0.45 + 540) % 360) - 180,
         );
         cam.pitch = Math.round(
-          Math.max(5, Math.min(75, pitch + (a.clientY - e.clientY) * 0.35)),
+          Math.max(0, Math.min(90, pitch + (a.clientY - e.clientY) * 0.35)),
         );
         get("yaw").value = String(cam.yaw);
         get("pitch").value = String(cam.pitch);

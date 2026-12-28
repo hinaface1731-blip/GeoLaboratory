@@ -361,3 +361,5 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.vViews label {margin:0}
+.vViews {padding-top:0}
