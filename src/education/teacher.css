@@ -1,0 +1,208 @@
+.teacher {
+  padding: 40px 0 60px;
+  overflow-wrap: anywhere;
+}
+.teacher h1 {
+  font-size: clamp(34px, 4vw, 54px);
+  margin: 10px 0 28px;
+}
+.teacher h2 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  margin: 0 0 14px;
+  letter-spacing: -0.03em;
+}
+.teacherGrid {
+  display: grid;
+  grid-template-columns: 1.13fr 1fr;
+  gap: 6%;
+}
+.teacher section {
+  min-width: 0;
+  border-top: 2px solid var(--sea);
+  padding: 20px 0;
+}
+.teacher p {
+  color: var(--sub);
+  margin: 10px 0;
+}
+.teacher :is(label, input, select, textarea, fieldset) {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+.teacher :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  font: inherit;
+  width: 100%;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #7d978e;
+  padding: 9px 10px;
+  border-radius: 4px;
+  margin: 6px 0 15px;
+}
+.teacher :is(input, textarea) {
+  font-variant-numeric: tabular-nums;
+}
+.teacher .teacherFile input {
+  padding: 16px;
+  background: var(--paper);
+  border-style: dashed;
+}
+.teacher input::file-selector-button {
+  font: inherit;
+  margin: 0 10px 4px 0;
+  background: white;
+  cursor: pointer;
+  border: 1px solid #7d978e;
+  border-radius: 4px;
+  padding: 8px;
+}
+.teacher :is(label, summary, legend) {
+  font-weight: 500;
+}
+.teacher fieldset {
+  padding: 0 0 10px;
+  border: 0;
+}
+.teacher legend {
+  color: var(--rust);
+  padding: 10px 0;
+}
+.teacher fieldset label {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  gap: 10px;
+  cursor: pointer;
+  padding: 7px 0;
+}
+.teacher input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  accent-color: var(--sea);
+}
+.teacher summary {
+  color: var(--sea);
+  cursor: pointer;
+  padding: 12px 0;
+}
+.teacher details {
+  border-block: 1px solid var(--line);
+}
+.teacher details + details {
+  border-top: none;
+}
+.teacher li {
+  margin: 8px 0;
+}
+.teacher [hidden] {
+  display: none;
+}
+.teacherRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 12px;
+  align-items: center;
+}
+.teacherTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+.teacher button {
+  border-radius: 4px;
+  border-color: #7d978e;
+}
+.teacher button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.teacher .teacherMain {
+  background: var(--sea);
+  color: white;
+  border-color: var(--sea);
+}
+.teacher .teacherMain:hover {
+  background: #0d382d;
+}
+.teacher a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--sea);
+}
+#teacherPreview > div {
+  display: flex;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+#teacherPreview span {
+  font: 14px var(--mono);
+}
+#teacherSolve {
+  max-width: 850px;
+}
+#teacherSolve section {
+  break-inside: avoid;
+}
+.teacherFeedback {
+  padding: 12px;
+  background: var(--paper);
+}
+.teacher .teacherNote {
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 16px;
+}
+#teacherWarning,
+#teacherStatus {
+  color: var(--rust);
+}
+@media (max-width: 850px) {
+  .teacherGrid {
+    display: block;
+  }
+}
+@media (max-width: 480px) {
+  .teacherRow {
+    display: block;
+  }
+  .teacher {
+    padding-top: 24px;
+  }
+}
+@media print {
+  body:has(.teacher)
+    :is(
+      header,
+      footer,
+      .teacherTools,
+      .teacherNote,
+      .teacherFile,
+      #teacherBuild,
+      button
+    ) {
+    display: none;
+  }
+  .teacherGrid {
+    display: block;
+  }
+  .teacherGrid section:first-child {
+    display: none;
+  }
+  .teacher {
+    width: 100%;
+    padding: 0;
+  }
+  .teacher input,
+  .teacher textarea {
+    border: none;
+  }
+}
