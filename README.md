@@ -1,3 +1,23 @@
+# GeoLab · рабочая ветка следующей версии
+
+Основа — Astra 1.10.0. Это предварительная учебная сборка. [Состояние разработки](docs/PROGRESS.md) · [Результаты и ограничения](docs/REPORT_2.0.md) · [Архитектура](docs/ARCHITECTURE.md) · [Дорожная карта](docs/ROADMAP_2.0.md).
+
+В готовом комплекте запустите `python3 serve.py` (Windows — `py serve.py`) и откройте [стартовый разрез](http://127.0.0.1:8765/). Переместите скважину с 275 на 495 м. При исходной модели интервал тела составит 200–340 м от устья. Гравитация и магнитное поле относятся к отдельному источнику. Сохраните снимок в «Моих проектах», затем измените модель и сравните графики. Для работы с исходниками нужны Node.js 24, npm и Python 3. Выполните `npm ci`, затем `npm run pages` и `python3 serve.py`. Команда pages создаёт локальные файлы без публикации.
+
+In the offline package run `python3 serve.py`, then open [the cross-section](http://127.0.0.1:8765/) and switch RU to EN. Move the well to E = 495 m, compare fields and save a project. Synthetic teaching data only. This is a development build based on Astra 1.10.0.
+
+|Маршрут / Route|Задача / Activity|
+|---|---|
+|#learn · #home|Карта курса и личный прогресс / Course map and progress|
+|#lab · [#mt-inversion](docs/MT.md)|Лаборатории и неоднозначность МТЗ / Labs and MT equivalence|
+|[#ves-layers](docs/VES_LAYERS.md) · [#ert-qc](docs/ERT_QC.md)|Подавление пласта и взаимность / Layer suppression and reciprocity|
+|[#expedition](docs/ORE.md)|Бюджет, контроль и решение о бурении / Budget, QC and drilling decision|
+|[#projects](docs/ARCHITECTURE.md)|Файлы .geolab, снимки и отчёт / Projects, snapshots and report|
+|[#teacher](docs/TEACHER.md)|Варианты и журнал / Assignments and gradebook|
+|[#conference](docs/DEMO_SCRIPT.md)|Показ на шесть минут / Six-minute presentation|
+
+## Справка предыдущей версии
+
 # GeoLab · Astra 1.10
 Учебная версия RU/EN. 24 вводных опыта, 48 расчётных занятий, 6 опытов по электроразведке, 8 разборов, 3 полевые задачи и итоговая работа. Курс охватывает выбранные темы всех 18 направлений §8. Полная программа и невыполненные требования сохраняются в [матрице](docs/IMPLEMENTATION_MATRIX.md). Все численные примеры учебные. Не применять для производственных решений.
 
