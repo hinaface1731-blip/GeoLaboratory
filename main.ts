@@ -1,3 +1,7 @@
+import {projects} from "./src/projects"
+import {mountTeacher} from "./src/education/teacher"
+import {mountOre} from "./src/expeditions"
+import {mountMT,stopMT} from "./src/mt"
 import {basicPage,basicsLink} from "./basicView";
 import { arrayPage } from "./arrayView";
 import { specimenPage, circuit } from "./specimenView";
@@ -20,6 +24,9 @@ import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource/ibm-plex-serif/500.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./style.css";
+import "./src/styles/shell.css";
+import {start,bindSection} from "./src/app/start"
+import {readWorld} from "./spatial"
 import {
   createIcons,
   ArrowRight,
@@ -187,36 +194,10 @@ function list(lab = false) {
 }
 function welcome(next: number) {
   const path = resume(t);
-  const items = [
-    [
-      "book-open",
-      "learn",
-      t("Обучение", "Learn"),
-      t(
-        "От масштаба карты и истории пород до инверсии.",
-        "From map scales and rock history to inversion.",
-      ),
-    ],
-    [
-      "activity",
-      "lab",
-      t("Лаборатории", "Labs"),
-      t(
-        "Меняйте параметры и сравнивайте графики отклика.",
-        "Adjust parameters and compare response curves.",
-      ),
-    ],
-    [
-      "layers",
-      "earth",
-      t("Геологический полигон", "Field site"),
-      t(
-        "Свяжите строение недр, состав воды и данные геофизики.",
-        "Connect geology, pore water and geophysical measurements.",
-      ),
-    ],
-  ];
-  main.innerHTML = `<section class="cover"><div class="wrap"><small><i></i>${t("Интерактивные науки о Земле", "Interactive Earth science")}</small><h1>${t("Что скрыто<br>под землёй?", "What lies<br>underground?")}</h1><p>${t("Изучайте геофизику на опытах. Измеряйте поля, меняйте свойства пород и проверяйте свои гипотезы.", "Explore geophysics through experiments. Measure fields, change rock properties and test your hypotheses.")}</p><div class="startActions"><a class="primary" href="#home">${t("Начать исследование", "Start exploring")}${icon("arrow-right")}</a><a href="#${path.count ? path.link.slice(1) : done.size && next >= 0 ? "learn" + next : "demo0"}">${icon(path.count || (done.size && next >= 0) ? "book-open" : "play")}${path.count || (done.size && next >= 0) ? t("Продолжить курс", "Resume course") : t("Смотреть демо", "View demo")}</a></div></div></section><section class="wrap doors">${items.map(([symbol, url, n, p]) => `<a href="#${url}">${icon(symbol)}<div><strong>${n} ${icon("arrow-right")}</strong><span>${p}</span></div></a>`).join("")}</section><div id="fieldPlate"></div>${gallery(t)}`;
+  const last=localStorage.getItem('geolab-last-lesson')
+  const link=last&&/^(basic-[a-z0-9-]+|study-[a-z0-9-]+(~[0-9]+)?|learn[0-5])$/.test(last)?'#'+last:path.count?path.link:done.size&&next>=0?'#learn'+next:''
+  main.innerHTML=start(t,link)+'<div id="fieldPlate"></div>'+gallery(t)
+  bindSection(t,readWorld())
   fieldPlate($("#fieldPlate"), t);
 }
 function home(next: number) {
@@ -249,6 +230,7 @@ function home(next: number) {
 }
 
 function render() {
+  stopMT();
   stopStudio();
   stopForward();
   stopTraverse();
@@ -256,6 +238,7 @@ function render() {
   document.documentElement.lang = en ? "en" : "ru";
   const route = location.hash.slice(1),
     match = /^(learn|lab|demo)([0-5])$/.exec(route);
+  if (/^(basic-[a-z0-9-]+|study-[a-z0-9-]+(~[0-9]+)?|learn[0-5])$/.test(route)) localStorage.setItem('geolab-last-lesson',route)
   demo = match?.[1] === "demo";
   document.body.classList.toggle("demo", demo);
   const tabs = [
@@ -265,13 +248,14 @@ function render() {
     t("Атлас", "Atlas"),
     t("Методика", "Methods"),
     t("Полигон", "Basin"),
+    t("Экспедиция","Expedition"),
   ];
-  const active = match
+  const active = route==="mt-inversion"?"lab":route.startsWith("mission-")?"expedition":match
     ? match[1]
     : route === "library" ||
         route.startsWith("chapter-") ||
         route.startsWith("exam-") ||
-        route.startsWith("mission-") ||
+
         route.startsWith("basic-") || route.startsWith("study-")
       ? "learn"
       : [
@@ -290,7 +274,7 @@ function render() {
           : route === "volume" || route === "history"
             ? "earth"
             : route;
-  const sections = ["home", "learn", "lab", "atlas", "about", "earth"];
+  const sections = ["home", "learn", "lab", "atlas", "about", "earth","expedition"];
   const title =
     route === "field"
       ? t("Электрическое поле", "Electric field")
@@ -302,7 +286,17 @@ function render() {
             t("Науки о Земле", "Earth science"));
   document.title = title + " · GeoLab";
   $("header").innerHTML =
-    `<div class="wrap bar"><a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#194d44" d="M1 10L18 2L35 10L18 18ZM1 15L18 23L35 15V20L18 28L1 20Z"/><path fill="#b95735" d="M1 24L18 32L35 24V28L18 36L1 28Z"/></svg>GeoLab</a><nav>${sections.map((v, i) => `<a ${active === v ? 'aria-current="page" class="active"' : ""} href="#${v}">${tabs[i]}</a>`).join("")}</nav><button id="lang" aria-label="${t("RU · Переключить на английский", "EN · Switch to Russian")}">${icon("globe")}${en ? "EN" : "RU"}</button><a class="mode" href="${demo ? "#home" : "#demo0"}">${icon("monitor")}${demo ? t("Выход", "Exit") : t("Демо", "Demo")}</a></div>`;
+    `<div class="wrap bar"><a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#194d44" d="M1 10L18 2L35 10L18 18ZM1 15L18 23L35 15V20L18 28L1 20Z"/><path fill="#b95735" d="M1 24L18 32L35 24V28L18 36L1 28Z"/></svg>GeoLab</a><nav>${[1,2,6,3,5].map(i=>sections[i]).map((v) => `<a ${active === v ? 'aria-current="page" class="active"' : ""} href="#${v}">${tabs[sections.indexOf(v)]}</a>`).join("")}</nav>${demo?'':`<details class="geoMenu"><summary>${t('Ещё','More')}</summary><div>
+    <a class="mobileLink" href="#atlas">${tabs[3]}</a><a class="mobileLink" href="#earth">${tabs[5]}</a>
+    <a href="#home">${t("Мой прогресс","My progress")}</a><a href="#projects">${t("Проекты","Projects")}</a>
+    <a href="#teacher">${t("Преподавателю","Teacher")}</a><a href="#volume">${t("3D-полигон","3D basin")}</a><a href="#history">${t("История разреза","Basin history")}</a>
+    <a href="#library">${t("Библиотека","Library")}</a><a href="#about">${tabs[4]}</a><a href="#demo0">${t("Опыты на экране","Present lessons")}</a></div></details>`}<button id="lang" aria-label="${t("RU · Переключить на английский", "EN · Switch to Russian")}">${icon("globe")}${en ? "EN" : "RU"}</button><a class="mode" href="${demo ? "#home" : "#demo0"}">${icon("monitor")}${demo ? t("Выход", "Exit") : t("Демо", "Demo")}</a></div>`;
+  const menu=document.querySelector<HTMLDetailsElement>(".geoMenu")
+  if(menu) {
+    menu.onkeydown=e=>{if(e.key==="Escape"){menu.open=false;menu.querySelector("summary")?.focus()}}
+    menu.onclick=e=>{if((e.target as Element).closest("a"))menu.open=false}
+    menu.addEventListener("focusout",e=>{if(!menu.contains(e.relatedTarget as Node))menu.open=false})
+  }
   if (demo && document.fullscreenEnabled) {
     const full = document.createElement("button");
     full.id = "fullDemo";
@@ -328,6 +322,14 @@ function render() {
     render();
     $("#lang").focus({ preventScroll: true });
   };
+  if(route==="projects"){document.title=t("Проекты","Projects")+" · GeoLab";projects(main,en);icons();return}
+  if(route==="teacher"){document.title=t("Преподавателю","Teacher")+" · GeoLab";mountTeacher(main,en);icons();return}
+  if(route==="expedition" || route==="mt-inversion") {
+    document.title=(route==="expedition"?t("Экспедиция","Expedition"):t("Инверсия МТЗ","MT inversion"))+" · GeoLab";
+    (route==="expedition"?mountOre:mountMT)(main,en);
+    icons();
+    return;
+  }
   if (/^chapter-[1-8]$/.test(route)) {
     notebook(main, t, Number(route.slice(-1)) - 1);
     icons();
@@ -408,7 +410,7 @@ function render() {
     return;
   }
   if (route === "about") {
-    main.innerHTML = `<article><h1>${tabs[4]}</h1><small>GeoLab · Astra 1.0</small><p>${t("Учебная версия для самостоятельной работы. Параметры синтетических моделей и варианты заданий сохраняются в браузере. Загруженные наблюдения обрабатываются локально. Ограничения каждой модели указаны рядом с опытом.", "Teaching edition for independent study. Model parameters and assignments are stored in this browser. Imported observations are processed locally. Each experiment lists its assumptions.")}</p>
+    main.innerHTML = `<article><h1>${tabs[4]}</h1><small>GeoLab · Astra 1.10</small><p>${t("Учебная версия для самостоятельной работы. Параметры синтетических моделей и варианты заданий сохраняются в браузере. Загруженные наблюдения обрабатываются локально. Ограничения каждой модели указаны рядом с опытом.", "Teaching edition for independent study. Model parameters and assignments are stored in this browser. Imported observations are processed locally. Each experiment lists its assumptions.")}</p>
  <a href="#library">${t("Библиотека и источники", "Library and sources")} →</a>
  <h3>${t("Проверка расчётов", "Numerical validation")}</h3><p>${t("Для двух блочных моделей ЭРТ максимальное расхождение с pyGIMLi на 44 точках составило 0,184 %. На профиле базового разлома оно составило 0,216 %. Для полупространства TEM выполнено сравнение с Geoana на 39 отсчётах. Эти оценки относятся только к проверенным случаям.", "Across 44 samples for two ERT blocks, maximum relative difference from pyGIMLi was 0.184%. On the reference fault profile it was 0.216%. Half-space TEM was compared against Geoana at 39 samples. These checks apply only to the cases tested.")}</p><p>${t("Учебные расчёты в СИ. Схема горного массива на обложке иллюстративна. ВЭЗ и МТ рассчитаны для горизонтальных изотропных слоёв без рельефа, μ = μ₀. Пренебрегаем токами смещения.", "Educational SI calculations. The mountain block is illustrative. VES and MT assume horizontal isotropic layers without terrain, μ = μ₀ and negligible displacement current.")}</p>${labels()
    .map(([n, , , f, e]) => `<h3>${n}</h3><b>${f}</b><p>${e}</p>`)
@@ -427,6 +429,7 @@ function render() {
   }
   main.innerHTML = `<section class="wrap syllabus"><div class="heading"><h2>${tabs[2]}</h2><input type="search" aria-label="${t("Поиск по темам", "Search topics")}" placeholder="${t("Поиск по темам", "Search topics")}"></div>
  <a class="row studioLink" href="#ves" data-search="ВЭЗ VES Веннер Wenner Шлюмберже Schlumberger инверсия inversion 1D"><span class="num">1D</span>${miniature(2)}<div><strong>${t("Многослойное ВЭЗ", "Layered VES")}</strong><div class="muted">${t("Три слоя, две установки и слепая инверсия", "Three layers, two arrays and blind inversion")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
+ <a class="row" href="#mt-inversion" data-search="МТЗ АМТЗ MT AMT"><span class="num">1D</span>${miniature(4)}<div><strong>${t('Неоднозначность инверсии МТЗ','MT inversion ambiguity')}</strong><div class="muted">${t('Сравните решения по сопротивлению и фазе','Compare resistivity and phase solutions')}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
  ${surveyLinks(t)}${list(true)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
   $("input").oninput = () => {
     const value = ($("input") as HTMLInputElement).value.toLowerCase().trim();

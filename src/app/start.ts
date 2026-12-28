@@ -1,0 +1,217 @@
+import { borehole, fieldSolver, readWorld, type World } from "../../spatial";
+import {
+  outcrop,
+  colour,
+  identify,
+  tilt,
+  stretch,
+  X,
+  Y,
+  width,
+  height,
+  type Property,
+} from "../visualization/outcrop";
+type T = (ru: string, en: string) => string;
+const $ = <E extends HTMLElement = HTMLElement>(s: string) =>
+  document.querySelector<E>(s)!;
+export function sectionMarkup(t: T, w: World) {
+  return `<div class="geoPlate">
+ <div class="geoTools">
+ <select id="geoProperty" aria-label="${t("Свойство пород", "Rock property")}"><option value="rock">${t("Породы", "Rocks")}</option><option value="density">${t("Плотность", "Density")}</option><option value="rho">${t("Сопротивление", "Resistivity")}</option></select>
+ <select id="geoField" aria-label="${t("Поле тела", "Source field")}"><option value="none">${t("Без поля", "No field")}</option><option value="g">${t("Гравитация", "Gravity")}</option><option value="delta">${t("Магнитное поле", "Magnetics")}</option></select>
+ <a href="#volume" aria-label="${t("Открыть 3D-полигон", "Open 3D basin")}">3D <i data-lucide="layers"></i></a></div>
+ <div id="geoScene">
+ <canvas width="1536" height="1032" aria-hidden="true"></canvas>
+ <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${t("Разрез с разломом на 400 м, песчаником и отдельным телом", "Section with fault at 400 m, sandstone and an isolated source")}">
+ <g id="geoCurve"></g><g id="geoPin"></g>
+ <g fill="#203e37" font-size="21" font-family="IBM Plex Mono,monospace">
+ ${[0, 200, 400, 600, 800].map((x) => `<text x="${X + x}" y="${Y + tilt * x + stretch * 440 + 32}" text-anchor="middle">${x}${x === 800 ? t(" м", " m") : ""}</text>`).join("")}
+ <path fill="#143f35" d="M898 98l62 -42 -30 38 1 -16Z"/><text x="965" y="55">N</text>
+ </g></svg>
+ <div id="geoTip" hidden></div></div>
+ <div id="geoLegend"></div>
+ <div class="geoScale">N ${w.volume.line} ${t("м · косая проекция · масштаб Z 0,88×", "m · oblique projection · Z scale 0.88×")}</div>
+ </div>`;
+}
+export function wellMarkup(t: T, w: World) {
+  return `<div class="geoWell"><label for="wellX">${t("Скважина", "Borehole")} <span>E</span> <input id="wellX" type="number" step="5" min="0" max="800" value="${w.basin.station}"> ${t("м", "m")}</label>
+ <button id="geoReset" title="${t("Исходное положение", "Initial position")}" aria-label="${t("Вернуть скважину", "Reset borehole")}"><i data-lucide="rotate-ccw"></i></button>
+ <input aria-label="${t("Координата скважины, м", "Borehole position, m")}" type="range" min="0" max="800" step="5" id="wellRange" value="${w.basin.station}">
+ <div role="status" id="geoResult"></div></div>`;
+}
+export function bindSection(t: T, w: World, save = true) {
+  const v = w.volume,
+    n = v.line,
+    scene = $("#geoScene"),
+    field = $<HTMLSelectElement>("#geoField"),
+    prop = $<HTMLSelectElement>("#geoProperty"),
+    canvas = $<HTMLCanvasElement>("#geoScene canvas");
+  const initial = w.basin.station,
+    number = $<HTMLInputElement>("#wellX"),
+    range = $<HTMLInputElement>("#wellRange");
+  const m = t(" м", " m"),
+    names = [
+      t("Покров", "Cover"),
+      t("Песчаник", "Sandstone"),
+      t("Гранит", "Granite"),
+      t("Тело", "Body"),
+    ];
+  let visible = true;
+  function pin(x: number, store = true) {
+    x = Math.max(0, Math.min(800, Math.round(x / 5) * 5));
+    w.basin.station = x;
+    number.value = range.value = String(x);
+    const { intervals, hit, surface } = borehole(w),
+      data = fieldSolver(v).sample(x, n);
+    const z = Y + tilt * x + stretch * surface,
+      bottom = stretch * (440 - surface);
+    $("#geoPin").innerHTML = `<g transform="translate(${X + x},${z})">
+   <path d="M0 0V${bottom}" stroke="#fff9db" stroke-width="8"/><path d="M0 0V${bottom}" stroke="#132c29" stroke-width="4" stroke-dasharray="11 6"/>
+   <g stroke="#fffae9" stroke-width="8" fill="none"><path id="geoRig" d="M-23 0H23M-17 0L-4 -65H4L17 0M-13 -17L10 -34H-10L13 -17ZM-10 -34L6 -50H-6L10 -34M-8 -66H8"/></g>
+   <use href="#geoRig" stroke="#a63b16" stroke-width="4" fill="none"/><circle r="8" fill="#d55c24" stroke="white" stroke-width="3"/>
+   <path d="M-33 -35h-24l8 -8m-8 8 8 8M33 -35h24l-8 -8m8 8-8 8" fill="none" id="geoArrow" stroke="#194d43" stroke-width="3"/>
+   
+   </g>`;
+    const a = intervals[1];
+    $("#geoResult").innerHTML =
+      `<span>${t("Песчаник от устья", "Sandstone from collar")}</span><b>${a.from.toFixed(1)}–${a.to.toFixed(1)}${m}</b>
+  ${visible ? `<span>${t("Интервал тела", "Body interval")}</span><b>${hit ? intervals[3].from.toFixed(1) + "–" + intervals[3].to.toFixed(1) + m : t("Нет", "None")}</b>` : ""}
+  ${field.value === "none" ? "" : `<span>${field.value === "g" ? "Δg" : "ΔT"}</span><b>${field.value === "g" ? data.g.toFixed(5) + t(" мГал", " mGal") : data.delta.toFixed(2) + t(" нТл", " nT")}</b>`}`;
+    if (store && save)
+      try {
+        localStorage.setItem("geolab-basin/1", JSON.stringify(w.basin));
+      } catch {
+        $("#geoResult").append(t("Не сохранено", "Unsaved"));
+      }
+  }
+  function curve() {
+    const key =
+      field.value === "none" ? null : field.value === "g" ? "g" : "delta";
+    let line = "";
+    if (key) {
+      const solver = fieldSolver(v),
+        points = Array.from(
+          { length: 161 },
+          (_, i) => solver.sample(i * 5, n)[key],
+        );
+      const max = Math.max(...points),
+        min = Math.min(...points);
+      const y = (a: number) => 18 + (85 * (max - a)) / (max - min || 1);
+      line = `<rect x="4" y="2" width="877" height="118" fill="#f7f8f5" opacity=".96"/>
+    <path d="M${X} 18H854M${X} 103H854" stroke="#8ca29a" stroke-dasharray="6 4"/>
+    <path d="M${points.map((a, i) => [X + i * 5, y(a)].join(" ")).join("L")}" fill="none" stroke="#9e4125" stroke-width="4"/>
+    <g fill="#1c4439" font-size="20"><text x="60" y="38">${max.toPrecision(3)}</text><text x="60" y="99">${min.toPrecision(3)}</text>
+    <text x="716" y="34">${key === "g" ? t("Δg, мГал", "Δg, mGal") : t("ΔT, нТл", "ΔT, nT")}</text></g>`;
+    }
+    $("#geoCurve").innerHTML = line;
+    pin(w.basin.station, false);
+  }
+  function draw(show = true) {
+    visible = show;
+    const key = prop.value as Property;
+    outcrop(canvas, w, key, show);
+    $("#geoLegend").innerHTML = names
+      .slice(0, show ? 4 : 3)
+      .map(
+        (name, k) =>
+          `<span><i style="background:${colour(w, key, k)}"></i>${name}</span>`,
+      )
+      .join("");
+    if (key !== "rock")
+      $("#geoLegend").insertAdjacentHTML(
+        "beforeend",
+        `<span>${key === "density" ? t("300–4500 кг/м³", "300–4500 kg/m³") : t("10–5000 Ом·м (log)", "10–5000 Ω·m (log)")}</span>`,
+      );
+    curve();
+  }
+  function pointer(e: PointerEvent, move: boolean) {
+    const r = scene.getBoundingClientRect();
+    const x = Math.max(
+        0,
+        Math.min(800, ((e.clientX - r.left) * width) / r.width - X),
+      ),
+      y = ((e.clientY - r.top) * height) / r.height;
+    const key = identify(w, x, y),
+      tip = $("#geoTip");
+    tip.hidden = true;
+    if (move) {
+      pin(x);
+      return;
+    }
+    if (key === null || (key === 3 && !visible)) return;
+    const a = borehole({ ...w, basin: { ...w.basin, station: x } }).intervals[
+      key
+    ];
+    tip.textContent =
+      names[key] +
+      " · " +
+      a.density.toFixed(0) +
+      t(" кг/м³", " kg/m³") +
+      " · " +
+      a.rho.toFixed(1) +
+      t(" Ом·м", " Ω·m");
+    tip.hidden = false;
+    tip.style.left =
+      Math.max(
+        0,
+        Math.min(
+          r.width - tip.offsetWidth,
+          e.clientX - r.left - tip.offsetWidth / 2,
+        ),
+      ) + "px";
+    tip.style.top =
+      Math.max(0, e.clientY - r.top - tip.offsetHeight - 12) + "px";
+  }
+  scene.onpointerdown = (e) => {
+    if (e.button === 0) {
+      scene.setPointerCapture(e.pointerId);
+      pointer(e, true);
+    }
+  };
+  scene.onpointermove = (e) => pointer(e, scene.hasPointerCapture(e.pointerId));
+  scene.onpointerleave = () => {
+    $("#geoTip").hidden = true;
+  };
+  number.onchange = () =>
+    pin(number.value === "" ? w.basin.station : +number.value);
+  range.oninput = () => pin(+range.value);
+  $("#geoReset").onclick = () => pin(initial);
+  prop.onchange = () => draw(visible);
+  field.onchange = curve;
+  draw();
+  return { pin, draw };
+}
+export function start(t: T, resume: string) {
+  const w = readWorld();
+  return `<section class="cover geoStart"><div class="geoSpread">
+ <div class="geoIntro"><small><i></i>${t("Интерактивная геология", "Interactive geology")}</small>
+ <h1>${t("Что скрыто<br>под землёй?", "What lies<br>underground?")}</h1>
+ <p>${t("Передвиньте скважину на разрезе. Где она пересечёт рудное тело и где залегает водоносный песчаник?", "Move the borehole on the section. Where will it strike the ore body, and how deep is the aquifer?")}</p></div>
+ ${sectionMarkup(t, w)}
+ <div class="geoControls">${wellMarkup(t, w)}
+ <div class="geoActions"><a class="geoGo" href="${resume || "#learn"}">${resume ? t("Продолжить занятие", "Resume lesson") : t("Начать обучение", "Start learning")} <i data-lucide="arrow-right"></i></a>
+ <a class="primary" href="#home">${t("Мой прогресс", "My progress")}</a></div></div>
+ </div></section>
+ <div class="geoPaths">${[
+   [
+     "lab",
+     t("Открыть лабораторию", "Open laboratory"),
+     t("ВЭЗ, МТЗ и другие методы", "VES, MT and more"),
+   ],
+   [
+     "expedition",
+     t("Отправиться в экспедицию", "Start expedition"),
+     t("Поиск руды с ограниченным бюджетом", "Explore for ore on a budget"),
+   ],
+   [
+     "projects",
+     t("Мои проекты", "My projects"),
+     t("Снимки модели, данные и отчёты", "Model snapshots, data and reports"),
+   ],
+ ]
+   .map(
+     ([url, name, hint]) =>
+       `<a href="#${url}"><strong>${name} <i data-lucide="arrow-right"></i></strong><span>${hint}</span></a>`,
+   )
+   .join("")}</div>`;
+}

@@ -1,3 +1,4 @@
+import {parseState,type State} from "./src/projects/ves";
 import {
   curve,
   sensitivities,
@@ -14,16 +15,6 @@ import {
 import { surveys } from "./surveys";
 import "./studio.css";
 
-type State = {
-  prior?: Model;
-  array: ArrayType;
-  blind: boolean;
-  model: Model;
-  task: number;
-  seed: number;
-  noise: number;
-  lambda: number;
-};
 type Score = ReturnType<typeof evaluate>;
 type Run = { prior: Model; scores: Score[]; reason: string; lambda: number };
 const initial = (): State => ({
@@ -39,26 +30,6 @@ const key = "geolab.ves.v1";
 const defaults = [80, 50, 200, 25, 50];
 const names = ["ρ₁", "ρ₂", "ρ₃", "h₁", "h₂"];
 const fmt = (n: number) => Number(n.toPrecision(4)).toString();
-function parseState(raw: string): State {
-  const v = JSON.parse(raw);
-  if (
-    v &&
-    valid(v.model) &&
-    (v.prior === undefined || valid(v.prior)) &&
-    ["W", "S"].includes(v.array) &&
-    typeof v.blind === "boolean" &&
-    [0, 1, 2].includes(v.task) &&
-    [1, 3, 5, 10].includes(v.noise) &&
-    [0, 1, 10, 100].includes(v.lambda) &&
-    Number.isInteger(v.seed) &&
-    v.seed >= 1 &&
-    v.seed <= 9999
-  ) {
-    const { model, array, blind, task, noise, lambda, seed } = v;
-    return { model, array, blind, task, noise, lambda, seed, prior: v.prior };
-  }
-  throw RangeError("VES schema");
-}
 function read(): State {
   try {
     return parseState(localStorage.getItem(key) || "null");

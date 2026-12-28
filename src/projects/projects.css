@@ -1,0 +1,167 @@
+.project2 {
+  padding: 40px 0;
+}
+.project2 h1 {
+  font-size: clamp(35px, 5vw, 58px);
+}
+.project2 h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 24px 0 10px;
+}
+.project2 h2:first-child {
+  margin-top: 0;
+}
+.project2 p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--sub);
+  margin: 10px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.projectBody {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: 5%;
+  border-block: 1px solid var(--line);
+  margin: 26px 0;
+  padding: 26px 0;
+}
+.project2 label {
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+.projectJournal input,
+.projectJournal textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid #96a9a0;
+  background: var(--paper);
+  font: inherit;
+  border-radius: 4px;
+  padding: 10px;
+  resize: vertical;
+  color: var(--ink);
+}
+.reportActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.reportActions label {
+  margin: 0;
+}
+.reportActions select,
+.reportActions button,
+.project2 button {
+  height: 42px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font:
+    500 15px "IBM Plex Sans",
+    sans-serif;
+}
+.project2 a {
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.projectTable {
+  overflow: auto;
+  margin: 15px 0;
+}
+.projectTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 14px var(--mono);
+}
+.projectTable th,
+.projectTable td {
+  padding: 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.projectTable th:first-child,
+.projectTable td:first-child {
+  text-align: left;
+}
+.profile2 {
+  background: white;
+}
+.profile2:fullscreen {
+  overflow: auto;
+  padding: 3vw;
+}
+.surveyFrame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+.surveyCursor {
+  font: 14px var(--mono);
+}
+.printText {
+  display: none;
+}
+@media (max-width: 740px) {
+  .projectBody {
+    display: block;
+  }
+  .projectJournal {
+    margin-bottom: 28px;
+  }
+  .project2 {
+    padding-top: 20px;
+  }
+  .projectTable th,
+  .projectTable td {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .reportActions button {
+    font-size: 14px;
+    padding: 6px 9px;
+  }
+}
+@media print {
+  body:has(.project2) header,
+  .project2
+    :is(
+      button,
+      input,
+      textarea,
+      .projectHistory,
+      .reportActions,
+      #projectStatus,
+      a
+    ) {
+    display: none;
+  }
+  .projectBody {
+    display: block;
+  }
+  .project2 .printText {
+    display: block;
+    white-space: pre-wrap;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .project2,
+  .projectTable {
+    width: 100%;
+    overflow: visible;
+  }
+  .project2 tr,
+  .project2 h2,
+  .surveyFrame {
+    break-inside: avoid;
+  }
+  .project2 h2 {
+    break-after: avoid;
+  }
+}
