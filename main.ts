@@ -1,3 +1,4 @@
+import {conference,stopConference} from "./src/app/conference"
 import {projects} from "./src/projects"
 import {mountTeacher} from "./src/education/teacher"
 import {mountOre} from "./src/expeditions"
@@ -231,6 +232,7 @@ function home(next: number) {
 
 function render() {
   stopMT();
+  stopConference();
   stopStudio();
   stopForward();
   stopTraverse();
@@ -239,7 +241,7 @@ function render() {
   const route = location.hash.slice(1),
     match = /^(learn|lab|demo)([0-5])$/.exec(route);
   if (/^(basic-[a-z0-9-]+|study-[a-z0-9-]+(~[0-9]+)?|learn[0-5])$/.test(route)) localStorage.setItem('geolab-last-lesson',route)
-  demo = match?.[1] === "demo";
+  demo = match?.[1] === "demo" || route==="conference";
   document.body.classList.toggle("demo", demo);
   const tabs = [
     t("Главная", "Home"),
@@ -290,7 +292,7 @@ function render() {
     <a class="mobileLink" href="#atlas">${tabs[3]}</a><a class="mobileLink" href="#earth">${tabs[5]}</a>
     <a href="#home">${t("Мой прогресс","My progress")}</a><a href="#projects">${t("Проекты","Projects")}</a>
     <a href="#teacher">${t("Преподавателю","Teacher")}</a><a href="#volume">${t("3D-полигон","3D basin")}</a><a href="#history">${t("История разреза","Basin history")}</a>
-    <a href="#library">${t("Библиотека","Library")}</a><a href="#about">${tabs[4]}</a><a href="#demo0">${t("Опыты на экране","Present lessons")}</a></div></details>`}<button id="lang" aria-label="${t("RU · Переключить на английский", "EN · Switch to Russian")}">${icon("globe")}${en ? "EN" : "RU"}</button><a class="mode" href="${demo ? "#home" : "#demo0"}">${icon("monitor")}${demo ? t("Выход", "Exit") : t("Демо", "Demo")}</a></div>`;
+    <a href="#library">${t("Библиотека","Library")}</a><a href="#about">${tabs[4]}</a><a href="#demo0">${t("Опыты на экране","Present lessons")}</a></div></details>`}<button id="lang" aria-label="${t("RU · Переключить на английский", "EN · Switch to Russian")}">${icon("globe")}${en ? "EN" : "RU"}</button><a class="mode" href="${demo ? "#home" : "#conference"}">${icon("monitor")}${demo ? t("Выход", "Exit") : t("Демо", "Demo")}</a></div>`;
   const menu=document.querySelector<HTMLDetailsElement>(".geoMenu")
   if(menu) {
     menu.onkeydown=e=>{if(e.key==="Escape"){menu.open=false;menu.querySelector("summary")?.focus()}}
@@ -322,6 +324,7 @@ function render() {
     render();
     $("#lang").focus({ preventScroll: true });
   };
+  if(route==="conference"){document.title=t("Демонстрация","Conference")+" · GeoLab";conference(main,t);icons();return}
   if(route==="projects"){document.title=t("Проекты","Projects")+" · GeoLab";projects(main,en);icons();return}
   if(route==="teacher"){document.title=t("Преподавателю","Teacher")+" · GeoLab";mountTeacher(main,en);icons();return}
   if(route==="expedition" || route==="mt-inversion") {
