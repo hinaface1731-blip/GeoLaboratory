@@ -1,4 +1,5 @@
 import {
+  elevation,
   intersection,
   borehole,
   fieldSolver,
@@ -26,11 +27,11 @@ export function sectionMarkup(t: T, w: World) {
  <select id="geoProperty" aria-label="${t("Свойство пород", "Rock property")}"><option value="rock">${t("Породы", "Rocks")}</option><option value="density">${t("Плотность", "Density")}</option><option value="rho">${t("Сопротивление", "Resistivity")}</option></select>
  <select id="geoField" aria-label="${t("Поле тела", "Source field")}"><option value="none">${t("Без поля", "No field")}</option><option value="g">${t("Гравитация", "Gravity")}</option><option value="delta">${t("Магнитное поле", "Magnetics")}</option></select>
  <a href="#volume" aria-label="${t("Открыть 3D-полигон", "Open 3D basin")}">3D <i data-lucide="layers"></i></a></div>
- <div id="geoGraph" hidden><svg viewBox="0 0 1024 134" role="img" aria-label="${t("Поле вдоль разреза, от 0 до 800 м", "Field along section, 0 to 800 m")}"><g id="geoCurve"></g><g id="geoMarker"></g></svg></div>
+ <div id="geoGraph" hidden><svg viewBox="0 0 1024 134" role="img" aria-label="${t("Поле вдоль разреза, от 0 до 800 м", "Field along section, 0 to 800 m")}"><g id="geoCurve"></g><g id="geoMarker"></g><g id="traceHover"></g></svg><output id="traceReading" hidden></output></div>
  <div id="geoScene">
  <canvas width="1536" height="1032" aria-hidden="true"></canvas>
  <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${t("Геологический разрез", "Geological section")}">
- <g id="geoPin"></g>
+ <g id="traceDepth"></g><g id="geoPin"></g>
  <g fill="#203e37" font-size="21" font-family="IBM Plex Mono,monospace">
  ${[0, 200, 400, 600, 800].map((x) => `<text x="${X + x}" y="${Y + tilt * x + stretch * 440 + 32}" text-anchor="middle">${x}${x === 800 ? t(" м", " m") : ""}</text>`).join("")}
  <g font-size="22" text-anchor="end">
@@ -82,7 +83,7 @@ export function bindSection(t: T, w: World, save = true) {
    <g stroke="#fffae9" stroke-width="8" fill="none"><path id="geoRig" d="M-23 0H23M-17 0L-4 -65H4L17 0M-13 -17L10 -34H-10L13 -17ZM-10 -34L6 -50H-6L10 -34M-8 -66H8"/></g>
    <use href="#geoRig" stroke="#a63b16" stroke-width="4" fill="none"/><circle r="8" fill="#d55c24" stroke="white" stroke-width="3"/>
    <path d="M-33 -35h-24l8 -8m-8 8 8 8M33 -35h24l-8 -8m8 8-8 8" fill="none" id="geoArrow" stroke="#194d43" stroke-width="3"/>
-   
+
    </g>`;
     $("#geoMarker").innerHTML = trace.length
       ? `<path d="M${X + x} 10V124" stroke="#163f38" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${X + x}" cy="${trace[x / 5]}" r="8" stroke="white" stroke-width="3" fill="#143f35"/>`
@@ -103,6 +104,7 @@ export function bindSection(t: T, w: World, save = true) {
     const key =
       field.value === "none" ? null : field.value === "g" ? "g" : "delta";
     let line = "";
+    clearTrace();
     trace = [];
     $("#geoGraph").hidden = !key;
     if (key) {
@@ -200,6 +202,42 @@ export function bindSection(t: T, w: World, save = true) {
     tip.style.top =
       Math.max(0, e.clientY - r.top - tip.offsetHeight - 12) + "px";
   }
+  const graph = $("#geoGraph");
+  function clearTrace() {
+    $("#traceHover").replaceChildren();
+    $("#traceDepth").replaceChildren();
+    $("#traceReading").hidden = true;
+  }
+  function track(e: PointerEvent) {
+    const box = graph.getBoundingClientRect();
+    const index = Math.round(
+      (((e.clientX - box.left) * width) / box.width - X) / 5,
+    );
+    if (!Number.isFinite(trace[index])) {
+      clearTrace();
+      return;
+    }
+    const x = index * 5,
+      u = X + x;
+    const z = Y + tilt * x;
+    const f = fieldSolver(v).sample(x, n);
+    const val =
+      field.value === "g"
+        ? f.g.toFixed(5) + t(" мГал", " mGal")
+        : f.delta.toFixed(2) + t(" нТл", " nT");
+    $("#traceHover").innerHTML =
+      `<circle cx="${u}" cy="${trace[index]}" r="10" fill="#99451e" stroke="white" stroke-width="3"/>`;
+    const path = `M${u} ${z - stretch * elevation(v, x, n)} V${z + stretch * 440}`;
+    $("#traceDepth").innerHTML =
+      `<path d="${path}" stroke="white" stroke-width="6"/><path d="${path}" stroke="#80350d" stroke-dasharray="6 4" stroke-width="3"/>`;
+    const read = $("#traceReading");
+    read.hidden = false;
+    read.textContent = "E " + x + m + " · " + val;
+    if (e.button === 0 && e.type === "pointerdown") pin(x);
+  }
+  graph.onpointermove = graph.onpointerdown = track;
+  graph.onpointerleave = clearTrace;
+  graph.onpointercancel = clearTrace;
   scene.onpointerdown = (e) => {
     if (e.button === 0) {
       scene.setPointerCapture(e.pointerId);

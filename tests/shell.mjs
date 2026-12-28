@@ -45,6 +45,14 @@ try {
   await p.selectOption("#geoField", "g");
   await p.selectOption("#geoProperty", "density");
   await snap("density");
+  const box = await p.locator("#geoGraph svg").boundingBox();
+  await p.mouse.move(box.x + (box.width * 354) / 1024, box.y + box.height / 2);
+  assert.match(await p.innerText("#traceReading"), /E 300 /);
+  assert.equal(await p.inputValue("#wellX"), "495");
+  assert.equal(await p.locator("#traceDepth path").count(), 2);
+  await p.mouse.down();
+  await p.mouse.up();
+  assert.equal(await p.inputValue("#wellX"), "300");
   await p.click("#geoReset");
   assert.equal(await p.inputValue("#wellX"), "275");
   await p.locator("#wellRange").press("ArrowRight");

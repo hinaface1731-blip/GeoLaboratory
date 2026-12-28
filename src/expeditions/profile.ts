@@ -83,7 +83,7 @@ export function profile(
  <text x="183" text-anchor="end" y="510">95</text>
  <text x="183" text-anchor="end" y="565">150</text>
  <circle cx="${X(selected.x)}" cy="501" r="35" fill="#145441"/>
- 
+
  <circle cx="${X(other.x)}" cy="501" r="35" fill="none" stroke="#80583b" stroke-width="4" stroke-dasharray="8 6"/>
  ${hole ? `<path d="M${X(line[s.run.point])} 401v155" stroke="#ad3817" stroke-width="6"/>` : ""}
  <text text-anchor="middle" x="${X(selected.x)}" y="511" style="fill:white;paint-order:stroke;stroke:#145441;stroke-width:4">${tag(j)}</text>

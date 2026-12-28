@@ -197,7 +197,7 @@ export function conference(root: HTMLElement, t: T) {
       (e) => {
         if (
           (e.target as Element).closest(
-            "#wellRange,#wellX,#geoReset,#geoScene",
+            "#wellRange,#wellX,#geoReset,#geoScene,#geoGraph",
           ) &&
           (event !== "pointermove" || (e as PointerEvent).buttons)
         ) {
