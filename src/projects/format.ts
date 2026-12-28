@@ -138,7 +138,21 @@ function load<T>(key: string, parse: (a: unknown) => T, fallback: T): T {
   return fallback;
 }
 const solutionKey = "geolab-mt-result/1";
-export function current(solution?: Project["solution"]) {
+export function cacheSolution(
+  mt: Project["mt"],
+  fit: NonNullable<Project["solution"]>,
+) {
+  try {
+    const tag = JSON.stringify([
+      mt,
+      mt.source === "basin" ? readWorld().basin : null,
+    ]);
+    localStorage.setItem(solutionKey, JSON.stringify({ tag, fit }));
+  } catch {
+    // The lab can still export its own result without persistent storage.
+  }
+}
+export function current() {
   const world = readWorld();
   const mt = load(storageKey, parseMT, parseMT(initial));
   const tag = JSON.stringify([mt, mt.source === "basin" ? world.basin : null]);
@@ -150,12 +164,6 @@ export function current(solution?: Project["solution"]) {
     },
     null,
   );
-  if (solution)
-    try {
-      localStorage.setItem(solutionKey, JSON.stringify({ tag, fit: solution }));
-    } catch {
-      /* available in memory */
-    }
   return readProject({
     format,
     units: "SI",
@@ -169,7 +177,7 @@ export function current(solution?: Project["solution"]) {
     history: load(archiveKey, (v) => checkHistory(v as Snapshot[]), []),
     ves: load(ves, (v) => parseState(JSON.stringify(v)), null),
     mt,
-    solution: solution ?? cached,
+    solution: cached,
     ore: load(oreKey, validateOre, null),
   });
 }

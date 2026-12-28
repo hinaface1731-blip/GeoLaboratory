@@ -7,7 +7,6 @@ import {
   sample,
   evaluate,
   type Run,
-  type Survey,
   threshold,
   gridR,
   gridH,
@@ -15,33 +14,7 @@ import {
 import { parseMT, initial, storageKey, type State } from "./state.ts";
 import { fmt, map, spectra, palette, pattern } from "./plot.ts";
 
-let last:
-  | {
-      settings: State;
-      survey: Survey;
-      obs: Run["obs"];
-      fits: Run["fits"];
-      count: number;
-    }
-  | undefined;
-export function mtReport() {
-  if (!last) return;
-  try {
-    if (JSON.stringify(load()) !== JSON.stringify(last.settings)) return;
-    if (last.settings.source === "basin") {
-      const { model } = basinStation();
-      if (
-        model[3] !== last.survey.top ||
-        model[4] !== last.survey.truth.h ||
-        model[1] !== last.survey.truth.r
-      )
-        return;
-    }
-    return structuredClone(last);
-  } catch {
-    return;
-  }
-}
+import { cacheSolution } from "../projects/format";
 let worker: Worker | undefined;
 let observer: ResizeObserver | undefined;
 export function stopMT() {
@@ -255,7 +228,7 @@ export function mountMT(root: HTMLElement, en: boolean) {
   function show(result: Run) {
     run = result;
     const { count, fits, path, sensitivities } = result;
-    last = { settings: c, survey, obs, fits, count };
+    cacheSolution(c, fits[0].m);
     const [a, b] = fits;
     get("result").hidden = get("report").hidden = false;
     get("status").textContent =
@@ -381,7 +354,6 @@ export function mountMT(root: HTMLElement, en: boolean) {
       worker = undefined;
     }
     run = undefined;
-    last = undefined;
     survey = c.source === "basin" ? basin : target;
     obs = sample(survey, c);
     start = evaluate(c.start, survey.top, obs, c);

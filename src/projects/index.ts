@@ -8,7 +8,6 @@ import {
   type Journal,
   type Project,
 } from "./format";
-import { mtReport } from "../mt";
 import { profile, download } from "../visualization/profile";
 import "./projects.css";
 
@@ -16,7 +15,7 @@ export function projects(root: HTMLElement, en: boolean) {
   const t = (ru: string, eng: string) => (en ? eng : ru);
   const get = <E extends HTMLElement = HTMLElement>(s: string) =>
     root.querySelector<E>(s)!;
-  const p = current(mtReport()?.fits[0].m);
+  const p = current();
   const { world: w, journal: j } = p;
   const r = results(p);
   const fields: Record<keyof Journal, string> = {
