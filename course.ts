@@ -1,3 +1,4 @@
+import { hint, sensitivity } from "./src/education/feedback";
 import {basicMap,basicsLink,playSweep,prerequisite} from "./basicView";
 import { sketch } from "./studySketch";
 import {
@@ -282,6 +283,7 @@ export function study(main: HTMLElement, t: T, slug: string) {
     t("Исследование", "Research"),
   ][Math.floor(c / 2)];
   const independent = t("Задача", "Exercise");
+  const secant = sensitivity(d, ex.example);
   main.innerHTML = `<article class="wrap study">
  <div class="studyTrail"><a href="#learn">← ${t("Карта курса", "Course map")}</a><a href="#chapter-${c + 1}">${tr(chapters[c])} · ${num(i + 1)} / ${topics.length} →</a></div>
  <small><i></i>${level} · ${8 + c * 2} ${t("мин", "min")}</small><h1>${title}</h1>
@@ -293,7 +295,12 @@ export function study(main: HTMLElement, t: T, slug: string) {
  <div class="studyActions">${[t("Вырастет", "Rise"), t("Уменьшится", "Fall"), t("Не изменится", "No change")].map((v, j) => `<button data-forecast="${j}" aria-pressed="false">${v}</button>`).join("")}</div>
  <p id="forecastNote" role="status"></p>
  <div class="studyTheory"><small>02 · ${t("Разбор", "Explanation")}</small><h2>${t("Откуда берётся результат", "How it works")}</h2>
- <p>${tr(d.why)}</p><div class="equation">${d.formula}</div><p>${t("Пример", "Worked example")} · ${tr(d.x)} = ${ex.example} → ${tr(d.y)} = ${f(d.calc(ex.example))}</p></div>
+ <p>${tr(d.why)}</p><div class="equation">${d.formula}</div><p>${t("Пример", "Worked example")} · ${tr(d.x)} = ${ex.example} → ${tr(d.y)} = ${f(d.calc(ex.example))}</p>
+ <details class="localSlope"><summary>${t("Углублённо · чувствительность", "Advanced · sensitivity")}</summary>
+ <p>${t("Изменим только вход примера. Наклон секущей показывает среднее изменение результата на единицу входа между двумя точками.", "Vary just the example input. The secant slope measures average output change per input unit between two points.")}</p>
+ <div class="equation">Δy/Δx = (${f(d.calc(secant.b))} − (${f(d.calc(secant.a))})) / (${secant.b} − (${secant.a})) ≈ ${f(secant.rate)}</div>
+ <p>${tr(d.y)} / ${tr(d.x)}. ${t("Расчёт выполнен до округления. Проверьте наклон на другом участке графика. Для нелинейной модели он зависит от интервала.", "Computed before rounding. Check the slope elsewhere on the curve. With a nonlinear model it depends on the interval.")}</p>
+ </details></div>
  </section>
  <section class="studyPlot"><div class="plotLegend"><span>○ ${t("Пример", "Example")}</span><span>● ${t("Замер", "Reading")}</span></div><div id="studyCurve"></div>
  <div class="measure"><span>${tr(d.y)}</span><b id="studyRead"></b></div>
@@ -413,7 +420,7 @@ export function study(main: HTMLElement, t: T, slug: string) {
         (outcome === "low"
           ? t("Получилось меньше ожидаемого. ", "Your result is low. ")
           : t("Получилось больше ожидаемого. ", "Your result is high. ")) +
-        tr(d.why);
+        hint(d.id, ex.task, ex.answer, Number((get("numeric") as HTMLInputElement).value.trim().replace(",", ".")), t) + tr(d.why);
     try {
       localStorage.setItem(
         storage,
