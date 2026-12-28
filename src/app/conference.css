@@ -84,3 +84,9 @@
     margin-top: 20px;
   }
 }
+@media (min-width: 941px) {
+  .show2 .geoPlate {
+    width: min(100%, max(460px, calc((100vh - 316px) * 1.24)));
+    justify-self: center;
+  }
+}

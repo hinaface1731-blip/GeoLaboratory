@@ -1,4 +1,10 @@
-import { borehole, fieldSolver, readWorld, type World } from "../../spatial";
+import {
+  intersection,
+  borehole,
+  fieldSolver,
+  readWorld,
+  type World,
+} from "../../spatial";
 import {
   outcrop,
   colour,
@@ -20,10 +26,11 @@ export function sectionMarkup(t: T, w: World) {
  <select id="geoProperty" aria-label="${t("Свойство пород", "Rock property")}"><option value="rock">${t("Породы", "Rocks")}</option><option value="density">${t("Плотность", "Density")}</option><option value="rho">${t("Сопротивление", "Resistivity")}</option></select>
  <select id="geoField" aria-label="${t("Поле тела", "Source field")}"><option value="none">${t("Без поля", "No field")}</option><option value="g">${t("Гравитация", "Gravity")}</option><option value="delta">${t("Магнитное поле", "Magnetics")}</option></select>
  <a href="#volume" aria-label="${t("Открыть 3D-полигон", "Open 3D basin")}">3D <i data-lucide="layers"></i></a></div>
+ <div id="geoGraph" hidden><svg viewBox="0 0 1024 134" role="img" aria-label="${t("Поле вдоль разреза, от 0 до 800 м", "Field along section, 0 to 800 m")}"><g id="geoCurve"></g><g id="geoMarker"></g></svg></div>
  <div id="geoScene">
  <canvas width="1536" height="1032" aria-hidden="true"></canvas>
  <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${t("Разрез с разломом на 400 м, песчаником и отдельным телом", "Section with fault at 400 m, sandstone and an isolated source")}">
- <g id="geoCurve"></g><g id="geoPin"></g>
+ <g id="geoPin"></g>
  <g fill="#203e37" font-size="21" font-family="IBM Plex Mono,monospace">
  ${[0, 200, 400, 600, 800].map((x) => `<text x="${X + x}" y="${Y + tilt * x + stretch * 440 + 32}" text-anchor="middle">${x}${x === 800 ? t(" м", " m") : ""}</text>`).join("")}
  <path fill="#143f35" d="M898 98l62 -42 -30 38 1 -16Z"/><text x="965" y="55">N</text>
@@ -57,6 +64,8 @@ export function bindSection(t: T, w: World, save = true) {
       t("Тело", "Body"),
     ];
   let visible = true;
+  let trace: number[] = [];
+  const cutsBody = !!intersection(v, v.east, n);
   function pin(x: number, store = true) {
     x = Math.max(0, Math.min(800, Math.round(x / 5) * 5));
     w.basin.station = x;
@@ -72,6 +81,9 @@ export function bindSection(t: T, w: World, save = true) {
    <path d="M-33 -35h-24l8 -8m-8 8 8 8M33 -35h24l-8 -8m8 8-8 8" fill="none" id="geoArrow" stroke="#194d43" stroke-width="3"/>
    
    </g>`;
+    $("#geoMarker").innerHTML = trace.length
+      ? `<path d="M${X + x} 10V124" stroke="#163f38" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${X + x}" cy="${trace[x / 5]}" r="8" stroke="white" stroke-width="3" fill="#143f35"/>`
+      : "";
     const a = intervals[1];
     $("#geoResult").innerHTML =
       `<span>${t("Песчаник от устья", "Sandstone from collar")}</span><b>${a.from.toFixed(1)}–${a.to.toFixed(1)}${m}</b>
@@ -88,6 +100,8 @@ export function bindSection(t: T, w: World, save = true) {
     const key =
       field.value === "none" ? null : field.value === "g" ? "g" : "delta";
     let line = "";
+    trace = [];
+    $("#geoGraph").hidden = !key;
     if (key) {
       const solver = fieldSolver(v),
         points = Array.from(
@@ -96,12 +110,13 @@ export function bindSection(t: T, w: World, save = true) {
         );
       const max = Math.max(...points),
         min = Math.min(...points);
-      const y = (a: number) => 18 + (85 * (max - a)) / (max - min || 1);
-      line = `<rect x="4" y="2" width="877" height="118" fill="#f7f8f5" opacity=".96"/>
-    <path d="M${X} 18H854M${X} 103H854" stroke="#8ca29a" stroke-dasharray="6 4"/>
-    <path d="M${points.map((a, i) => [X + i * 5, y(a)].join(" ")).join("L")}" fill="none" stroke="#9e4125" stroke-width="4"/>
-    <g fill="#1c4439" font-size="20"><text x="60" y="38">${max.toPrecision(3)}</text><text x="60" y="99">${min.toPrecision(3)}</text>
-    <text x="716" y="34">${key === "g" ? t("Δg, мГал", "Δg, mGal") : t("ΔT, нТл", "ΔT, nT")}</text></g>`;
+      trace = points.map((a) =>
+        max === min ? 67 : 18 + (98 * (max - a)) / (max - min),
+      );
+      line = `<path d="M${X} 18H854M${X} 116H854" stroke="#789087" stroke-dasharray="6 4"/>
+    <path d="M${trace.map((y, i) => [X + i * 5, y].join(" ")).join("L")}" fill="none" stroke="#9e4125" stroke-width="4"/>
+    <g fill="#1c4439" font-size="25"><text x="879" y="30">${max.toPrecision(3)}</text><text x="879" y="124">${min.toPrecision(3)}</text>
+    <text x="879" y="76">${key === "g" ? t("Δg, мГал", "Δg, mGal") : t("ΔT, нТл", "ΔT, nT")}</text></g>`;
     }
     $("#geoCurve").innerHTML = line;
     pin(w.basin.station, false);
@@ -111,12 +126,17 @@ export function bindSection(t: T, w: World, save = true) {
     const key = prop.value as Property;
     outcrop(canvas, w, key, show);
     $("#geoLegend").innerHTML = names
-      .slice(0, show ? 4 : 3)
+      .slice(0, show && cutsBody ? 4 : 3)
       .map(
         (name, k) =>
           `<span><i style="background:${colour(w, key, k)}"></i>${name}</span>`,
       )
       .join("");
+    if (show && !cutsBody)
+      $("#geoLegend").insertAdjacentHTML(
+        "beforeend",
+        `<span>${t("Тело вне разреза. Измените N в 3D.", "Body outside section. Change N in 3D.")}</span>`,
+      );
     if (key !== "rock")
       $("#geoLegend").insertAdjacentHTML(
         "beforeend",
@@ -178,7 +198,7 @@ export function bindSection(t: T, w: World, save = true) {
   $("#geoReset").onclick = () => pin(initial);
   prop.onchange = () => draw(visible);
   field.onchange = curve;
-  draw();
+  if (save) draw();
   return { pin, draw };
 }
 export function start(t: T, resume: string) {

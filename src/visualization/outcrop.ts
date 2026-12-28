@@ -197,12 +197,17 @@ export function outcrop(
     );
   }
   // Painted from the far boundary. Contours at 5 m, shade from finite slopes.
+  const pigmentsByHeight = new Map<number, string>();
+  const rowAt = (y: number) =>
+    Float64Array.from({ length: 402 }, (_, i) => elevation(v, i * 2, y));
+  let far = rowAt(n + span + 1);
   for (let d = span; d >= 0; d -= 1) {
-    const y = n + sign * d;
+    const y = n + sign * d,
+      row = rowAt(y);
     for (let x = 0; x <= 800; x += 2) {
-      const h = elevation(v, x, y),
-        dx = elevation(v, x + 2, y) - h,
-        dy = elevation(v, x, y + sign) - h;
+      const h = row[x / 2],
+        dx = row[x / 2 + 1] - h,
+        dy = far[x / 2] - h;
       const [u, q] = p(x, d, -h);
       const contour =
         Math.floor(h / 5) !== Math.floor((h + dy) / 5) ||
@@ -211,10 +216,18 @@ export function outcrop(
         22,
         Math.min(89, 65 + dx * 40 + dy * 21 + noise() * 9 - (contour ? 23 : 0)),
       );
-      ctx.fillStyle =
-        "hsl(" + (92 + h * 0.75) + " 23% " + Math.round(light) + "%)";
+      const hue = Math.round(92 + h * 0.75),
+        level = Math.round(light),
+        index = hue * 100 + level;
+      let color = pigmentsByHeight.get(index);
+      if (!color) {
+        color = `hsl(${hue} 23% ${level}%)`;
+        pigmentsByHeight.set(index, color);
+      }
+      ctx.fillStyle = color;
       ctx.fillRect(u - 1, q - 1, 3, 2.1);
     }
+    far = row;
   }
   for (let x = 0; x <= 800; x += 100) {
     path(

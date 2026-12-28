@@ -495,7 +495,7 @@ header .bar nav a {
   *::before {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }
 .geoWell label {
@@ -514,4 +514,12 @@ header .bar nav a {
   .geoPlate #geoScene svg text {
     font-size: 30px;
   }
+}
+.studioLink .num {
+  color: #475e57;
+}
+#geoGraph svg {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
 }
