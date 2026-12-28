@@ -1,3 +1,4 @@
+import { cases } from "./examCases.ts";
 import { topics, exercise, assess } from "../../curriculum.ts";
 import { oreReport, validateOre } from "../expeditions/state.ts";
 
@@ -72,16 +73,6 @@ export function response(data: unknown): Response {
   );
   return { format, assignment: variant, student, values, conclusion };
 }
-const examIds = [
-  "sampling",
-  "dip",
-  "archie",
-  "moveout",
-  "sphere",
-  "misfit",
-  "fourier",
-  "joint",
-];
 export function review(value: unknown, t: Translator): Result {
   const data = value as { format: string };
   const tr = (s: string) => {
@@ -121,12 +112,12 @@ export function review(value: unknown, t: Translator): Result {
     check(
       seedValid(seed) &&
         Array.isArray(report) &&
-        report.length === examIds.length,
+        report.length === cases.length,
     );
     let earned = 0;
     const detail = report.map((r, i) => {
       check(
-        r.id === examIds[i] &&
+        r.id === cases[i][0] &&
           isText(r.input, 42) &&
           isText(r.choice, 500) &&
           typeof r.reason === "boolean",
@@ -135,20 +126,21 @@ export function review(value: unknown, t: Translator): Result {
       const ex = exercise(d, seed);
       check(r.task === ex.task);
       const ok = assess(r.input, ex.answer) === "correct";
-      earned += Number(ok) + Number(r.reason);
+      const reason = cases[i][2].split("|").includes(r.choice);
+      earned += Number(ok) + Number(reason);
       return (
         tr(d.title) +
         " · " +
         r.input +
         (ok ? " ✓ " : " × ") +
         r.choice +
-        (r.reason ? " ✓" : " ×")
+        (reason ? " ✓" : " ×")
       );
     });
     detail.push(
       t(
-        "Расчёты проверены заново. Баллы за выбор взяты из файла.",
-        "Calculations rechecked. Choice marks are taken from the file.",
+        "Расчёты и варианты ответов проверены заново. Неизвестная формулировка получает 0 за выбор.",
+        "Rechecked calculations and choices. Unrecognized choice text earns zero.",
       ),
     );
     return {

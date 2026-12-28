@@ -55,6 +55,12 @@ const exam = {
   }),
 };
 assert.equal(review(exam, t).earned, 8);
+const edited = structuredClone(exam);
+edited.report[0].reason = true;
+assert.equal(review(edited, t).earned, 8);
+edited.report[0].choice = "An independent benchmark";
+edited.report[1].choice = "В более крутом пласте";
+assert.equal(review(edited, t).earned, 10);
 const ore = acquire({
   ...freshOre(),
   plan: [
