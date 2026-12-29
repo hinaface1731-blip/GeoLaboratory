@@ -205,3 +205,8 @@ https://raw.githubusercontent.com/usgs-coupled/phreeqc3/v3.7.3/database/phreeqc.
 Granite photograph, fig. 1.4.2, Steven Earle (2019), Physical Geology, 2nd edition.
 https://opentextbc.ca/physicalgeology2ed/chapter/1-4-minerals-and-rocks/
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · original PNG, unchanged.
+
+Gravimeter photograph, Autograv CG5 P1150838.JPG, User:Sandeep vats
+https://commons.wikimedia.org/wiki/File:Autograv_CG5_P1150838.JPG
+Resized and re-encoded as cg.jpg. Photograph remains under CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
