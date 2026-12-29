@@ -64,10 +64,11 @@ export function identify(w: World, x: number, y: number) {
 // An oblique section. Only the terrain behind the section is projected.
 // The front face is an affine transform, also used to locate the pointer.
 export function outcrop(
-  canvas: HTMLCanvasElement,
+  canvas: HTMLCanvasElement | OffscreenCanvas,
   w: World,
   key: Property,
   showBody = true,
+  preview = false,
 ) {
   const ctx = canvas.getContext("2d")!,
     v = w.volume;
@@ -121,7 +122,7 @@ export function outcrop(
       // Stippled cover, bed-parallel sandstone strokes, foliated basement.
       if (k === 2) {
         const u = side ? 854 : X + start;
-        for (let i = 0; i < 3300; i++) {
+        for (let i = 0; i < (preview ? 60 : 3300); i++) {
           const x = u + noise() * (side ? 145 : 400),
             y = 90 + noise() * 590;
           const angle = side ? -0.6 : 0.65 + 0.48 * Math.sin(x / 70 + y / 85);
@@ -143,7 +144,7 @@ export function outcrop(
         for (let i = 1; i < 9; i++)
           path(row(i / 9), "", i % 3 ? "#1e453b60" : "#fff4c183", 1.2);
         ctx.fillStyle = "#13252688";
-        for (let i = 0; i < 4500; i++)
+        for (let i = 0; i < (preview ? 0 : 4500); i++)
           ctx.fillRect(noise() * 1024, noise() * 420, noise() * 2.5 + 0.7, 1.3);
       }
       if (side) {
@@ -170,7 +171,7 @@ export function outcrop(
     ctx.lineWidth = 3;
     ctx.stroke();
     ctx.clip();
-    for (let i = 0; i < 680; i++) {
+    for (let i = 0; i < (preview ? 40 : 680); i++) {
       const x = noise() * 150 - 75,
         y = noise() * 150 - 75,
         a = noise() * 16;
@@ -200,34 +201,53 @@ export function outcrop(
   const pigmentsByHeight = new Map<number, string>();
   const rowAt = (y: number) =>
     Float64Array.from({ length: 402 }, (_, i) => elevation(v, i * 2, y));
-  let far = rowAt(n + span + 1);
-  for (let d = span; d >= 0; d -= 1) {
-    const y = n + sign * d,
-      row = rowAt(y);
-    for (let x = 0; x <= 800; x += 2) {
-      const h = row[x / 2],
-        dx = row[x / 2 + 1] - h,
-        dy = far[x / 2] - h;
-      const [u, q] = p(x, d, -h);
-      const contour =
-        Math.floor(h / 5) !== Math.floor((h + dy) / 5) ||
-        Math.floor(h / 5) !== Math.floor((h + dx) / 5);
-      const light = Math.max(
-        22,
-        Math.min(89, 65 + dx * 40 + dy * 21 + noise() * 9 - (contour ? 23 : 0)),
+  // Keep the contact geometry exact while the worker refines the surface.
+  if (preview) {
+    for (let d = span; d > 0; d -= 10) {
+      const edge = (y: number) =>
+        Array.from({ length: 81 }, (_, i) =>
+          p(10 * i, y, -elevation(v, i * 10, n + y)),
+        );
+      path(
+        [...edge(d), ...edge(Math.max(0, d - 10)).reverse()],
+        "#b3c6a6",
+        "#b3c6a6",
+        1,
       );
-      const hue = Math.round(92 + h * 0.75),
-        level = Math.round(light),
-        index = hue * 100 + level;
-      let color = pigmentsByHeight.get(index);
-      if (!color) {
-        color = `hsl(${hue} 23% ${level}%)`;
-        pigmentsByHeight.set(index, color);
-      }
-      ctx.fillStyle = color;
-      ctx.fillRect(u - 1, q - 1, 3, 2.1);
     }
-    far = row;
+  } else {
+    let far = rowAt(n + span + 1);
+    for (let d = span; d >= 0; d -= 1) {
+      const y = n + sign * d,
+        row = rowAt(y);
+      for (let x = 0; x <= 800; x += 2) {
+        const h = row[x / 2],
+          dx = row[x / 2 + 1] - h,
+          dy = far[x / 2] - h;
+        const [u, q] = p(x, d, -h);
+        const contour =
+          Math.floor(h / 5) !== Math.floor((h + dy) / 5) ||
+          Math.floor(h / 5) !== Math.floor((h + dx) / 5);
+        const light = Math.max(
+          22,
+          Math.min(
+            89,
+            65 + dx * 40 + dy * 21 + noise() * 9 - (contour ? 23 : 0),
+          ),
+        );
+        const hue = Math.round(92 + h * 0.75),
+          level = Math.round(light),
+          index = hue * 100 + level;
+        let color = pigmentsByHeight.get(index);
+        if (!color) {
+          color = `hsl(${hue} 23% ${level}%)`;
+          pigmentsByHeight.set(index, color);
+        }
+        ctx.fillStyle = color;
+        ctx.fillRect(u - 1, q - 1, 3, 2.1);
+      }
+      far = row;
+    }
   }
   for (let x = 0; x <= 800; x += 100) {
     path(
@@ -258,6 +278,7 @@ export function outcrop(
     ctx.lineWidth = 1.6;
     ctx.stroke();
   }
+  if (preview) return;
   // Seeded grain only on the block. The well, annotation and chart stay sharp.
   const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
   for (let i = 0; i < img.data.length; i += 4)

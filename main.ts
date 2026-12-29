@@ -28,7 +28,7 @@ import "@fontsource/ibm-plex-serif/500.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./style.css";
 import "./src/styles/shell.css";
-import {start,bindSection} from "./src/app/start"
+import {start,bindSection,stopTerrain} from "./src/app/start"
 import {readWorld} from "./spatial"
 import {
   createIcons,
@@ -235,6 +235,7 @@ function home(next: number) {
 function render() {
   stopMT();
   stopConference();
+  stopTerrain();
   stopStudio();
   stopForward();
   stopTraverse();

@@ -1,3 +1,4 @@
+import TerrainWorker from "../visualization/terrain.worker?worker&inline";
 import {
   elevation,
   intersection,
@@ -18,6 +19,57 @@ import {
   height,
   type Property,
 } from "../visualization/outcrop";
+let terrainWorker: Worker | undefined;
+export function stopTerrain() {
+  terrainWorker?.terminate();
+  terrainWorker = undefined;
+}
+function paintSection(
+  canvas: HTMLCanvasElement,
+  world: World,
+  key: Property,
+  show: boolean,
+) {
+  stopTerrain();
+  const fallback = () => {
+    stopTerrain();
+    outcrop(canvas, world, key, show);
+    canvas.dataset.render = "complete";
+  };
+  if (typeof OffscreenCanvas === "undefined" || typeof Worker === "undefined")
+    return fallback();
+  try {
+    canvas.dataset.render = "preview";
+    outcrop(canvas, world, key, show, true);
+    const worker = (terrainWorker = new TerrainWorker());
+    worker.onmessage = ({ data }: { data: { frame: ImageBitmap } }) => {
+      try {
+        if (terrainWorker !== worker || !canvas.isConnected) return;
+        const ctx = canvas.getContext("2d")!;
+        ctx.resetTransform();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(data.frame, 0, 0);
+        canvas.dataset.render = "complete";
+        stopTerrain();
+      } finally {
+        data.frame.close();
+      }
+    };
+    worker.onerror = (event) => {
+      event.preventDefault();
+      if (terrainWorker === worker) fallback();
+    };
+    worker.postMessage({
+      world,
+      key,
+      show,
+      width: canvas.width,
+      height: canvas.height,
+    });
+  } catch {
+    fallback();
+  }
+}
 type T = (ru: string, en: string) => string;
 const $ = <E extends HTMLElement = HTMLElement>(s: string) =>
   document.querySelector<E>(s)!;
@@ -144,7 +196,7 @@ export function bindSection(t: T, w: World, save = true) {
       description.filter(Boolean).join(" · "),
     );
     const key = prop.value as Property;
-    outcrop(canvas, w, key, show);
+    paintSection(canvas, w, key, show);
     $("#geoLegend").innerHTML = names
       .slice(0, show && cutsBody ? 4 : 3)
       .map(

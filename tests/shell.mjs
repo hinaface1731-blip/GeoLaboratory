@@ -17,6 +17,8 @@ try {
     if (m.type() === "error") errors.push(m.text());
   });
   const snap = async (name) => {
+    if (await p.locator("#geoScene canvas:visible").count())
+      await p.waitForSelector('#geoScene canvas[data-render="complete"]');
     if (process.env.SHELL_SHOTS)
       await p.screenshot({
         path: process.env.SHELL_SHOTS + "/" + name + ".png",
