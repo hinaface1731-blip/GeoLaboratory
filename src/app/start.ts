@@ -309,15 +309,15 @@ export function bindSection(t: T, w: World, save = true) {
   if (save) draw();
   return { pin, draw };
 }
-export function start(t: T, resume: string) {
+export function start(t: T) {
   const w = readWorld();
   return `<section class="cover geoStart"><div class="geoSpread">
  <div class="geoIntro"><small><i></i>${t("Интерактивная геология", "Interactive geology")}</small>
- <h1>${t("Что скрыто<br>под землёй?", "What lies<br>underground?")}</h1>
+ <h2>${t("Что скрыто<br>под землёй?", "What lies<br>underground?")}</h2>
  <p>${t("Передвиньте скважину на разрезе. Где она пересечёт рудное тело и где залегает водоносный песчаник?", "Move the borehole on the section. Where will it strike the ore body, and how deep is the aquifer?")}</p></div>
  ${sectionMarkup(t, w)}
  <div class="geoControls">${wellMarkup(t, w)}
- <div class="geoActions"><a class="geoGo" href="${resume || "#learn"}">${resume ? t("Продолжить занятие", "Resume lesson") : t("Начать обучение", "Start learning")} <i data-lucide="arrow-right"></i></a>
+ <div class="geoActions"><a href="#lesson-traces">${t("Как читать разрез", "Read a section")} →</a>
  <a class="primary" href="#home">${t("Мой прогресс", "My progress")}</a></div></div>
  </div></section>
  <div class="geoPaths">${[

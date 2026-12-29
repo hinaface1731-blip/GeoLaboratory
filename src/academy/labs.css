@@ -1,0 +1,303 @@
+.labCatalog,
+.labHelp {
+  --labTone: #174c40;
+  --labSub: #46605a;
+  --labGold: #956017;
+  --labLine: #d3ded7;
+  color: var(--labTone);
+  overflow-wrap: anywhere;
+}
+.labCatalog [hidden],
+.labHelp [hidden] {
+  display: none;
+}
+.labCatalog.syllabus {
+  padding-block: 38px 80px;
+}
+.labIntro {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 26px;
+  align-items: end;
+}
+.labProfile {
+  width: 100%;
+  max-width: 430px;
+  justify-self: end;
+}
+.labIntro h1 {
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  margin: 0 0 22px;
+}
+.labModes {
+  display: inline-flex;
+  align-items: stretch;
+  background: #e8eee8;
+  border-radius: 10px;
+  padding: 4px;
+  max-width: 100%;
+}
+.labModes button {
+  background: transparent;
+  border: none;
+  padding: 9px 16px;
+  font-size: 15px;
+  justify-content: center;
+  min-width: 0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.labModes button[aria-pressed="true"],
+.labHelp #guideNext {
+  background: var(--labTone);
+  color: #fff;
+}
+.labModes button[aria-pressed="false"]:hover {
+  background: #d6e4da;
+}
+.labIntro p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--labSub);
+  margin: 10px 0 0;
+}
+.labSearch {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-block: 26px 36px;
+  padding: 16px 0;
+  border-block: 1px solid var(--labLine);
+}
+.labSearch select,
+.labSearch input[type="search"] {
+  color: inherit;
+  border: 1px solid #becfc6;
+  border-radius: 8px;
+  min-width: 0;
+  width: 100%;
+  background-color: white;
+  padding: 11px 14px;
+  font: inherit;
+  height: 48px;
+}
+.labSearch input[type="search"]::placeholder {
+  color: #5d7169;
+}
+#labMatches {
+  font:
+    14px "IBM Plex Mono",
+    monospace;
+  color: var(--labSub);
+  white-space: nowrap;
+  min-width: 106px;
+  text-align: right;
+}
+.labCatalog [data-discipline] + section {
+  margin-top: 42px;
+}
+.labCatalog h2 {
+  font-size: clamp(23px, 2.4vw, 31px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+.labGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.labCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--labLine);
+  background: white;
+  transition: border-color 0.15s;
+}
+.labCard:hover,
+.labCard:focus-within {
+  border-color: #779f8e;
+}
+.labCard .row {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  flex-direction: column;
+  padding: 19px 22px 15px;
+  border: none;
+  border-radius: 14px 14px 0 0;
+  background: none;
+  gap: 9px;
+  color: var(--labSub);
+  font-weight: 400;
+  line-height: 1.45;
+}
+.labCard .row:hover {
+  background: #f3f8f3;
+}
+.labCard .row strong {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--labTone);
+}
+.labDegree {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font:
+    500 13px "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.03em;
+  color: var(--labGold);
+}
+.labDegree span {
+  font: 24px/1 sans-serif;
+  color: var(--labTone);
+}
+.labUse {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  color: var(--labTone);
+  font-weight: 500;
+}
+.labUse:before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #bf8531;
+  margin-left: 2px;
+}
+.labReading {
+  font-size: 14px;
+  padding: 12px 0 15px;
+  margin-inline: 22px;
+  border-top: 1px solid #e4e9e3;
+  align-items: baseline;
+  line-height: 1.4;
+  gap: 10px;
+}
+.labReading span {
+  color: var(--labSub);
+  font-weight: 400;
+}
+.labReading:hover,
+.labHelp a:hover {
+  text-decoration: underline;
+}
+.labHelp {
+  padding-top: 12px;
+  font-size: 14px;
+}
+.labHelpBar,
+#guideSteps,
+#guideSteps > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.labHelpBar {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--labLine);
+  flex-wrap: wrap;
+}
+.labHelp button {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 8px 12px;
+}
+.labHelp button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.labHelp #guideSteps {
+  background: #e8f1ea;
+  border-left: 3px solid #b2782c;
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  font-size: 16px;
+}
+.labHelp #guideSteps p {
+  margin: 0;
+  line-height: 1.45;
+}
+@media (max-width: 980px) {
+  .labGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .labIntro {
+    grid-template-columns: 1.45fr 1fr;
+    align-items: center;
+  }
+  .labModes button {
+    padding: 10px 12px;
+  }
+  .labSearch {
+    grid-template-columns: 1fr 1fr;
+  }
+  #labMatches {
+    grid-column: 1/-1;
+    text-align: left;
+  }
+}
+@media (max-width: 700px) {
+  .labCatalog.syllabus {
+    padding-top: 26px;
+  }
+  .labIntro,
+  .labSearch,
+  .labGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .labProfile {
+    display: none;
+  }
+  .labIntro h1 {
+    margin-bottom: 16px;
+  }
+  .labModes button {
+    font-size: 14px;
+    padding: 10px 8px;
+  }
+  .labSearch {
+    margin-block: 18px 24px;
+    gap: 10px;
+  }
+  .labCard .row {
+    padding-inline: 18px;
+  }
+  .labReading {
+    margin-inline: 18px;
+  }
+  .labHelp #guideSteps {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .labHelpBar {
+    gap: 4px;
+  }
+  .labHelpBar button,
+  .labHelpBar a {
+    font-size: 13px;
+    padding: 8px 4px;
+  }
+}
+@media print {
+  .labHelp {
+    display: none;
+  }
+}

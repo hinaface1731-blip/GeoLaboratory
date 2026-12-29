@@ -105,7 +105,7 @@ const terms = [
 export function catalogue(
   main: HTMLElement,
   t: T,
-  terrain: string,
+  path: string,
   classic: string,
   done: number,
 ) {
@@ -123,14 +123,15 @@ export function catalogue(
           `<a class="unitLink" href="${route(d.id)}"><span>${h[d.id]?.passed ? "✓" : num(i * 6 + j + 1)}</span><div>${tr(d.title)}<em>${tr(d.x)} → ${tr(d.y)}</em></div><span>→</span></a>`,
       )
       .join("");
-  main.innerHTML = `<div class="academy"><section class="hero"><div class="wrap intro"><div class="copy"><small><i></i>${t("Программа обучения", "Learning path")}</small>
- <h1>${t("Науки о Земле", "Earth sciences")}</h1><p>${t("Постройте профиль, восстановите историю пород и проверьте, какие измерения помогут выбрать между двумя моделями.", "Map a profile, reconstruct rock history and test which measurements distinguish two models.")}</p>
+  main.innerHTML = path+`<div class="academy"><section class="acPractice wrap">
+ ${path?`<h2>${t('Практикум','Practice')}</h2>`:`<a href="#learn">← ${t('Карта обучения','Learning path')}</a><h1>${t('Практикум','Practice')}</h1>`}
+ <p>${t('Дополнительные опыты и университетские задачи. Можно вернуться к ним после вводных уроков.','Additional experiments and university problems to try after the introductory lessons.')}</p>
  <div class="studyMeter">${r.count + done} / ${topics.length + 6} ${t("расчётов и лабораторных", "calculations and labs")} <progress value="${r.count + done}" max="${topics.length + 6}"></progress></div>
- <a href="${r.link}" class="primary">${pending.length ? t("Повторить", "Review") : r.count ? t("Продолжить", "Continue") : t("К расчётам", "Calculate")} · ${r.name} →</a>${basicsLink(t)}</div>${terrain}</div></section>
- <div class="wrap">${basicMap(t)}</div><section class="wrap courseList"><div class="heading"><h2>${t("Карта курса", "Course map")}</h2><input type="search" id="findUnit" aria-label="${t("Поиск занятий", "Search lessons")}" placeholder="${t("Тема или термин", "Topic or term")}"></div>
+ <a href="${r.link}" class="primary">${pending.length ? t("Повторить", "Review") : r.count ? t("Продолжить", "Continue") : t("К расчётам", "Calculate")} · ${r.name} →</a>${basicsLink(t)}</section>
+ <div class="wrap">${basicMap(t)}</div><section class="wrap courseList"><div class="heading"><h2>${t("Расчётные задачи", "Calculations")}</h2><input type="search" id="findUnit" aria-label="${t("Поиск занятий", "Search lessons")}" placeholder="${t("Тема или термин", "Topic or term")}"></div>
  <div class="courseTools"><a href="#atlas-rocks">${t("Породы","Rocks")} · QAPF →</a><a href="#atlas-thin">${t("Петрография","Petrography")} →</a><a href="#atlas-water">${t("Геохимия","Geochemistry")} →</a><a href="#atlas-lab">${t("Минералогия","Mineralogy")} →</a><a href="#specimen">${t("Песчаник под лупой", "Explore sandstone")} →</a><button id="review">${t("К повторению", "Due for review")} · ${pending.length}</button><a href="#learn0">${t("Электроразведка", "Electrical methods")} →</a><a href="#mission-water">${t("Полевые задачи", "Field missions")} →</a><a href="#exam-1">${t("Итоговая работа", "Final assessment")} →</a><a href="#library">${t("Библиотека", "Library")} →</a><button id="transcript">↓ ${t("Результаты", "Results")} CSV</button></div>
  <p class="subtle">${t("Выбирайте любой раздел. Повторение назначается через 1, 3, 7 и затем каждые 14 дней. Прогресс хранится в этом браузере.", "Choose any chapter. Reviews are due after 1, 3, 7 and then every 14 days. Progress stays in this browser.")}</p>
- ${chapters.map((c, i) => `<section class="chapter"><div><small>${num(i + 1)} · ${t("Раздел", "Chapter")}</small><h3>${tr(c)}</h3><span>${block(i).filter((d) => h[d.id]?.passed).length} / 6</span><a class="chapterLink" href="#chapter-${i + 1}">${t("Разбор и записи", "Case study and notes")} →</a></div><div>${list(i)}</div></section>`).join("")}
+ ${chapters.map((c, i) => `<section class="chapter"><div><small>${num(i + 1)} · ${t("Раздел", "Chapter")}</small><h3>${tr(c)}</h3><span>${block(i).filter((d) => h[d.id]?.passed).length} / 6</span><a class="chapterLink" href="#chapter-${i + 1}">${t("Разбор и записи", "Case study and notes")} →</a></div><details ${i===0?'open':''}><summary>${t('Задачи раздела','Chapter problems')} · 6</summary>${list(i)}</details></section>`).join("")}
  <section id="electrical"><div class="heading"><h2>${t("Электроразведка", "Electrical methods")}</h2><div class="progress">${done} ${t("из 6 пройдено", "of 6 completed")}</div></div>${classic}</section>
  <p hidden id="noUnits" role="status">${t("Занятий по этому запросу нет. Измените запрос или фильтр повторения.", "No matching lessons. Change the search or review filter.")}</p>
  <details class="dictionary"><summary>${t("Словарь методов", "Methods glossary")} · RU / EN</summary>${terms.map(([a, b, c, d]) => `<p><strong>${a} · ${b}</strong> ${c} / ${d}</p>`).join("")}</details>
@@ -155,7 +156,10 @@ export function catalogue(
     });
     main
       .querySelectorAll<HTMLElement>(".chapter")
-      .forEach((s) => (s.hidden = !s.querySelector(".unitLink:not([hidden])")));
+      .forEach((s,i) => {
+        s.hidden = !s.querySelector(".unitLink:not([hidden])")
+        s.querySelector("details")!.open=onlyDue||!!value||i===0
+      });
     main.querySelectorAll<HTMLElement>("#electrical .row").forEach((a) => {
       a.hidden =
         onlyDue ||

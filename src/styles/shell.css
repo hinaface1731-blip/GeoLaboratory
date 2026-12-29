@@ -86,7 +86,7 @@ header .bar nav a {
 .geoIntro {
   align-self: end;
 }
-.geoStart.cover h1 {
+.geoStart.cover h2 {
   font-size: clamp(46px, 5.08vw, 77px);
   line-height: 1.04;
   margin: 22px 0;
@@ -345,7 +345,7 @@ header .bar nav a {
     grid-template-columns: 39% 59%;
     width: 94%;
   }
-  .geoStart.cover h1 {
+  .geoStart.cover h2 {
     font-size: 4.9vw;
   }
   #geoResult,
@@ -413,7 +413,7 @@ header .bar nav a {
   .geoStart.cover {
     padding: 24px 0;
   }
-  .geoStart.cover h1 {
+  .geoStart.cover h2 {
     font-size: clamp(36px, 10.7vw, 54px);
     margin: 12px 0;
   }

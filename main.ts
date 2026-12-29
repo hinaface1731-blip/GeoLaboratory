@@ -14,7 +14,7 @@ import { volumePage } from "./volume";
 import { notebook } from "./notebook";
 import { stopTraverse } from "./profileWidget";
 import { assessment, library } from "./assessment";
-import { advanced, stopForward, surveyLinks } from "./advanced";
+import { advanced, stopForward } from "./advanced";
 import { missions } from "./missions";
 import { catalogue, resume, study } from "./course";
 import { earth, basinStation } from "./earth";
@@ -28,6 +28,10 @@ import "@fontsource/ibm-plex-serif/500.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./style.css";
 import "./src/styles/shell.css";
+import {labs,labGuide} from "./src/academy/labs"
+import {mapView,lessonView,personal,bridge,levels} from "./src/academy/path"
+import {homePlate,bindPlate,expeditions,objects,atlasBar} from "./src/academy/surface"
+import "./src/academy/academy.css"
 import {start,bindSection,stopTerrain} from "./src/app/start"
 import {readWorld} from "./spatial"
 import {
@@ -199,14 +203,15 @@ function welcome(next: number) {
   const path = resume(t);
   const last=localStorage.getItem('geolab-last-lesson')
   const link=last&&/^(basic-[a-z0-9-]+|study-[a-z0-9-]+(~[0-9]+)?|learn[0-5])$/.test(last)?'#'+last:path.count?path.link:done.size&&next>=0?'#learn'+next:''
-  main.innerHTML=start(t,link)+'<div id="fieldPlate"></div>'+gallery(t)
+  main.innerHTML=homePlate(t,link)+start(t)+'<div id="fieldPlate"></div>'+gallery(t)
+  bindPlate(main,t)
   bindSection(t,readWorld())
   fieldPlate($("#fieldPlate"), t);
 }
 function home(next: number) {
   const idx = Math.max(next, 0);
   const path = resume(t);
-  main.innerHTML = `<section class="wrap home"><div class="heading"><h1>${t("Моя лаборатория", "My laboratory")}</h1><a href="#learn">${t("Программа курса", "Course outline")} ${icon("arrow-right")}</a></div>
+  main.innerHTML = personal(t)+`<section class="wrap home"><div class="heading"><h2>${t("Практикум", "Practice")}</h2><a href="#learn">${t("Программа курса", "Course outline")} ${icon("arrow-right")}</a></div>
  <div class="resume"><div><small>${t("Науки о Земле", "Earth sciences")} · ${path.count} / ${path.total}</small><h2>${path.name}</h2><p>${t("Расчётное занятие", "Calculation")} · ${path.input} → ${path.output}</p>
  <div class="progress">${t("Электроразведка", "Electrical methods")} · ${done.size} ${t("из 6", "of 6")} <progress value="${done.size}" max="6"></progress></div></div>
  ${terrain()}<a class="primary" href="${path.link}">${path.count ? t("Продолжить", "Continue") : t("Начать курс", "Start course")}${icon("arrow-right")}</a></div>
@@ -232,7 +237,13 @@ function home(next: number) {
   };
 }
 
-function render() {
+function render(){
+  renderContent()
+  const route=location.hash.slice(1)
+  if(/^(basic-|study-|learn[0-5])/.test(route))bridge(main,t,route)
+  labGuide(main,route,t)
+}
+function renderContent() {
   stopMT();
   stopConference();
   stopTerrain();
@@ -249,13 +260,13 @@ function render() {
   const tabs = [
     t("Главная", "Home"),
     t("Обучение", "Learn"),
-    t("Лаборатории", "Labs"),
+    "GeoLab",
     t("Атлас", "Atlas"),
     t("Методика", "Methods"),
     t("Полигон", "Basin"),
-    t("Экспедиция","Expedition"),
+    t("Экспедиции","Expeditions"),
   ];
-  const active = ["mt-inversion","ves-layers","ert-qc"].includes(route)?"lab":route.startsWith("mission-")?"expedition":match
+  const active = /^(lesson-|level-|checkpoint-|practice$)/.test(route)?"learn":route==="expedition"?"expeditions":["mt-inversion","ves-layers","ert-qc"].includes(route)?"lab":route.startsWith("mission-")?"expeditions":match
     ? match[1]
     : route === "library" ||
         route.startsWith("chapter-") ||
@@ -279,7 +290,7 @@ function render() {
           : route === "volume" || route === "history"
             ? "earth"
             : route;
-  const sections = ["home", "learn", "lab", "atlas", "about", "earth","expedition"];
+  const sections = ["", "learn", "lab", "atlas", "about", "earth","expeditions"];
   const title =
     route === "field"
       ? t("Электрическое поле", "Electric field")
@@ -288,11 +299,11 @@ function render() {
         : match
           ? labels()[Number(match[2])][0]
           : (tabs[sections.indexOf(active)] ??
-            t("Науки о Земле", "Earth science"));
+            (route==="home"?t("Мой прогресс","My progress"):t("Науки о Земле", "Earth science")));
   document.title = title + " · GeoLab";
   $("header").innerHTML =
-    `<div class="wrap bar"><a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#194d44" d="M1 10L18 2L35 10L18 18ZM1 15L18 23L35 15V20L18 28L1 20Z"/><path fill="#b95735" d="M1 24L18 32L35 24V28L18 36L1 28Z"/></svg>GeoLab</a><nav>${[1,2,6,3,5].map(i=>sections[i]).map((v) => `<a ${active === v ? 'aria-current="page" class="active"' : ""} href="#${v}">${tabs[sections.indexOf(v)]}</a>`).join("")}</nav>${demo?'':`<details class="geoMenu"><summary>${t('Ещё','More')}</summary><div>
-    <a class="mobileLink" href="#atlas">${tabs[3]}</a><a class="mobileLink" href="#earth">${tabs[5]}</a>
+    `<div class="wrap bar"><a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#194d44" d="M1 10L18 2L35 10L18 18ZM1 15L18 23L35 15V20L18 28L1 20Z"/><path fill="#b95735" d="M1 24L18 32L35 24V28L18 36L1 28Z"/></svg>GeoLab</a><nav>${[0,1,2,6,3].map(i=>sections[i]).map((v) => `<a ${active === v ? 'aria-current="page" class="active"' : ""} href="#${v}">${tabs[sections.indexOf(v)]}</a>`).join("")}<a href="#earth" class="acBasin" title="${tabs[5]}" aria-label="${tabs[5]}">${icon("layers")}</a></nav>${demo?'':`<details class="geoMenu"><summary>${t('Ещё','More')}</summary><div>
+    <a class="mobileLink" href="#expeditions">${tabs[6]}</a><a class="mobileLink" href="#atlas">${tabs[3]}</a><a class="mobileLink" href="#earth">${tabs[5]}</a>
     <a href="#home">${t("Мой прогресс","My progress")}</a><a href="#projects">${t("Проекты","Projects")}</a>
     <a href="#teacher">${t("Преподавателю","Teacher")}</a><a href="#volume">${t("3D-полигон","3D basin")}</a><a href="#history">${t("История разреза","Basin history")}</a>
     <a href="#library">${t("Библиотека","Library")}</a><a href="#about">${tabs[4]}</a><a href="#demo0">${t("Опыты на экране","Present lessons")}</a></div></details>`}<button id="lang" aria-label="${t("RU · Переключить на английский", "EN · Switch to Russian")}">${icon("globe")}${en ? "EN" : "RU"}</button><a class="mode" href="${demo ? "#home" : "#conference"}">${icon("monitor")}${demo ? t("Выход", "Exit") : t("Демо", "Demo")}</a></div>`;
@@ -347,8 +358,14 @@ function render() {
     icons();
     return;
   }
+  if (route === "expeditions"){expeditions(main,t);icons();return}
+  if (route.startsWith("lesson-")||route.startsWith("checkpoint-")){
+    if(lessonView(main,t,route)){icons();return}
+  }
   if (route === "library") {
     library(main, t);
+    const references=new Map(levels(t).flatMap(g=>g[2]).map(l=>l.source))
+    main.querySelector(".readingList")!.insertAdjacentHTML("beforebegin",`<details class="acSources"><summary>${t("Источники к урокам академии","Academy reading")}</summary>${[...references].map(([url,label])=>`<a href="${url}" target="_blank" rel="noopener">${label} →</a>`).join('')}</details>`)
     icons();
     return;
   }
@@ -373,13 +390,15 @@ function render() {
     icons();
     return;
   }
-  if (route === "learn") {
-    catalogue(main, t, terrain(), list(), done.size);
+  if (route === "learn" || /^level-[1-8]$/.test(route) || route==="practice") {
+    catalogue(main,t,route==="practice"?"":mapView(t,route),list(),done.size);
     icons();
     return;
   }
   if (route === "atlas" || route.startsWith("atlas-")) {
+    if(route==="atlas-objects"){objects(main,t);icons();return}
     atlas(main, t, route.slice(6));
+    main.insertAdjacentHTML("afterbegin",atlasBar(t))
     icons();
     return;
   }
@@ -439,24 +458,8 @@ function render() {
     icons();
     return;
   }
-  main.innerHTML = `<section class="wrap syllabus"><div class="heading"><h2>${tabs[2]}</h2><input type="search" aria-label="${t("Поиск по темам", "Search topics")}" placeholder="${t("Поиск по темам", "Search topics")}"></div>
- <a class="row studioLink" href="#ves" data-search="ВЭЗ VES Веннер Wenner Шлюмберже Schlumberger инверсия inversion 1D"><span class="num">1D</span>${miniature(2)}<div><strong>${t("Многослойное ВЭЗ", "Layered VES")}</strong><div class="muted">${t("Три слоя, две установки и слепая инверсия", "Three layers, two arrays and blind inversion")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
- <a class="row" href="#mt-inversion" data-search="МТЗ АМТЗ MT AMT"><span class="num">1D</span>${miniature(4)}<div><strong>${t('Неоднозначность инверсии МТЗ','MT inversion ambiguity')}</strong><div class="muted">${t('Сравните решения по сопротивлению и фазе','Compare resistivity and phase solutions')}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
- <a class="row" href="#ves-layers" data-search="ВЭЗ VES Schlumberger Шлюмберже"><span class="num">1D</span>${miniature(2)}<div><strong>${t("ВЭЗ · виден ли тонкий пласт?", "VES · can we see a thin bed?")}</strong><div class="muted">${t("От 1 до 12 слоёв, эквивалентность и чувствительность", "1 to 12 layers, equivalence and sensitivity")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
- <a class="row" href="#ert-qc" data-search="ЭРТ ERT DC"><span class="num">QC</span>${miniature(1)}<div><strong>${t("ЭРТ · можно ли доверять измерению?", "ERT · can we trust the reading?")}</strong><div class="muted">${t("Взаимность, плохой контакт и выбросы", "Reciprocity, poor contact and outliers")}</div></div><span class="duration">${t("Практикум", "Studio")}</span>${icon("chevron-right")}</a>
- ${surveyLinks(t)}${list(true)}<p hidden id="empty">${t("Нет совпадений", "No matches")}</p></section>`;
-  $("input").oninput = () => {
-    const value = ($("input") as HTMLInputElement).value.toLowerCase().trim();
-    let count = 0;
-    main.querySelectorAll<HTMLElement>(".row").forEach((el) => {
-      el.hidden = !((el.textContent ?? "") + " " + el.dataset.search)
-        .toLowerCase()
-        .includes(value);
-      if (!el.hidden) count++;
-    });
-    $("#empty").hidden = count > 0;
-  };
-  icons();
+  labs(main,t)
+  icons()
 }
 let three = false;
 type Param = [string, number, number, number];
