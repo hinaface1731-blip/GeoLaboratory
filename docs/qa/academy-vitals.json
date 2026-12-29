@@ -1,0 +1,59 @@
+{
+  "browser": "156.0.8078.79",
+  "samples": [
+    {
+      "file": "GeoLab.html",
+      "width": 1440,
+      "height": 900,
+      "round": 0,
+      "bytes": 11175305,
+      "lcp": 8616,
+      "cls": 0.0016801398299522033
+    },
+    {
+      "file": "GeoLab.html",
+      "width": 1440,
+      "height": 900,
+      "round": 1,
+      "bytes": 11175305,
+      "lcp": 9788,
+      "cls": 0.0016801398299522033
+    },
+    {
+      "file": "GeoLab.html",
+      "width": 1440,
+      "height": 900,
+      "round": 2,
+      "bytes": 11175305,
+      "lcp": 10388,
+      "cls": 0.0016801398299522033
+    },
+    {
+      "file": "GeoLab.html",
+      "width": 390,
+      "height": 844,
+      "round": 0,
+      "bytes": 11175305,
+      "lcp": 9296,
+      "cls": 0.0009210475850779724
+    },
+    {
+      "file": "GeoLab.html",
+      "width": 390,
+      "height": 844,
+      "round": 1,
+      "bytes": 11175305,
+      "lcp": 12292,
+      "cls": 0.0005903324049864973
+    },
+    {
+      "file": "GeoLab.html",
+      "width": 390,
+      "height": 844,
+      "round": 2,
+      "bytes": 11175305,
+      "lcp": 17740,
+      "cls": 0.0009210475850779724
+    }
+  ]
+}

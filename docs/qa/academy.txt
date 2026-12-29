@@ -1,0 +1,66 @@
+GeoLab Academy • локальная проверка до выпуска
+
+Вычисления и сборка
+npm test • проверены существующие эталоны, в том числе 48 формул и 4800 вариантов.
+npm run lint • без ошибок. npm run pages • TypeScript, Vite, offline.py, pages.py.
+После правки одного правила анимации повторены Vite, offline.py и pages.py.
+Vite предупреждает о крупном JS. Автономный режим использует один встроенный модуль.
+Самодостаточный HTML, байт — 11175305
+SHA-256  01df325d33e2c8c7431b506900919adc30d1ebfa5143dba7180235e6549230a2
+
+Браузер Chromium 156.0.8078.79 • Linux, локальный HTTP, 2 CPU по cgroup
+Отдельный прогон без других браузерных тестов • academy-vitals-isolated.json
+1440 px • медиана трёх открытий. LCP 6192 мс. CLS 0.002.
+390 px • медиана трёх открытий. LCP 4444 мс. CLS 0.001.
+
+Параллельно с регрессионными тестами • academy-vitals.json
+1440 px • медиана трёх открытий. LCP 9788 мс. CLS 0.002.
+390 px • медиана трёх открытий. LCP 12292 мс. CLS 0.001.
+Метрики при одновременной работе браузерных тестов. Без эмуляции сетевой задержки и мобильного процессора. Для сравнения версий повторите tests/vitals.mjs на свободном стенде.
+
+Итоги сценариев
+course
+Course passed
+ui
+PASS
+shell
+Project roundtrip, snapshots, MT, exports, borehole, 3D and isolated demonstration passed
+Six screens in RU/EN at eleven sizes passed, offline
+ru 41 experiments, 8 checkpoints, 26 guided labs, offline and 320 px passed
+en 41 experiments, 8 checkpoints, 26 guided labs, offline and 320 px passed
+Ore survey, QC, inversion, drilling, deferral and report passed in RU/EN at 11 sizes
+Local Python launcher and offline navigation passed
+Pages path, inline worker, fine ERT, cancellation, null model, CSV and bilingual navigation passed
+
+Доступность
+Второй проход axe-core • 38 маршрутов × RU/EN × 1440/390 px. Срабатываний на уровне экранов — 1 из 152.
+ru 1440 lesson-lattice color-contrast×2 small > a[target="_blank"][rel="noopener"]:nth-child(1)
+Единственное правило с ошибкой относилось к контрасту подписи на старте анимации. Исправлено удалением opacity из acEnter. Двоичное сравнение подтвердило отсутствие других изменений HTML. После исправления выполнен целевой прогон tests/academyAccess.mjs на 24 состояниях, включая затронутые экраны. Пустые массивы означают отсутствие нарушений в выбранных правилах. Проведён также полный повторный аудит исправленной сборки • 152 из 152 без обнаруженных нарушений, см. academy-axe.txt.
+ru 1440 lattice prediction []
+ru 1440 lattice experiment []
+ru 1440 lattice result []
+ru 1440 river prediction []
+ru 1440 river experiment []
+ru 1440 river result []
+ru 390 lattice prediction []
+ru 390 lattice experiment []
+ru 390 lattice result []
+ru 390 river prediction []
+ru 390 river experiment []
+ru 390 river result []
+en 1440 lattice prediction []
+en 1440 lattice experiment []
+en 1440 lattice result []
+en 1440 river prediction []
+en 1440 river experiment []
+en 1440 river result []
+en 390 lattice prediction []
+en 390 lattice experiment []
+en 390 lattice result []
+en 390 river prediction []
+en 390 river experiment []
+en 390 river result []
+
+Открытие по file:// заблокировано политикой браузера среды. Проверены локальный HTTP и адрес с префиксом /GeoLaboratory/. Содержимое архива Pages и автономный HTML совпадают.
+
+Это регрессионные проверки, не сертификация доступности и не испытание на учащихся. Из прежних наборов E2E повторена выборка.
