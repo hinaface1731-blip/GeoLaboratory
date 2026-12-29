@@ -84,3 +84,8 @@ earthMotion.ts содержит 24 программные схемы. Снимк
 ## 1.10
 
 Схемы #history строятся в historyView.ts по расчётам history.ts, с общими SVG-текстурами earth.ts. Из этих же векторных разрезов формируются History-ru.pdf, History-en.pdf и GeoLab-history-ru.mp4. Сценарий ролика tests/historyPreview.mjs, текст набран DejaVu Sans и Serif. Аудио отсутствует. Снимки screens/v110 получены из локальной сборки. Иллюстрации учебников не копировались.
+
+## Академия · ветка 2.0
+
+- public/academy.webp — авторская концепция, иллюстрация создана с помощью OpenAI ImageGen и закодирована в WebP. Собирательный пейзаж и условный разрез без масштаба. Используется для навигации и наблюдения, не для измерений.
+- public/cg.jpg — [гравиметр CG-5](https://commons.wikimedia.org/wiki/File:Autograv_CG5_P1150838.JPG), User:Sandeep vats, выбран вариант [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Проверена страница файла, разрешены публикация и коммерческое использование. Уменьшено до 720 × 960 и перекодировано, производное фото под той же лицензией.
