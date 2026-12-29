@@ -50,3 +50,9 @@ Gillespie M. R., Styles M. T. (1999). [BGS Rock Classification Scheme, Volume 1.
 ## 1.9
 
 [Пять дополнительных учебников и разделы для сверки](READING.md) · [План занятий](FOUNDATIONS.md). Для неопределённости измерений и объединения оценок применены [NIST, интервал для среднего](https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm) и [NIST, взвешенный метод наименьших квадратов](https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd143.htm). Для дискретизации — [MIT OpenCourseWare, Signals and Systems, lecture 16](https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-16-sampling/).
+
+## Итерация академии · feature/geolab-2-academy
+
+Первый уровень опирается на [National Park Service, Grand Canyon](https://www.nps.gov/grca/learn/nature/geologicformations.htm), [EarthScope, USArray](https://www.usarray.org/), [USGS, Aquifers and Groundwater](https://www.usgs.gov/special-topics/water-science-school/science/aquifers-and-groundwater) и [S. Earle, Physical Geology, 2e](https://opentextbc.ca/physicalgeology2ed/). Дополнительные источники по [геофизическим методам](https://gpg.geosci.xyz/) и [инверсии](https://em.geosci.xyz/content/inversion/index.html). Численные задания созданы специально для уроков. Полевые данные этих проектов не использованы.
+
+Запрос из среды сборки к странице USGS вернул HTTP 403. Для дополнительного чтения доступна проверенная [глава 14.1 «Подземные воды и водоносные горизонты»](https://opentextbc.ca/physicalgeology2ed/chapter/14-1-groundwater-and-aquifers/). Уроки и графики работают без внешних страниц.

@@ -1,13 +1,16 @@
-# GeoLab · рабочая ветка следующей версии
+# GeoLab · интерактивная академия наук о Земле
 
-Основа — Astra 1.10.0. Это предварительная учебная сборка. [Состояние разработки](docs/PROGRESS.md) · [Результаты и ограничения](docs/REPORT_2.0.md) · [Архитектура](docs/ARCHITECTURE.md) · [Дорожная карта](docs/ROADMAP_2.0.md).
+Предварительная сборка 2.0 на базе Astra 1.10.0. Ветка `feature/geolab-2-academy`. [Руководство](docs/ACADEMY.md) · [Проверки](docs/PROGRESS.md) · [Снимки и отчёт предыдущей итерации](docs/REPORT_2.0.md)
 
-В [автономном комплекте](docs/OFFLINE.md) запустите `python3 serve.py` (Windows — `py serve.py`) и откройте [стартовый разрез](http://127.0.0.1:8765/). Переместите скважину с 275 на 495 м. При исходной модели интервал тела составит 200–340 м от устья. Гравитация и магнитное поле относятся к отдельному источнику. Сохраните снимок в «Моих проектах», затем измените модель и сравните графики. Для работы с исходниками нужны Node.js 24, npm и Python 3. Выполните `npm ci`, затем `npm run pages` и `python3 serve.py`. Команда pages создаёт локальные файлы без публикации.
+В автономном комплекте выполните `python3 serve.py` (Windows — `py serve.py`) и откройте [главную](http://127.0.0.1:8765/). Нажмите «Начать обучение» или выберите любой уровень на карте. Под иллюстрацией можно изменить русло реки. Разрез со скважиной расположен ниже на той же странице.
 
-In the offline package run `python3 serve.py`, then open [the cross-section](http://127.0.0.1:8765/) and switch RU to EN. Move the well to E = 495 m, compare fields and save a project. Synthetic teaching data only. This is a development build based on Astra 1.10.0.
+In the offline kit run `python3 serve.py` or `py serve.py` on Windows. Open [GeoLab](http://127.0.0.1:8765/) and switch RU to EN. Start with a river experiment or choose any topic. The interactive well remains available further down the page.
 
 |Маршрут / Route|Задача / Activity|
 |---|---|
+|#lesson-river · #level-1|Первый опыт и вводный модуль / First experiment and introductory module|
+|#expeditions · #atlas-objects|Четыре полевые задачи и шесть объектов / Four missions and six geological features|
+|#practice · #library|Практикум и источники / Practice and references|
 |#learn · #home|Карта курса и личный прогресс / Course map and progress|
 |#lab · [#mt-inversion](docs/MT.md)|Лаборатории и неоднозначность МТЗ / Labs and MT equivalence|
 |[#ves-layers](docs/VES_LAYERS.md) · [#ert-qc](docs/ERT_QC.md)|Подавление пласта и взаимность / Layer suppression and reciprocity|
