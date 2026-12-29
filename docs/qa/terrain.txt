@@ -1,0 +1,9 @@
+Project roundtrip, snapshots, MT, exports, borehole, 3D and isolated demonstration passed
+Six screens in RU/EN at eleven sizes passed, offline
+Teaching example, restored surveys, journal and report passed
+Project migrations, rollback, synthetic results and hit-testing across 161 wells passed
+Terrain worker and synchronous fallback, rapid property changes and route cancellation passed
+
+Final packaging checks
+Local Python launcher and offline navigation passed
+Pages path, inline worker, fine ERT, cancellation, null model, CSV and bilingual navigation passed

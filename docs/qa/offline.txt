@@ -1,0 +1,14 @@
+> geolab@1.10.0 test:launcher
+> node tests/launcher.mjs
+
+Local Python launcher and offline navigation passed
+
+> geolab@1.10.0 test:pages
+> node tests/pages.mjs
+
+Pages path, inline worker, fine ERT, cancellation, null model, CSV and bilingual navigation passed
+Local navigation ms 1642
+First ERT ms ru 936
+First ERT ms en 922
+640 CSS px, 2x device scale passed
+Teacher: 48 paired exercises, assignment, reload, review, ore, exam, CSV and bad import passed http://127.0.0.1/GeoLab.html

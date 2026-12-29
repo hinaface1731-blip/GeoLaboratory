@@ -1,0 +1,40 @@
+> geolab@1.10.0 e2e
+> node tests/basicUI.mjs && node tests/notebook.mjs && node tests/assessment.mjs && node tests/course.mjs && node tests/missions.mjs && node tests/advanced.mjs && node tests/earth.mjs && node tests/explore.mjs && node tests/studio.mjs && node tests/ui.mjs && node tests/volume.mjs && node tests/projects.mjs && node tests/illustrations.mjs && node tests/sketches.mjs && node tests/mineralUI.mjs && node tests/display.mjs && node tests/petro.mjs && node tests/rocks.mjs && node tests/modalUI.mjs && node tests/historyUI.mjs && npm run test:next
+
+Foundations ru 24 scenes, tasks, controls passed
+Foundations en 24 scenes, tasks, controls passed
+Offline report and 48 parameter sweeps passed
+Reading cases, notes, demo isolation and fullscreen passed
+Exam, library, conference viewport passed
+Course passed
+Mission UI passed
+ert Измерений · 22
+tem Измерений · 25
+seismic Измерений · 25
+Forward labs passed
+Basin passed
+Explore passed
+Studio passed
+PASS
+Volume, comparison, gestures, export, legacy, standalone passed
+Пунктир — исходный профиль · N 200 · ΔT RMS 6.064 нТл · Δg RMS 1.003e-17 мГал
+Offline example projects and shared geometry passed
+Photo overlays, offline assets, circuit, core, Archie, journal and CSV passed
+14 linked lesson diagrams × 2 bounds × 2 viewports passed
+Mineralogy · 50 views, offline search, scratch, section and survey undo/redo passed
+18 original sizes and SVG masks, 3 backdrops and 4 viewports passed
+Petrography, equilibrium, offline CSV and survey transfer passed
+QAPF offline RU EN 10 layouts, CSV, persistence, exclusions, field 10 passed
+Modal density offline, 10 layouts, grain photo, undo/redo, roundtrip, invalid JSON passed
+History offline, event playback, shared well, CSV, touch, practice, RU/EN at six widths passed
+
+> geolab@1.10.0 test:next
+> node tests/mtUI.mjs && node tests/oreUI.mjs && node tests/teacher.mjs && node tests/shell.mjs && node tests/electrical.mjs
+
+MT · RU/EN · 22 layouts · 4 scoped axe checks · inversion, restore and exports
+Ore survey, QC, inversion, drilling, deferral and report passed in RU/EN at 11 sizes
+Teacher: 48 paired exercises, assignment, reload, review, ore, exam, CSV and bad import passed http://127.0.0.1:5173/
+Project roundtrip, snapshots, MT, exports, borehole, 3D and isolated demonstration passed
+Six screens in RU/EN at eleven sizes passed, offline
+Offline VES layering, ERT reciprocity and 44 bilingual viewport checks passed
+Teaching example, restored surveys, journal and report passed

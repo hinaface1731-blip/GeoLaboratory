@@ -1,0 +1,90 @@
+> geolab@1.10.0 test
+> node tests/core.mjs && node tests/ves.mjs && node tests/basin.mjs && node tests/curriculum.mjs && node tests/expeditions.mjs && node tests/forward.mjs && node tests/observations.mjs && node tests/traverse.mjs && node tests/spatial.mjs && node tests/acoustic.mjs && node tests/deep.mjs && node tests/specimen.mjs && node tests/minerals.mjs && node tests/crystal.mjs && node tests/carbonate.mjs && node tests/qap.mjs && node tests/modal.mjs && node tests/basics.mjs && node tests/history.mjs && node tests/mt.mjs && node tests/ore.mjs && node tests/projectFormat.mjs && node tests/pedagogy.mjs && node tests/vesLayers.mjs && node tests/ertQC.mjs
+
+42 false 0.9042596623487624 52
+42 true 0.8127953782000505 2
+43 false 0.5433006430179144 105
+43 true 0.9693026695064159 2
+44 false 0.8974182652275363 57
+44 true 0.8932368967939616 2
+SciPy max relative error 1.2350565015140091e-9
+0 W 9 0.79088454768389 [ 128, 20, 369, 14, 50 ]
+0 S 10 0.7929756350151644 [ 128, 17, 365, 14, 44 ]
+1 W 13 0.7706817752924006 [ 46, 341, 22, 11, 78 ]
+1 S 13 0.7505250452411241 [ 46, 344, 21, 12, 78 ]
+2 W 10 0.7891977372536068 [ 307, 53, 182, 29, 28 ]
+2 S 12 0.7894043764000105 [ 307, 51, 181, 28, 26 ]
+Max absolute sensitivity difference 8.786475103050861e-9
+Prior effect on rho2 66.28148672192847 35.26291896419041
+Independent gravity error, mGal 2.7328399959669625e-15
+Gravity grid difference / mGal 0.000011264390701093419
+Basin station 275 [ 120, 93.33139093535132, 850, 38.180885335192514, 37.752512875134286 ] Wenner 100m 170.27402076102368 MT 100Hz { rho: 429.3737261154257, phase: 31.749919215698128 } gravity -0.19578752077215378
+48 formula anchors and 4800 tasks passed
+Survey physics, ambiguity, budget, seed and drilling passed
+TEM 10 2.174608715321824e-9
+TEM 50 2.8582332056714677e-9
+TEM 200 3.079708710274076e-9
+ERT 50 0.0012006940616151596
+ERT 200 0.0018351023354676865
+tem 34.56842552300755
+seismic 34.56842552300753
+ert 33.06292697283505
+Import passed
+Flat vs 1D, % 0.07582544179254302 Fault vs pyGIMLi, % 0.21565578630846627
+{
+  x: 400,
+  a: 40,
+  full: 120.65915739962047,
+  local: 119.96665672070115,
+  difference: 0.5772442925800148
+}
+Geoana sphere |Δg| (mGal), |ΔB| (nT) 2.7755575615628914e-17 9.369910181078467e-9
+Spatial geometry, maps and undo passed
+Cylinder quadrature errors mGal, nT 1.1102230246251565e-16 5.3290705182007514e-14
+Aquifer discharge, jump, chloride kg/day, mesh relative error 0.0000018280681724328257 0.5712713038874633 0.05598946661245042 1.487811125411298e-7
+Acoustic impedance, two-way times, Ricker samples and polarity passed
+12.5 m max error percent 0.3469136696531372 delta error pp 0.09470107098892289
+6.25 m max error percent 0.355695462243788 delta error pp 0.049273339777888836
+Plug, Archie and 240 reciprocity checks passed
+289 synthetic point grids, 5 fault slip vectors passed
+Mineral density, Mohs and sphere benchmarks 3053.125 0.04603932726721382
+halite 8 12 6 [ 90 ]
+fluorite 6 12 8 [ 70.52877936550931 ]
+sphalerite 14 24 12 [ 60, 90 ]
+PHREEQC 3.7.3 max pH and fractional differences {
+  pH: 0.0030216041535462423,
+  total: 0.01568227011183332,
+  free: 0.016082485704830285,
+  carbonate: 0.04601958220131919,
+  bicarbonate: 0.015879857129421415
+}
+510 equilibrium states, saturation, point counts and ruler passed
+QAPF 10201 compositions and scaling, fields 27
+BGS field labels, explicit feldspar allocations and Ab–An charge balance passed
+Perkins fig. 8.51 ternary composition passed
+Modal density: GW Project sand, 505 binary mixtures, 21 allocations, JSON and bounds passed {
+  grains: 2695.25,
+  dry: 2641.345,
+  bulk: 2661.345,
+  low: 2661.345,
+  high: 2684.2116666666666,
+  ids: [ '3b' ],
+  delta: -38.6550000000002,
+  transfer: -40
+}
+24 foundation benchmarks, 40 Hz alias and 150 bilingual SVG states passed
+290466 history states, closure, central 3D contacts, analytic Gaussian, CSV passed {
+  deposited: 51200,
+  retained: 46042.164785958244,
+  removed: 5157.835214041744
+}
+MT · counts, narrow → wide 70 6
+Ore axial quadrature, budget, reproducibility, repeats, ambiguity and scoring passed
+Project migrations, rollback, synthetic results and hit-testing across 161 wells passed
+48 bilingual lessons, secants and calculation-specific hints passed
+W thin peak % 1.2842422631543782
+W equiv peak % 0.030323072742022283
+S thin peak % 1.3138263258814065
+S equiv peak % 0.03251652595697152
+VES 1–12 layers passed, SciPy max relative errors 1.2350565015140091e-9 8.924860850356708e-12
+ERT QC: geometry, polarity, contacts, reciprocity and outliers passed

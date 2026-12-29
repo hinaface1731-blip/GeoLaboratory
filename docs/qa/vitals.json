@@ -1,0 +1,113 @@
+{
+  "browser": "156.0.8078.79",
+  "samples": [
+    {
+      "file": "../scratch/before.html",
+      "width": 1440,
+      "height": 900,
+      "round": 0,
+      "bytes": 10853511,
+      "lcp": 2048,
+      "cls": 0.001203257887517147
+    },
+    {
+      "file": "GeoLab.html",
+      "width": 1440,
+      "height": 900,
+      "round": 0,
+      "bytes": 9740813,
+      "lcp": 2012,
+      "cls": 0.0006426641268004115
+    },
+    {
+      "file": "../scratch/before.html",
+      "width": 1440,
+      "height": 900,
+      "round": 1,
+      "bytes": 10853511,
+      "lcp": 1892,
+      "cls": 0.001203257887517147
+    },
+    {
+      "file": "GeoLab.html",
+      "width": 1440,
+      "height": 900,
+      "round": 1,
+      "bytes": 9740813,
+      "lcp": 1920,
+      "cls": 0.0006426641268004115
+    },
+    {
+      "file": "../scratch/before.html",
+      "width": 1440,
+      "height": 900,
+      "round": 2,
+      "bytes": 10853511,
+      "lcp": 2040,
+      "cls": 0.001203257887517147
+    },
+    {
+      "file": "GeoLab.html",
+      "width": 1440,
+      "height": 900,
+      "round": 2,
+      "bytes": 9740813,
+      "lcp": 1888,
+      "cls": 0.0006426641268004115
+    },
+    {
+      "file": "../scratch/before.html",
+      "width": 390,
+      "height": 844,
+      "round": 0,
+      "bytes": 10853511,
+      "lcp": 1828,
+      "cls": 0.0008292147065141831
+    },
+    {
+      "file": "GeoLab.html",
+      "width": 390,
+      "height": 844,
+      "round": 0,
+      "bytes": 9740813,
+      "lcp": 2160,
+      "cls": 0.0010526095813182946
+    },
+    {
+      "file": "../scratch/before.html",
+      "width": 390,
+      "height": 844,
+      "round": 1,
+      "bytes": 10853511,
+      "lcp": 2760,
+      "cls": 0.0008292147065141831
+    },
+    {
+      "file": "GeoLab.html",
+      "width": 390,
+      "height": 844,
+      "round": 1,
+      "bytes": 9740813,
+      "lcp": 1836,
+      "cls": 0.0010526095813182946
+    },
+    {
+      "file": "../scratch/before.html",
+      "width": 390,
+      "height": 844,
+      "round": 2,
+      "bytes": 10853511,
+      "lcp": 1808,
+      "cls": 0.0008292147065141831
+    },
+    {
+      "file": "GeoLab.html",
+      "width": 390,
+      "height": 844,
+      "round": 2,
+      "bytes": 9740813,
+      "lcp": 1700,
+      "cls": 0.0010526095813182946
+    }
+  ]
+}
