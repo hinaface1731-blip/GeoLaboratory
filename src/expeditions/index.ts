@@ -1,3 +1,4 @@
+import {routeMap} from "./routeMap.ts";
 import { budget, drilling, line } from "../../expeditions.ts";
 import {
   acquire,
@@ -96,10 +97,10 @@ export function mountOre(root: HTMLElement, en: boolean) {
     const plan =
       s.stage !== "plan"
         ? ""
-        : `<div class="orePlan">${channels
+        : `<div class="orePlan">${routeMap(s,t)}${channels
             .map(
               (c, m) => `
-  <div>${c.name} · σ = ${c.sigma} ${c.unit} <span>${t("Цена за точку", "Cost per site")} · ${c.cost}</span></div>
+  <div>${m===0?t("Гравиметр","Gravimeter"):t("Магнитометр","Magnetometer")} · ${c.name} · σ = ${c.sigma} ${c.unit} <span>${t("Цена за точку", "Cost per site")} · ${c.cost}</span></div>
   <div class="oreStations">${line
     .map((x, p) => {
       const chosen = s.plan.some((v) => v.m === m && v.p === p),

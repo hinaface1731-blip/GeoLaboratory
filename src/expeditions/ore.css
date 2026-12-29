@@ -341,3 +341,8 @@
     break-inside: avoid;
   }
 }
+.oreTraverse{margin:0 0 16px}
+.oreTraverse svg{margin:0;width:100%}
+.oreTraverse figcaption{font-size:14px;color:#425c51;margin-top:8px}
+.oreTraverse svg text{font-size:24px}
+@container (width < 460px){.oreTraverse svg text{font-size:30px}}
