@@ -8,15 +8,13 @@ const p = await b.newPage();
 p.setDefaultTimeout(14000);
 const errors = [];
 p.on("pageerror", (e) => errors.push(e.message));
+const origin = process.env.GEOLAB_RELEASE_URL ?? "http://127.0.0.1:8765/";
 p.on("request", (r) => {
-  if (
-    r.url().startsWith("http") &&
-    !r.url().startsWith("http://127.0.0.1:8765/")
-  )
+  if (r.url().startsWith("http") && !r.url().startsWith(origin))
     errors.push(r.url());
 });
 
-await p.goto("http://127.0.0.1:8765/#learn");
+await p.goto(origin + "#learn");
 await p.context().setOffline(true);
 await p.click(".chapterLink");
 await p.waitForSelector("#notes");

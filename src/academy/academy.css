@@ -613,7 +613,6 @@ header .bar nav .acBasin {
 }
 @keyframes acEnter {
   from {
-    opacity: 0.5;
     transform: translateY(4px);
   }
 }
